@@ -23,10 +23,11 @@
     <meta name="publisher" content="星际文明学">
     <meta name="revisit-after" content="7 days">
     <meta name="expires" content="">
-    <link rel="canonical" href="https://ics-studies.org/zh/每日热点评论.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily-commentary.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/每日热点评论.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily-commentary.html">
+    <link rel="canonical" href="https://ics-studies.org/zh/%E6%AF%8F%E6%97%A5%E7%83%AD%E7%82%B9%E8%AF%84%E8%AE%BA">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily-commentary">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E6%AF%8F%E6%97%A5%E7%83%AD%E7%82%B9%E8%AF%84%E8%AE%BA">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily-commentary">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -121,7 +122,7 @@
             --color-energy-gold: #f59e0b;
             --color-energy-gold-light: #fbbf24;
             --color-text-primary: #ffffff;
-            --color-text-secondary: #e2e8f0;
+            --color-text-secondary: rgba(255, 255, 255, 0.8);
             --font-zh-sans: 'Noto Sans SC', sans-serif;
             --font-zh-serif: 'Noto Serif SC', serif;
             --transition-normal: 0.3s ease;
@@ -508,6 +509,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -790,7 +824,7 @@
     <a href="#main-content" class="skip-to-main">跳转到正文</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="首页.html" class="nav-brand">
+            <a href="/zh/" class="nav-brand">
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -806,34 +840,23 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="首页.html" class="nav-link">首页</a></li>
-                <li><a href="关于星际文明学.html" class="nav-link">关于</a></li>
-                <li><a href="著作概述.html" class="nav-link">出版物</a></li>
-                <li><a href="资源.html" class="nav-link">资源</a></li>
-                <li><a href="焦点（公开版）.html" class="nav-link">焦点（公开版）</a></li>
-                <li><a class='nav-link' href='/zh/briefing'>会员</a></li>
-                <li><a href="人工智能助手.html" class="nav-link">AI助手</a></li>
+                <li><a href="/zh/" class="nav-link">首页</a></li>
+                <li><a href="关于星际文明学" class="nav-link">关于</a></li>
+                <li><a href="著作概述" class="nav-link">出版物</a></li>
+                <li><a href="资源" class="nav-link">资源</a></li>
+                <li><a href="焦点（公开版）" class="nav-link">焦点（公开版）</a></li>
+                <li><a href="人工智能助手" class="nav-link">AI助手</a></li>
             </ul>
             <div class="nav-actions">
                 <div class="lang-switch">
-                    <a class='lang-btn' href='/en/daily-commentary'>EN</a>
-                    <a href="每日热点评论.html" class="lang-btn active">中文</a>
+                    <a href="/en/daily-commentary" class="lang-btn">EN</a>
+                    <a href="每日热点评论" class="lang-btn active">中文</a>
                 </div>
-                <a href="联系我们.html" class="nav-contact">联系我们</a>
+                <a href="联系我们" class="nav-contact">联系我们</a>
             </div>
         </div>
     </nav>
 
-    <div class="launch-banner">
-        <div class="launch-banner-inner">
-            <div class="launch-banner-badge">10.23</div>
-            <div>
-                <div class="launch-banner-title">今日文明简报 即将上线</div>
-                <div class="launch-banner-sub">每日文明级前沿分析 · 早鸟价 $99/年</div>
-            </div>
-            <a class='launch-banner-btn' href='/zh/launch'>立即了解 →</a>
-        </div>
-    </div>
 
     <section class="page-hero">
         <div class="page-hero-bg">
@@ -864,17 +887,16 @@
                 </div>
                 <div class="search-controls">
                     <div class="search-input-group">
-                        <input type="text" class="search-input" id="searchInput" placeholder="输入关键词：AI治理、太空治理、伦理学..." aria-label="搜索文章">
-                        <button class="search-btn" id="searchBtn" onclick="performSearch()">搜索</button>
+                        <input type="text" class="search-input" placeholder="输入关键词：AI治理、太空治理、伦理学..." aria-label="搜索文章">
+                        <button class="search-btn">搜索</button>
                     </div>
                     <div class="filter-group">
                         <span class="filter-label">🏷️ 按分类筛选：</span>
-                        <button class="filter-button active" data-filter="all" onclick="filterByCategory(this)">全部</button>
-                        <button class="filter-button" data-filter="AI治理" onclick="filterByCategory(this)">AI治理</button>
-                        <button class="filter-button" data-filter="伦理学" onclick="filterByCategory(this)">伦理学</button>
-                        <button class="filter-button" data-filter="太空治理" onclick="filterByCategory(this)">太空治理</button>
+                        <button class="filter-button active">全部</button>
+                        <button class="filter-button">AI治理</button>
+                        <button class="filter-button">伦理学</button>
+                        <button class="filter-button">太空治理</button>
                     </div>
-                    <div id="searchResults" class="search-results" aria-live="polite"></div>
                 </div>
             </section>
 
@@ -897,7 +919,7 @@
                         <button class="action-btn" onclick="navigator.clipboard.writeText(window.location.href)">
                             <span>🔗</span><span>分享</span>
                         </button>
-                        <a href="每日热点评论.html" class="action-btn" style="text-decoration:none;color:inherit;">
+                        <a href="每日热点评论" class="action-btn" style="text-decoration:none;color:inherit;">
                             <span>📚</span><span>往期回顾</span>
                         </a>
                     </div>
@@ -1114,17 +1136,17 @@
                     <section class="related-section">
                         <h2 class="zh-section-title">相关阅读</h2>
                         <div class="related-grid">
-                            <a href="禁忌红线.html" class="related-card">
+                            <a href="禁忌红线" class="related-card">
                                 <h3 style="color:var(--color-text-primary);margin-bottom:0.5rem;">禁忌红线：五条FRL详解</h3>
                                 <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">
                                     从FRL-1到FRL-5，理解星际文明学中绝对不可跨越的行动边界。</p>
                             </a>
-                            <a href="人工智能治理.html" class="related-card">
+                            <a href="人工智能治理" class="related-card">
                                 <h3 style="color:var(--color-text-primary);margin-bottom:0.5rem;">人工智能治理：从工具到主体</h3>
                                 <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">AI治理为什么不只是技术监管，而是文明级的制度设计问题。
                                 </p>
                             </a>
-                            <a href="关于星际文明学.html" class="related-card">
+                            <a href="关于星际文明学" class="related-card">
                                 <h3 style="color:var(--color-text-primary);margin-bottom:0.5rem;">什么是星际文明学？</h3>
                                 <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">了解新三观、三原则与宇宙责任伦理学的完整框架。</p>
                             </a>
@@ -1143,113 +1165,23 @@
             </div>
             <div class="footer-col">
                 <h4>学科</h4>
-                <a href="关于星际文明学.html">概述</a>
-                <a href="首页.html">核心概念</a>
+                <a href="关于星际文明学">概述</a>
+                <a href="/zh/">核心概念</a>
             </div>
             <div class="footer-col">
                 <h4>资源</h4>
-                <a href="著作概述.html">出版物</a>
-                <a href="资源.html">阅读清单</a>
+                <a href="著作概述">出版物</a>
+                <a href="资源">阅读清单</a>
             </div>
             <div class="footer-col">
                 <h4>联系</h4>
-                <a href="联系我们.html">联系我们</a>
-                <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href="联系我们">联系我们</a>
+                <a href="mailto:members@ics-studies.org">Email</a>
+                <a href="订阅通讯">社区</a>
             </div>
         </div>
     </footer>
-
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // ==== 学术搜索模块（运行时从 /data/content-index.json 加载索引）====
-        const searchIndexZh = [];
-        let runtimeSearchIndexZh = searchIndexZh;
-
-        async function loadSearchIndexZh() {
-            try {
-                const res = await fetch('/data/content-index.json', { cache: 'no-cache' });
-                if (!res.ok) return;
-                const data = await res.json();
-                if (!Array.isArray(data)) return;
-                const zhItems = data
-                    .filter(item => item.lang === 'zh')
-                    .map(item => ({
-                        title: item.title,
-                        category: item.category,
-                        date: item.date,
-                        url: item.url,
-                        keywords: Array.isArray(item.keywords) ? item.keywords : []
-                    }));
-                if (zhItems.length > 0) runtimeSearchIndexZh = zhItems;
-            } catch (_) {
-                // 保持本地回退索引
-            }
-        }
-
-        function escapeHtml(str) {
-            return String(str == null ? '' : str)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function renderSearchResults(results, query, filter) {
-            const container = document.getElementById('searchResults');
-            if (!container) return;
-            if (results.length === 0) {
-                container.innerHTML = `<div class="search-empty">未找到匹配内容。可尝试关键词：AI治理、伦理学、太空治理。</div>`;
-                container.classList.add('active');
-                return;
-            }
-            const header = `<div class="search-empty">找到 ${results.length} 条结果 ${query ? `（关键词：${escapeHtml(query)}）` : ''} ${filter !== 'all' ? `（分类：${escapeHtml(filter)}）` : ''}</div>`;
-            const items = results.slice(0, 8).map(item => `
-                <a class="search-result-item" href="${item.url}">
-                    <div class="search-result-title">${escapeHtml(item.title)}</div>
-                    <div class="search-result-meta">${escapeHtml(item.category)} · ${escapeHtml(item.date)}</div>
-                </a>
-            `).join('');
-            container.innerHTML = header + items;
-            container.classList.add('active');
-        }
-
-        function performSearch() {
-            const input = document.getElementById('searchInput');
-            const query = (input && input.value ? input.value : '').trim().toLowerCase();
-            const activeFilter = document.querySelector('.filter-button.active');
-            const filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
-            const results = runtimeSearchIndexZh.filter(item => {
-                const passFilter = filter === 'all' || item.category === filter;
-                if (!passFilter) return false;
-                if (!query) return true;
-                const haystack = `${item.title} ${item.category} ${item.keywords.join(' ')}`.toLowerCase();
-                return haystack.includes(query);
-            });
-            renderSearchResults(results, query, filter);
-        }
-
-        function filterByCategory(button) {
-            document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            performSearch();
-        }
-
-        document.getElementById('searchInput')?.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); performSearch(); }
-        });
-
-        (function initSearchFromQuery() {
-            const params = new URLSearchParams(window.location.search);
-            const q = params.get('q');
-            if (!q) return;
-            const input = document.getElementById('searchInput');
-            if (!input) return;
-            input.value = q;
-            performSearch();
-        })();
-
-        loadSearchIndexZh();
-    </script>
-
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b189f9fc312fa',t:'MTc5MDg1MzgxNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script src="/js/search-redirect.js"></script>
+</body>
 
 </html>

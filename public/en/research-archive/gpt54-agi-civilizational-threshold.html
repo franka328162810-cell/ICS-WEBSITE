@@ -2,17 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>When AI Surpasses Human Experts: The Civilization's Possibility Space Is Being Silently Closed | ICS</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
 <meta name="description" content="A multi-dimensional analysis of the GPT-5.4 release and AGI threshold crisis through the Interstellar Civilization Studies (ICS) framework. ICS analysis reveals this is a civilizational bifurcation point of CSIA Level 5— significance, with FRL-5 being systematically approached.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="canonical" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold.html">
-<link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh.html">
-<link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold.html">
-<link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold.html">
+<link rel="canonical" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold">
+
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="ICS | Interstellar Civilization Studies">
@@ -293,7 +296,40 @@
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
 
     <script type="application/ld+json">
 {
@@ -319,7 +355,7 @@
 <!-- Navbar -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-    <a class='nav-brand' href='/en/'>
+    <a class='nav-brand' href='/'>
       <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
         <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none"/>
         <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none"/>
@@ -334,7 +370,7 @@
       </div>
     </a>
     <ul class="nav-links">
-      <li><a class='nav-link' href='/en/'>Home</a></li>
+      <li><a class='nav-link' href='/'>Home</a></li>
       <li><a class='nav-link' href='/en/about'>About</a></li>
       <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
       <li><a class='nav-link' href='/en/resources'>Resources</a></li>
@@ -350,7 +386,7 @@
       </button>
       <div class="lang-switch">
         <a class='lang-btn active' href='/en/research-archive/gpt54-agi-civilizational-threshold'>EN</a>
-        <a class='lang-btn' href='/zh/research-archive/gpt54-agi-zh'>中文</a>
+        <a class='lang-btn' href='/zh/research-archive/gpt54-agi-zh'>ZH</a>
       </div>
       <a class='nav-contact' href='/en/contact-us'>Contact</a>
     </div>
@@ -428,7 +464,7 @@
           <div class="meta-item"><span class="meta-icon">📅</span><span>March 22, 2026</span></div>
           <div class="meta-item"><span class="meta-icon">✍️</span><span>ICS Research Institute</span></div>
           <div class="meta-item"><span class="meta-icon">⏱️</span><span>~25 min read</span></div>
-          <span class="category-badge">AI Governance 红线：Existential Risk</span>
+          <span class="category-badge">AI Governance Red Line: Existential Risk</span>
         </div>
 
         <!-- Actions -->
@@ -451,7 +487,7 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
           <h2 class="en-section-title">Abstract</h2>
           <div class="content-card">
             <p>On March 5, 2026, OpenAI officially released GPT-5.4, with public benchmark evaluations showing the system surpassing human experts on 83% of professional tasks. Concurrently, the global AI Safety Clock advanced to just 18 minutes before "civilizational midnight." This paper employs the Interstellar Civilization Studies (ICS) framework to conduct a multi-dimensional, cross-temporal normative examination of this historic moment. Our analysis demonstrates that GPT-5.4's release is not merely a technical milestone but a civilizational bifurcation point of CSIA Level 5— significance. When a system's reasoning capacity constitutes cognitive opacity even to its own developers, we face a high-risk scenario in which Forbidden Red Line 5 (FRL-5: Prohibition on Closing Rollback Mechanisms) is being systematically approached. ICS framework analysis indicates that the most urgent task is not discussing what AI "can do," but rather asking: Under the constraints of the Recursive Freedom Principle (RFP), who has the authority—through what mechanism—to be accountable, under conditions of deep uncertainty, on behalf of future generations for this civilizational choice?</p>
-            <p><strong>Keywords:</strong> Interstellar Civilization Studies (ICS) 红线：GPT-5.4 红线：AGI Threshold 红线：Recursive Freedom Principle (RFP) 红线：Forbidden Red Line FRL-5 红线：Civilizational Possibility Space 红线：Deep Uncertainty Governance</p>
+            <p><strong>Keywords:</strong> Interstellar Civilization Studies (ICS) Red Line: GPT-5.4 Red Line: AGI Threshold Red Line: Recursive Freedom Principle (RFP) Red Line: Forbidden Red Line FRL-5 Red Line: Civilizational Possibility Space Red Line: Deep Uncertainty Governance</p>
           </div>
         </section>
 
@@ -500,27 +536,27 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
 
           <div id="section2-frl">
             <div class="content-card">
-              <p><strong>FRL-1 红线：Prohibition on Subjectivity Extinction</strong>&nbsp;&nbsp;Risk Level: Medium (Indirect)</p>
+              <p><strong>FRL-1 Red Line: Prohibition on Subjectivity Extinction</strong>&nbsp;&nbsp;Risk Level: Medium (Indirect)</p>
               <p>GPT-5.4 does not yet constitute a direct threat to human subjectivity extinction, but is triggering a structural process of cognitive deskilling. When an entire generation no longer needs to cultivate deep professional judgment, that form of subjectivity silently contracts. This is FRL-1's indirect approach vector. The red line has not yet been crossed, but continuous monitoring is required.</p>
             </div>
 
             <div class="content-card">
-              <p><strong>FRL-2 红线：Prohibition on Irreversible Large-Scale Environmental Damage</strong>&nbsp;&nbsp;Risk Level: Medium-High (AI Energy Pathway)</p>
+              <p><strong>FRL-2 Red Line: Prohibition on Irreversible Large-Scale Environmental Damage</strong>&nbsp;&nbsp;Risk Level: Medium-High (AI Energy Pathway)</p>
               <p>The carbon footprint of training and the energy demands of large-scale deployment create substantive pressure on the Negentropic Responsibility Principle (NRP). If the AI energy consumption growth curve is unconstrained, the positive feedback loop with climate change will constitute indirect violation of FRL-2. Currently in the warning zone; the window is limited.</p>
             </div>
 
             <div class="content-card">
-              <p><strong>FRL-3 红线：Prohibition on Unconsented Cognitive Restructuring</strong>&nbsp;&nbsp;Risk Level: High (Structural Cognitive Reshaping)</p>
+              <p><strong>FRL-3 Red Line: Prohibition on Unconsented Cognitive Restructuring</strong>&nbsp;&nbsp;Risk Level: High (Structural Cognitive Reshaping)</p>
               <p>Large-scale deployment in education, media, legal consulting, and policy analysis—continuously intervening in human cognitive formation through "personalized recommendations" or "intelligent assistants"—produces effects that are systemic, difficult to consent to, and partially irreversible. Users typically cannot perceive that "their thinking is being shaped"—which is precisely the most dangerous form of cognitive restructuring. MBCL assessment has reached Level 4.</p>
             </div>
 
             <div class="content-card">
-              <p><strong>FRL-4 红线：Prohibition on Extreme Intergenerational Externalization of Entropy Costs</strong>&nbsp;&nbsp;Risk Level: High (Governance Vacuum)</p>
+              <p><strong>FRL-4 Red Line: Prohibition on Extreme Intergenerational Externalization of Entropy Costs</strong>&nbsp;&nbsp;Risk Level: High (Governance Vacuum)</p>
               <p>The costs of global labor market structural reorganization will be partially externalized to future generations—who cannot participate in current AI governance decisions—in the form of rendered education investments obsolete, disrupted career pathways, and social safety net pressures. This directly violates the founding purpose of the Intergenerational Trust (IGT) and places this scenario firmly in the FRL-4 high-risk zone.</p>
             </div>
 
             <div class="warning-box">
-              <p><strong>⚠FRL-5 红线：Prohibition on Closing Rollback Mechanisms&nbsp;&nbsp;Risk Level: Extreme (Red Line Trigger Zone Already Entered)</strong></p>
+              <p><strong>⚠FRL-5 Red Line: Prohibition on Closing Rollback Mechanisms&nbsp;&nbsp;Risk Level: Extreme (Red Line Trigger Zone Already Entered)</strong></p>
               <p>This is the highest-risk red line identified in this analysis. FRL-5 prohibits "closing or destroying rollback mechanisms that make civilizational trajectory adjustment possible." When GPT-5.4 is deployed in core infrastructure decisions, financial systems, and military command support—while its reasoning pathways remain partially opaque to its developers—the cost of "switching it off" will increase exponentially with deployment depth. Without mature explainable AI technology and without a comprehensive multilateral governance agreement, each new deployment node quietly closes a potential "rollback option." This is not a single event but an accelerating entropy-increase process. ICS framework analysis indicates that the logical boundary of FRL-5 has been substantively approached in this scenario.</p>
             </div>
           </div>
@@ -556,32 +592,32 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>UCS 红线：Universal Consciousness Scale</strong></td>
+                  <td><strong>UCS Red Line: Universal Consciousness Scale</strong></td>
                   <td>0.30 —0.42</td>
                   <td>Displays metacognitive traces and limited self-model features, but lacks continuous consciousness stream and independent goal generation capacity. Wide confidence interval; highly uncertain.</td>
                 </tr>
                 <tr>
-                  <td><strong>RFD 红线：Recursive Freedom Degree</strong></td>
+                  <td><strong>RFD Red Line: Recursive Freedom Degree</strong></td>
                   <td>Short-term 0.72 | Long-term 0.35</td>
                   <td>Short-term expands cognitive possibility space, but long-term faces dual compression risk from cognitive deskilling and gradual closure of governance options.</td>
                 </tr>
                 <tr>
-                  <td><strong>CRV 红线：Commitment Reversibility Verifiability</strong></td>
+                  <td><strong>CRV Red Line: Commitment Reversibility Verifiability</strong></td>
                   <td>0.18 —0.28 (Extremely Low)</td>
                   <td>V_obs—.3, V_enf—.15, V_rev—.2. As deployment depth increases, rollback costs approach the threshold of practical irreversibility.</td>
                 </tr>
                 <tr>
-                  <td><strong>CDI 红线：Civilization Development Index</strong></td>
+                  <td><strong>CDI Red Line: Civilization Development Index</strong></td>
                   <td>0.48 —0.58 (Medium-Low)</td>
                   <td>Knowledge accumulation and productivity increase, but institutional resilience and cognitive subject diversity dimensions continue declining.</td>
                 </tr>
                 <tr>
-                  <td><strong>MBCL 红线：Memetic Biosafety Control Level</strong></td>
+                  <td><strong>MBCL Red Line: Memetic Biosafety Control Level</strong></td>
                   <td>Level 4 (High Risk)</td>
                   <td>Systemic cognitive framework shaping effects; extremely high "infectivity"; hosts typically cannot perceive the existence of the framework itself.</td>
                 </tr>
                 <tr>
-                  <td><strong>CSIA 红线：Cosmic-Scale Impact Assessment</strong></td>
+                  <td><strong>CSIA Red Line: Cosmic-Scale Impact Assessment</strong></td>
                   <td>Level 5—</td>
                   <td>CSIA-5 (intergenerational impact) already triggered; CSIA-6 boundary being approached—if alignment failure occurs, civilizational survival in the cosmos faces fundamental threat.</td>
                 </tr>
@@ -628,17 +664,17 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
           <h2 class="en-section-title">VIII. Policy Recommendations: Emergency Response Frameworks for MIT, C-IRB, and IGT</h2>
 
           <div class="content-card">
-            <p><strong>Recommendation 1 红线：Addressed to the United Nations and Major AI-Developing Nations</strong></p>
+            <p><strong>Recommendation 1 Red Line: Addressed to the United Nations and Major AI-Developing Nations</strong></p>
             <p>Within the window during which the AGI threshold debate triggered by GPT-5.4 remains in the public eye, initiate negotiations on a binding multilateral "AI Rollback Capability Guarantee Agreement." The agreement's core should not be limiting AI capabilities, but rather mandating that any AI system deployed in core infrastructure must pass an independently certified "rollback auditability review," maintaining the minimum standard in the V_rev (rollback) dimension of the CRV indicator. This is the most foundational institutional realization of the REV principle and the minimum defense against FRL-5 being systematically violated. Without this agreement, all other AI governance discussions are building floors without foundations.</p>
           </div>
 
           <div class="content-card">
-            <p><strong>Recommendation 2 红线：Addressed to Major Global AI Research Institutions and Funding Bodies</strong></p>
+            <p><strong>Recommendation 2 Red Line: Addressed to Major Global AI Research Institutions and Funding Bodies</strong></p>
             <p>Modeled on the existing IRB (Institutional Review Board) system, urgently establish a preparatory framework for C-IRB (Cosmic-scale Institutional Review Board) covering AI systems at CSIA Level 5 and above. Core review checklist elements: line-by-line check of the five FRL red lines, RFD net impact assessment (short-term and recursive long-term), CRV three-dimensional vector audit, and MBCL evaluation. This is not about restricting academic freedom—it is about extending to AI research the review mechanism that has operated successfully in biomedical research for decades, despite AI research carrying equal or higher risk levels.</p>
           </div>
 
           <div class="content-card">
-            <p><strong>Recommendation 3 红线：Addressed to National Education Authorities and University Systems</strong></p>
+            <p><strong>Recommendation 3 Red Line: Addressed to National Education Authorities and University Systems</strong></p>
             <p>During the window of GPT-5.4's large-scale entry into educational settings, establish a curriculum policy framework of "Cognitive Sovereignty Protection": mandatorily preserving assessment mechanisms centered on independent reasoning and AI-unassisted deep analysis, preventing the cognitive deskilling process from being institutionally hardened in the education system. The IGT (Intergenerational Trust) logic has direct application here: future generations have the right to inherit a complete cognitive capacity endowment, not a deficient cognitive structure that can only function with AI assistance. This is one of the lowest-cost, highest-reversibility FRL-5 preventative actions currently available.</p>
           </div>
         </section>
@@ -692,17 +728,17 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
         <section class="related-research">
           <h2 class="en-section-title">Related Research</h2>
           <div class="related-grid">
-            <a href="../../zh/深度研究.html" class="related-card">
+            <a href="../../zh/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6" class="related-card">
               <span class="related-card-tag">Brain-Computer Interface</span>
               <h3 class="related-card-title">China's First Commercial Invasive BCI: An ICS Analysis of the Sino-American Brain-Computer Race</h3>
               <p class="related-card-desc">As BCIs enter the commercial era, questions of cognitive sovereignty and subject boundaries are pushed to the frontline of civilizational governance.</p>
             </a>
-            <a href="../../zh/深度研究.html" class="related-card">
+            <a href="../../zh/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6" class="related-card">
               <span class="related-card-tag">International Space Law</span>
               <h3 class="related-card-title">Starlink's "Orbital Occupation": How a Private Company Is Quietly Circumventing the 1967 Outer Space Treaty</h3>
               <p class="related-card-desc">10,000 satellites simultaneously in orbit. ICS analysis indicates this is another high-risk recurrence of FRL-5 in the domain of space.</p>
             </a>
-            <a href="../../zh/深度研究.html" class="related-card">
+            <a href="../../zh/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6" class="related-card">
               <span class="related-card-tag">Climate Response</span>
               <h3 class="related-card-title">Warming Acceleration Confirmed: The 1.5°C Threshold May Arrive Before 2030—An Emergency NRP Review</h3>
               <p class="related-card-desc">Warming rate 75% higher than pre-2015 levels. ICS framework analysis identifies this as the most severe intergenerational justice crisis in terms of NRP violations.</p>
@@ -771,7 +807,7 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
       <a href='/en/contact-us'>Contact Us</a>
       <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
       <span style="display:block;font-size:12px;opacity:.55;line-height:1.5;margin-top:2px">If the link doesn't open, please copy this address manually.</span>
-      <a href='/en/newsletter'>Newsletter</a>
+      <a href='/en/newsletter'>Community</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -783,7 +819,7 @@ https://ics-studies.org/en/research-archive/gpt54-agi-threshold-2026.html</div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.pageYOffset > 0);
@@ -823,41 +859,6 @@ function downloadPDF() { alert('PDF download feature coming soon...'); }
 <!-- ICS AI Assistant -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <!-- ===== ICS Academic Search Module JS ===== -->
 <script id="ics-search-script">
     (function () {
@@ -905,6 +906,6 @@ function downloadPDF() { alert('PDF download feature coming soon...'); }
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b155e2fcc8ddc',t:'MTc5MDg1MzY4Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
 </html>

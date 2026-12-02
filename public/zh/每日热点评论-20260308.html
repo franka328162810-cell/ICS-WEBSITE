@@ -3,14 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>当智能开始设计超越自己的未来 | 星际文明学</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="AI安全专家发出警告：随着AI模型接近通用人工智能（AGI），现有安全防护措施不足以应对风险。在星际文明学框架下，这触及一个根本性问题：当物种开始设计可能超越自身的存在时，它实际上在做什么？">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -24,10 +27,10 @@
     <meta name="publisher" content="星际文明学">
     <meta name="revisit-after" content="7 days">
     <meta name="expires" content="">
-    <link rel="canonical" href="https://ics-studies.org/zh/每日热点评论-20260308.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily-commentary.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/每日热点评论.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily-commentary.html">
+    <link rel="canonical" href="https://ics-studies.org/zh/%E6%AF%8F%E6%97%A5%E7%83%AD%E7%82%B9%E8%AF%84%E8%AE%BA-20260308">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E6%AF%8F%E6%97%A5%E7%83%AD%E7%82%B9%E8%AF%84%E8%AE%BA-20260308">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/zh/%E6%AF%8F%E6%97%A5%E7%83%AD%E7%82%B9%E8%AF%84%E8%AE%BA-20260308">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -512,6 +515,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -795,12 +831,53 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    
+        /* ================================================================
+           Batch 4e - sitewide mobile overflow containment.
+           A full 510-page sweep at 390px found 30 pages still wider than the
+           screen. Each was traced with a hide-and-remeasure walk to one of
+           five causes: absolutely positioned glow decorations, long nowrap
+           paragraph leads, nowrap badges/stat blocks, nav items that cannot
+           wrap, and over-wide tables. All five are handled below, plus a
+           containment guard so no future wide element can stretch the page.
+           ================================================================ */
+        html, body { max-width: 100%; }
+        .nebula, .mc-glow, .glow, .aurora { pointer-events: none; }
+        main, .main-content, .container, .rd-wrap, .article-content {
+            max-width: 100%;
+        }
+        @media (max-width: 760px) {
+            html, body { overflow-x: clip; }
+            .section-lead, .lead, .hero-lead, .subtitle, .tagline {
+                white-space: normal !important;
+                max-width: 100%;
+            }
+            .ed-badge, .stat-number, .stat-label, .category-badge, .badge {
+                white-space: normal !important;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .nav-link, .nav-contact, .nav-launch, .lang-btn, .search-btn, .action-btn {
+                white-space: normal !important;
+                min-width: 0;
+            }
+            .nav-actions, .nav-container, .stats-grid, .article-actions, .action-bar {
+                min-width: 0;
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+            .article-actions, .action-bar { gap: 0.4rem; }
+            .article-actions .action-btn, .action-bar .action-btn {
+                padding-left: 0.6rem; padding-right: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .stat-card, .stat-number { min-width: 0; }
+            table { max-width: 100%; }
+        }
+</style>
     <!-- ICS-SEO-START -->
     <meta name="description" content="当智能开始设计超越自己的未来。AI安全专家发出警告：随着AI模型接近通用人工智能（AGI），现有安全防护措施不足以应对风险。在星际文明学框架下，这触及一个根本性问题：当物种开始设计可能超越自身的存在时，它实际上在做什么？">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/zh/每日热点评论-20260308.html">
-    <link rel="alternate" hreflang="zh" href="https://ics-studies.org/zh/每日热点评论-20260308.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/zh/每日热点评论-20260308.html">
+
     <meta property="og:type" content="article">
     <meta property="og:title" content="当智能开始设计超越自己的未来 - 星际文明学">
     <meta property="og:description"
@@ -821,7 +898,7 @@
     <a href="#main-content" class="skip-to-main">跳转到正文</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="首页.html" class="nav-brand">
+            <a href="/zh/" class="nav-brand">
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -837,19 +914,19 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="首页.html" class="nav-link">首页</a></li>
-                <li><a href="关于星际文明学.html" class="nav-link">关于</a></li>
-                <li><a href="著作概述.html" class="nav-link">出版物</a></li>
-                <li><a href="资源.html" class="nav-link">资源</a></li>
-                <li><a href="焦点（公开版）.html" class="nav-link">焦点（公开版）</a></li>
-                <li><a href="人工智能助手.html" class="nav-link">AI助手</a></li>
+                <li><a href="/zh/" class="nav-link">首页</a></li>
+                <li><a href="关于星际文明学" class="nav-link">关于</a></li>
+                <li><a href="/zh/著作总览" class="nav-link">出版物</a></li>
+                <li><a href="资源" class="nav-link">资源</a></li>
+                <li><a href="焦点（公开版）" class="nav-link">焦点（公开版）</a></li>
+                <li><a href="人工智能助手" class="nav-link">AI助手</a></li>
             </ul>
             <div class="nav-actions">
                 <div class="lang-switch">
                     <a class='lang-btn' href='/'>EN</a>
-                    <a href="每日热点评论-20260308.html" class="lang-btn active">中文</a>
+                    <a href="每日热点评论-20260308" class="lang-btn active">中文</a>
                 </div>
-                <a href="联系我们.html" class="nav-contact">联系我们</a>
+                <a href="联系我们" class="nav-contact">联系我们</a>
             </div>
         </div>
     </nav>
@@ -911,7 +988,7 @@
                         <button class="action-btn" onclick="window.print()"><span>🖨️</span><span>打印</span></button>
                         <button class="action-btn" onclick="shareArticle()"
                             style="cursor: pointer;"><span>🔗</span><span>分享</span></button>
-                        <a href="每日热点评论归档.html" class="action-btn"><span>📚</span><span>往期回顾</span></a>
+                        <a href="每日热点评论归档" class="action-btn"><span>📚</span><span>往期回顾</span></a>
                     </div>
 
                     <div class="content-card">
@@ -989,15 +1066,15 @@
                     <section class="related-section">
                         <h2 class="zh-section-title">相关阅读</h2>
                         <div class="related-grid">
-                            <a href="人工智能治理.html" class="related-card">
+                            <a href="人工智能治理" class="related-card">
                                 <div class="related-card-title">人工智能治理</div>
                                 <div class="related-card-meta">AI Governance</div>
                             </a>
-                            <a href="存在风险管理.html" class="related-card">
+                            <a href="存在风险管理" class="related-card">
                                 <div class="related-card-title">存在风险管理</div>
                                 <div class="related-card-meta">Existential Risk Management</div>
                             </a>
-                            <a href="禁忌红线.html" class="related-card">
+                            <a href="禁忌红线" class="related-card">
                                 <div class="related-card-title">禁忌红线</div>
                                 <div class="related-card-meta">Forbidden Red Lines</div>
                             </a>
@@ -1015,23 +1092,24 @@
             </div>
             <div class="footer-col">
                 <h4>学科</h4>
-                <a href="关于星际文明学.html">概述</a>
-                <a href="首页.html">核心概念</a>
+                <a href="关于星际文明学">概述</a>
+                <a href="/zh/">核心概念</a>
             </div>
             <div class="footer-col">
                 <h4>资源</h4>
-                <a href="著作概述.html">出版物</a>
-                <a href="资源.html">阅读清单</a>
+                <a href="/zh/著作总览">出版物</a>
+                <a href="资源">阅读清单</a>
             </div>
             <div class="footer-col">
                 <h4>联系</h4>
-                <a href="联系我们.html">联系我们</a>
+                <a href="联系我们">联系我们</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href="订阅通讯">社区</a>
             </div>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         function scrollToSearch() {
             const searchSection = document.querySelector('.search-section');
             if (searchSection) { searchSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -1118,42 +1196,7 @@
     <!-- ICS 人工智能助手 -->
     <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYTdkNDlmNmI4YzhiNmVjYzAzOGY0NCIsImlzc3VlciI6Im5mc2VydmVyIn0.qWSXGKro5gRiLq8OryUbhFv3zhc7ju2X9QaeDutmtqg"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3b7f027ea9d9f1e',t:'MTc4OTQ3ODUyNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 
 </html>

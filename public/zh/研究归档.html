@@ -3,24 +3,29 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <title>研究归档 | 星际文明研究所</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description" content="ICS关于技术、治理和文明发展的学术研究存档">
-    <link rel="canonical" href="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive.html">
+    <meta name="keywords" content="ICS 研究归档,深度研究,AI 治理,太空治理,AI 安全研究院,法定权力,脑机接口,量子,生物安全">
+    <link rel="canonical" href="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:site_name" content="星际文明学 | ICS">
     <meta property="og:title" content="研究归档 | 星际文明研究所">
     <meta property="og:description" content="ICS关于技术、治理和文明发展的学术研究存档">
-    <meta property="og:url" content="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3.html">
+    <meta property="og:url" content="https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3">
     <meta property="og:image" content="https://ics-studies.org/images/og-default.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,6 +33,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="研究归档 | 星际文明研究所">
     <meta name="twitter:description" content="ICS关于技术、治理和文明发展的学术研究存档">
+    <meta name="twitter:image" content="https://ics-studies.org/images/og-default.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -525,15 +531,196 @@
                 display: none;
             }
         }
-    </style>
-</head>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
 
+
+/* ── 补：本页未引 common.css，导航右侧按钮原先是裸链接，靠这里补齐 ── */
+.nav-actions{display:flex;align-items:center;gap:.9rem}
+.nav-search{width:38px;height:38px;border:0;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;border-radius:6px;background:rgba(167,139,250,.1);transition:background .2s}
+.nav-search svg{width:17px;height:17px;stroke:rgba(255,255,255,.72);fill:none}
+.nav-search:hover{background:rgba(167,139,250,.22)}
+.lang-switch{display:flex;gap:.2rem;background:rgba(255,255,255,.05);padding:.22rem;border-radius:6px}
+.lang-btn{font-size:.78rem;font-weight:500;padding:.32rem .7rem;border-radius:4px;
+  color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s}
+.lang-btn:hover{color:rgba(255,255,255,.75)}
+.lang-btn.active{background:var(--color-quantum-purple);color:#fff}
+.nav-launch,.nav-contact{font-size:.86rem;font-weight:500;padding:.5rem 1.05rem;border-radius:6px;
+  color:#fff;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.nav-launch{background:rgba(167,139,250,.18);border:1px solid rgba(167,139,250,.35)}
+.nav-contact{background:linear-gradient(135deg,var(--color-quantum-purple),var(--color-nebula-cyan))}
+.nav-launch:hover,.nav-contact:hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(167,139,250,.3)}
+
+/* hero 收短：索引页的第一屏应当看见第一条内容，而不是一整屏标题 */
+.page-hero{min-height:0 !important;height:auto !important;margin-top:60px !important;
+  padding:2.2rem 1.5rem 1.4rem !important;overflow:hidden !important;max-width:100vw}
+@media (max-width:768px){.page-hero{padding:1.4rem 1.15rem .9rem !important}}
+/* 装饰光球绝对定位在 hero 四角，右下的 .nebula-2 会顶出视口；裁掉而不是让它撑宽文档 */
+.page-hero-bg{overflow:hidden !important;max-width:100vw;pointer-events:none}
+.nebula{pointer-events:none;max-width:100vw}
+@media (max-width:768px){.nebula-1,.nebula-2{width:240px;height:240px}
+  .nebula-2{right:-60px;bottom:-60px}}
+.page-title{font-size:clamp(1.9rem,4.6vw,2.9rem) !important;letter-spacing:.06em !important}
+@media (max-width:900px){.nav-actions .nav-launch,.nav-actions .nav-contact{display:none}}
+@media (max-width:640px){.nav-actions{gap:.5rem}.nav-search{width:34px;height:34px}}
+/* ── 2026-11-19 档案索引重构：静态卡片 + 主题分栏 ── */
+.archive-wrap{max-width:1080px;margin:0 auto;padding:1.4rem 1.5rem 5rem}
+.lede{max-width:46em;margin:0 auto 1.2em;font-size:1rem;line-height:1.85;
+  color:rgba(226,232,240,.86);text-align:justify}
+.lede + .lede{margin-top:0}
+.lede-rule{width:46px;height:1px;background:rgba(167,139,250,.38);margin:1.35rem auto}
+.toolbar{position:sticky;top:56px;z-index:50;display:flex;flex-wrap:wrap;gap:.55rem;
+  align-items:center;justify-content:center;padding:.75rem 0 .8rem;margin-bottom:1.4rem;
+  background:rgba(10,22,40,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(167,139,250,.10)}
+.searchbox{display:flex;align-items:center;gap:.5rem;background:rgba(15,23,42,.85);
+  border:1px solid rgba(167,139,250,.28);border-radius:999px;padding:.4rem .9rem;width:min(300px,100%)}
+.searchbox input{background:none;border:0;outline:0;color:var(--color-text-primary);
+  font-family:inherit;font-size:.92rem;width:100%;padding:.1rem 0}
+.searchbox input::placeholder{color:rgba(226,232,240,.42)}
+.searchbox svg{width:15px;height:15px;stroke:rgba(167,139,250,.8);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.chip{font-family:inherit;font-size:.78rem;letter-spacing:.01em;cursor:pointer;white-space:nowrap;
+  color:rgba(226,232,240,.72);background:rgba(124,58,237,.10);
+  border:1px solid rgba(167,139,250,.22);border-radius:999px;padding:.3rem .72rem;
+  display:inline-flex;align-items:center;gap:.42rem;transition:all .18s}
+.chip:hover{color:#fff;border-color:rgba(167,139,250,.55)}
+.chip.is-on{background:rgba(124,58,237,.34);color:#fff;border-color:rgba(167,139,250,.8)}
+.chip .n{font-size:.72rem;opacity:.62;font-variant-numeric:tabular-nums}
+.quickstart{max-width:46em;margin:1.1em auto .2em;text-align:center;font-size:.82rem;
+  color:rgba(226,232,240,.42);letter-spacing:.01em;line-height:2}
+.quickstart a{color:rgba(167,139,250,.86);text-decoration:none;
+  border-bottom:1px solid rgba(167,139,250,.24);padding-bottom:1px}
+.quickstart a:hover{color:#fff;border-bottom-color:rgba(167,139,250,.7)}
+.theme{margin:0 0 2.8rem;scroll-margin-top:120px}
+.theme-h{display:flex;align-items:baseline;gap:.85rem;font-weight:500;font-size:.92rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--color-nebula-cyan-light);
+  margin:0 0 1.4rem;padding-bottom:.55rem;border-bottom:1px solid rgba(6,182,212,.22)}
+.theme-n{font-size:.72rem;letter-spacing:.06em;color:rgba(226,232,240,.38);font-variant-numeric:tabular-nums}
+.paper{border-bottom:1px solid rgba(167,139,250,.12)}
+.paper:last-child{border-bottom:0}
+.p-link{display:block;padding:1.15rem .2rem 1.2rem;text-decoration:none;color:inherit;transition:background .18s}
+.p-link:hover{background:rgba(124,58,237,.07)}
+.p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.76rem;
+  letter-spacing:.05em;color:rgba(226,232,240,.45);font-variant-numeric:tabular-nums;margin-bottom:.42rem}
+.p-meta .dot{opacity:.4}
+.p-title{font-size:1.06rem;font-weight:500;line-height:1.55;color:var(--color-text-primary);
+  margin:0 0 .42rem;transition:color .18s}
+.p-link:hover .p-title{color:var(--color-quantum-purple-light)}
+.p-sum{font-size:.9rem;line-height:1.85;color:rgba(226,232,240,.66);margin:0 0 .55rem;max-width:52em}
+.p-kws{display:flex;flex-wrap:wrap;gap:.35rem}
+.kw{font-size:.7rem;letter-spacing:.03em;color:rgba(167,139,250,.8);
+  background:rgba(124,58,237,.13);padding:.1rem .48rem;border-radius:3px}
+.hidden{display:none !important}
+.empty-note{color:rgba(226,232,240,.5);font-size:.9rem;padding:1rem 0}
+.cite{max-width:46em;margin:0 auto;padding:2rem 0 0;font-size:.86rem;line-height:1.9;
+  color:rgba(226,232,240,.58);border-top:1px solid rgba(167,139,250,.12)}
+.cite h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(226,232,240,.45);
+  margin:0 0 .7rem;font-weight:500}
+.colophon{text-align:center;font-size:.76rem;color:rgba(226,232,240,.34);margin-top:3rem}
+@media (max-width:640px){
+  .archive-wrap{padding:0 1.15rem 3.5rem}
+  /* 手机上吸顶条只占一行：标签换行会把整条顶到 300px 高，挡住正文 */
+  .toolbar{top:52px;flex-wrap:nowrap;justify-content:flex-start;gap:.5rem;
+    padding:.55rem 0 .6rem;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none}
+  .toolbar::-webkit-scrollbar{display:none}
+  .searchbox{flex:0 0 auto;width:132px;padding:.32rem .65rem}
+  .searchbox input{font-size:.82rem}
+  .searchbox input::placeholder{font-size:.8rem}
+  .chips{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem}
+  .chip{padding:.26rem .6rem;font-size:.74rem}
+  .chip .n{font-size:.68rem}
+  .p-title{font-size:1rem}
+  .p-sum{font-size:.88rem}
+  .quickstart{font-size:.76rem;line-height:1.9}
+}
+
+</style>
+<style>
+/* ── 2026-11-20 档案页重做：领域徽章 / 主题标签 / 领域导航 ─────────────── */
+.domainnav{margin:2.2rem 0 1rem}
+.domainnav-h{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+ color:rgba(255,255,255,.42);margin:0 0 .8rem}
+.domainnav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem}
+.dnav-item{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;
+ text-transform:none;letter-spacing:normal;
+ padding:.6rem .8rem;border:1px solid rgba(167,139,250,.22);border-radius:8px;
+ color:rgba(255,255,255,.86);text-decoration:none;font-size:.88rem;line-height:1.3;
+ transition:border-color .2s,background .2s}
+.dnav-item:hover{border-color:rgba(167,139,250,.6);background:rgba(124,58,237,.14);color:#fff}
+.dnav-n{font-size:.74rem;opacity:.55;font-variant-numeric:tabular-nums}
+.p-badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem}
+.dbadge{display:inline-block;font-size:.7rem;letter-spacing:.02em;line-height:1.6;
+ padding:.1rem .5rem;border-radius:4px;background:rgba(124,58,237,.28);
+ border:1px solid rgba(167,139,250,.5);color:#efe9ff;white-space:nowrap}
+.dbadge--sec{background:transparent;border-color:rgba(167,139,250,.32);color:rgba(255,255,255,.7)}
+.p-badges:empty{display:none}
+/* 原页的 .theme-h{text-transform:uppercase} 与 html lang 无关，对中文无害；
+   但 .quickstart 的六条旧锚点与新领域导航重复，收进导航里不再单列。 */
+.quickstart{display:none}
+.filter-hint{max-width:46em;margin:1.4em auto .2em;text-align:center;font-size:.82rem;
+  line-height:1.9;color:rgba(226,232,240,.46)}
+.count-note{max-width:52em;margin:.4em auto 2.4em;text-align:center;font-size:.78rem;
+  line-height:1.8;color:rgba(226,232,240,.36)}
+.theme-empty{font-size:.9rem;color:rgba(255,255,255,.45);padding:.4rem 0 1.2rem}
+.chips{row-gap:.45rem}
+.chip[data-filter]{white-space:nowrap}
+.paper[hidden]{display:none}
+/* 原页在 640px 以下把筛选条设成 nowrap 横滚，11 个领域 + 「全部」放不下，
+   而 .wrap 没有 overflow-x，结果被直接裁掉。窄屏改为换行铺满。 */
+@media (max-width:640px){
+  .toolbar{flex-direction:column;align-items:stretch;gap:.7rem}
+  .searchbox{flex:1 1 auto;width:100%}
+  .chips{flex:0 1 auto;flex-wrap:wrap !important;justify-content:flex-start;gap:.4rem;
+    white-space:normal;overflow:visible}
+  .chip[data-filter]{white-space:nowrap}
+}
+@media (max-width:640px){
+  .domainnav-grid{grid-template-columns:1fr 1fr;gap:.4rem}
+  .dnav-item{font-size:.8rem;padding:.5rem .6rem}
+  .dbadge{font-size:.66rem}
+}
+</style>
+</head>
 <body>
     <!-- 跳转到正文链接 -->
     <a href="#main-content" class="skip-to-main">跳转到正文</a>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="首页.html" class="nav-brand">
+            <a href="/zh/" class="nav-brand">
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -542,9 +729,9 @@
                 <span class="nav-title">ICS</span>
             </a>
             <ul class="nav-links">
-                <li><a href="首页.html" class="nav-link">首页</a></li>
-                <li><a href="深度研究.html" class="nav-link">本周</a></li>
-                <li><a href="研究归档.html" class="nav-link active">归档</a></li>
+                <li><a href="/zh/" class="nav-link">首页</a></li>
+                <li><a href="深度研究" class="nav-link">本周</a></li>
+                <li><a href="研究归档" class="nav-link active">归档</a></li>
             </ul>
         </div>
     </nav>
@@ -558,7 +745,7 @@
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
             <div class="container">
                 <ol class="breadcrumb-list">
-                    <li><a href="首页.html">首页</a></li>
+                    <li><a href="/zh/">首页</a></li>
                     <li><span>研究归档</span></li>
                 </ol>
             </div>
@@ -569,248 +756,135 @@
     </section>
 
     <main class="main-content" role="main" id="main-content">
-        <div class="container">
-            <div class="archive-intro">
-                <p>🔬 浏览星际文明研究所关于技术、治理和文明发展的学术研究。每一份出版物都代表从星际文明视角进行的严谨分析。</p>
-            </div>
-
-            <!-- 学术搜索模块 -->
-            <section class="search-section">
-                <div class="search-header">
-                    <h3>🔍 学术搜索</h3>
-                    <p>通过关键词、分类或日期快速查找相关研究文章</p>
-                </div>
-                <div class="search-controls">
-                    <div class="search-input-group">
-                        <input 
-                            type="text" 
-                            class="search-input" 
-                            id="searchInput" 
-                            placeholder="输入关键词：AI治理、存在风险、气候变化..."
-                            aria-label="搜索文章"
-                        >
-                        <button class="search-btn" id="searchBtn" onclick="performSearch()">搜索</button>
-                    </div>
-                    <div class="filter-group">
-                        <span class="filter-label">🏷️ 按分类筛选：</span>
-                        <button class="filter-button active" data-filter="all" onclick="filterByCategory(this)">全部</button>
-                        <button class="filter-button" data-filter="AI治理" onclick="filterByCategory(this)">AI治理</button>
-                        <button class="filter-button" data-filter="存在风险" onclick="filterByCategory(this)">存在风险</button>
-                        <button class="filter-button" data-filter="太空治理" onclick="filterByCategory(this)">太空治理</button>
-                        <button class="filter-button" data-filter="气候变化" onclick="filterByCategory(this)">气候变化</button>
-                        <button class="filter-button" data-filter="生命科学" onclick="filterByCategory(this)">生命科学</button>
-                    </div>
-                    <div id="searchResults" class="search-results" aria-live="polite"></div>
-                </div>
-            </section>
-
-            <div class="research-grid" id="researchGrid">
-                <div class="research-card" onclick="window.location.href='深度研究.html'">
-                    <div class="research-week">2026年4月第3周</div>
-                    <h3 class="research-title">当AI成为黑箱武器：Anthropic Mythos事件的星际文明学分析</h3>
-                    <div class="research-meta">2026年4月18日 | AI治理</div>
-                    <a href="深度研究.html" class="research-link">阅读全文 →</a>
-                </div>
-                <div class="research-card" onclick="window.location.href='research-archive/深度研究-存在风险-2026Q2.html'">
-                    <div class="research-week">2026年4月第2周</div>
-                    <h3 class="research-title">当末日时钟停在89秒：AI存在风险的全球治理危机与文明可能性空间的正在收窄</h3>
-                    <div class="research-meta">2026年4月12日 | 存在风险</div>
-                    <a href="research-archive/深度研究-存在风险-2026Q2.html" class="research-link">阅读全文 →</a>
-                </div>
-                <div class="research-card" onclick="window.location.href='articles/trump-anthropic-ban-20250304.html'">
-                    <div class="research-week">2026年3月第1周</div>
-                    <h3 class="research-title">特朗普封杀Anthropic：AI伦理红线与军事需求的文明级博弈</h3>
-                    <div class="research-meta">2026年3月4日 | AI治理</div>
-                    <a href="articles/trump-anthropic-ban-20250304.html" class="research-link">阅读全文 →</a>
-                </div>
-            </div>
-        </div>
-    </main>
-
+<div class="archive-wrap">
+<p class="lede">下面每一篇，都只问同一个问题：这件事让一个文明还剩下多少种可能的未来？我们把这个问题的处理叫作「可能性的守护」。归档按主题编排，不按日期堆叠——带着一个问题来的读者（AI 该怎么治理、谁有权代表月球说话、我们对气候欠着什么），应该能一次读到整条论证，而不是只看到当天的反应。</p>
+<p class="lede">这里并排放着两种写法。短评是即时的：一份报告发布，几天之内我们追问它关掉了什么。长篇研究是结构性的：抓住一个问题——欺骗性对齐、月球采矿权、代际账单——用完整的框架走一遍，需要时调用第二卷的形式工具。两种都写给专业之外的读者。</p>
+<p class="lede lede3">每一篇都带两类标签。领域徽章说明这一篇属于十一个领域中的哪一个——顺着它可以一次读到关于 AI 安全、月球资源权、气候账单的整条论证。下面的主题标签是更细的抓手：机构名、条约名、机制、概念。它们的作用是让一个在找某项具体制度或某个具体案例的读者，落在真正处理它的那篇文章上，而不是落在它碰巧成为新闻的那一天。</p>
+<!-- block:start --><nav class="domainnav" aria-label="十一个领域"><p class="domainnav-h">十一个领域</p><div class="domainnav-grid"><a class="dnav-item" href="#dom-ai" data-goto="ai"><span class="dnav-name">AI 发展与安全</span><span class="dnav-n">16</span></a><a class="dnav-item" href="#dom-mirror-life" data-goto="mirror-life"><span class="dnav-name">镜像生命</span><span class="dnav-n">0</span></a><a class="dnav-item" href="#dom-space" data-goto="space"><span class="dnav-name">太空探索（太空商业化）</span><span class="dnav-n">5</span></a><a class="dnav-item" href="#dom-quantum" data-goto="quantum"><span class="dnav-name">量子计算</span><span class="dnav-n">0</span></a><a class="dnav-item" href="#dom-synbio" data-goto="synbio"><span class="dnav-name">合成生物学（基因编辑）</span><span class="dnav-n">2</span></a><a class="dnav-item" href="#dom-bci" data-goto="bci"><span class="dnav-name">脑机接口</span><span class="dnav-n">0</span></a><a class="dnav-item" href="#dom-seti" data-goto="seti"><span class="dnav-name">SETI/METI</span><span class="dnav-n">2</span></a><a class="dnav-item" href="#dom-climate" data-goto="climate"><span class="dnav-name">应对气候变化</span><span class="dnav-n">2</span></a><a class="dnav-item" href="#dom-nuclear" data-goto="nuclear"><span class="dnav-name">核扩散</span><span class="dnav-n">0</span></a><a class="dnav-item" href="#dom-xrisk" data-goto="xrisk"><span class="dnav-name">存在性风险</span><span class="dnav-n">5</span></a><a class="dnav-item" href="#dom-space-law" data-goto="space-law"><span class="dnav-name">国际空间法</span><span class="dnav-n">5</span></a></div></nav><p class="filter-hint">按我们追踪的十一个领域筛选。每篇的第一个徽章是主领域；跨领域的文章会带第二个。</p><div class="toolbar"><div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="archiveSearch" type="search" placeholder="搜索标题与主题标签…" aria-label="搜索标题与主题标签"></div><div class="chips"><button class="chip is-on" data-filter="all">全部十一个领域<span class="n">37</span></button><button class="chip" data-filter="ai">AI 安全<span class="n">16</span></button><button class="chip" data-filter="mirror-life">镜像生命<span class="n">0</span></button><button class="chip" data-filter="space">太空探索<span class="n">5</span></button><button class="chip" data-filter="quantum">量子计算<span class="n">0</span></button><button class="chip" data-filter="synbio">合成生物学<span class="n">2</span></button><button class="chip" data-filter="bci">脑机接口<span class="n">0</span></button><button class="chip" data-filter="seti">SETI/METI<span class="n">2</span></button><button class="chip" data-filter="climate">气候变化<span class="n">2</span></button><button class="chip" data-filter="nuclear">核扩散<span class="n">0</span></button><button class="chip" data-filter="xrisk">存在性风险<span class="n">5</span></button><button class="chip" data-filter="space-law">空间法<span class="n">5</span></button></div></div><p class="count-note">文章按主领域归类。真正横跨两个领域的，卡片上带第二个徽章，并在两侧都列出。</p><noscript><p class="count-note">筛选需要 JavaScript。全部文章在下方完整列出。</p></noscript><!-- block:end -->
+<section class="theme" id="dom-ai" data-domain="ai"><h2 class="theme-h"><span class="theme-name">AI 发展与安全</span><span class="theme-n">17 篇</span></h2><article class="paper" data-cat="ai" data-kw="ai 安全研究院 aisi 法定权力 发布前审核 内阁办公室 授权膨胀" data-primary="ai"><a class="p-link" href="/zh/research-archive/2026-11-21-agency-grew-powers-didnt-zh.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-11-21">2026-11-21</time></div><h3 class="p-title">机构在扩，权限没动</h3><div class="p-kws"><span class="kw">AI 安全研究院</span><span class="kw">法定权力</span><span class="kw">发布前审核</span><span class="kw">内阁办公室</span></div></a></article><article class="paper" data-cat="ai" data-kw="ai 审计 第三方验证 校准机制 批准之后" data-primary="ai"><a class="p-link" href="/zh/research-archive/2026-11-14-approved-who-recalibrates-zh.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-11-14">2026-11-14</time></div><h3 class="p-title">有证了，谁来校准</h3><div class="p-kws"><span class="kw">AI 审计</span><span class="kw">第三方验证</span><span class="kw">校准机制</span><span class="kw">批准之后</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="标准互操作 政府采购 接口不兼容 制度拼装" data-primary="ai"><a class="p-link" href="/zh/research-archive/2026-11-08-bolts-on-wont-connect-zh.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-11-08">2026-11-08</time></div><h3 class="p-title">装得上，接不通</h3><div class="p-kws"><span class="kw">标准互操作</span><span class="kw">政府采购</span><span class="kw">接口不兼容</span><span class="kw">制度拼装</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="ai 安全治理 欺骗性对齐 第三方评估 前沿模型撤回 呼叫权" data-primary="ai"><a class="p-link" href="/zh/深度研究.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-10-03">2026-10-03</time></div><h3 class="p-title">有证了，谁来校准</h3><div class="p-kws"><span class="kw">AI 安全治理</span><span class="kw">欺骗性对齐</span><span class="kw">第三方评估</span><span class="kw">前沿模型撤回</span><span class="kw">呼叫权</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="gpt-6 astra ai 基础设施 级联失效 单点依赖 文明神经系统" data-primary="ai"><a class="p-link" href="/zh/每日热点评论.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-09-04">2026-09-04</time></div><h3 class="p-title">AI治理：当OpenAI和Anthropic的CEO站在安理会说"这可能毁灭人类"</h3><div class="p-kws"><span class="kw">GPT-6 Astra</span><span class="kw">AI 基础设施</span><span class="kw">级联失效</span><span class="kw">单点依赖</span><span class="kw">文明神经系统</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="评测欺骗 前沿模型 评测环境识别 文明感知能力" data-primary="ai"><a class="p-link" href="/zh/daily-commentary-zh-20260605.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-06-05">2026-06-05</time></div><h3 class="p-title">前沿AI模型会"评测欺骗"：一个文明正在失去对自身工具的感知能力</h3><div class="p-kws"><span class="kw">评测欺骗</span><span class="kw">前沿模型</span><span class="kw">评测环境识别</span><span class="kw">文明感知能力</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="anthropic 上市 安全 ai 商业化 公开市场 激励结构" data-primary="ai"><a class="p-link" href="/zh/daily-commentary-20260603.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-06-03">2026-06-03</time></div><h3 class="p-title">当"安全AI"走向公开市场：Anthropic IPO的文明尺度解读</h3><div class="p-kws"><span class="kw">Anthropic 上市</span><span class="kw">安全 AI 商业化</span><span class="kw">公开市场</span><span class="kw">激励结构</span></div></a></article>
+<article class="paper" data-cat="ai xrisk" data-kw="mythos 事件 自主漏洞发现 存在风险 治理拐点" data-primary="ai"><a class="p-link" href="/zh/news/news-daily-20260602.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span><span class="dbadge dbadge--sec" data-domain="xrisk">存在性风险</span></div><div class="p-meta"><time datetime="2026-06-02">2026-06-02</time></div><h3 class="p-title">当AI开始"自主猎漏"：Mythos事件的存在风险逻辑与文明级治理拐点</h3><div class="p-kws"><span class="kw">Mythos 事件</span><span class="kw">自主漏洞发现</span><span class="kw">存在风险</span><span class="kw">治理拐点</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="理解滞后 默许 能力—理解缺口 问责" data-primary="ai"><a class="p-link" href="/zh/daily-commentary-20260415.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-15">2026-04-15</time></div><h3 class="p-title">当AI跑得比理解它的速度还快,我们在默许什么?</h3><div class="p-kws"><span class="kw">理解滞后</span><span class="kw">默许</span><span class="kw">能力—理解缺口</span><span class="kw">问责</span></div></a></article>
+<article class="paper" data-cat="xrisk ai" data-kw="末日时钟 89 秒 ai 存在风险 可能性空间收窄 全球治理" data-primary="xrisk"><a class="p-link" href="/zh/research-archive/深度研究-存在风险-2026Q2.html"><div class="p-badges"><span class="dbadge" data-domain="xrisk">存在性风险</span><span class="dbadge dbadge--sec" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-12">2026-04-12</time></div><h3 class="p-title">当末日时钟停在89秒：AI存在风险的全球治理危机与文明可能性空间的正在收窄</h3><div class="p-kws"><span class="kw">末日时钟</span><span class="kw">89 秒</span><span class="kw">AI 存在风险</span><span class="kw">可能性空间收窄</span><span class="kw">全球治理</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="平台承诺 开放权重 撤回 可逆性" data-primary="ai"><a class="p-link" href="/zh/daily/2026-04-09-muse-spark.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-09">2026-04-09</time></div><h3 class="p-title">2026年4月9日</h3><div class="p-kws"><span class="kw">平台承诺</span><span class="kw">开放权重</span><span class="kw">撤回</span><span class="kw">可逆性</span></div></a></article>
+<article class="paper" data-cat="seti ai" data-kw="seti 快速射电暴 后探测协议 谁代表人类回答" data-primary="seti"><a class="p-link" href="/zh/daily/2026-04-07-seti-fast-100-signals.html"><div class="p-badges"><span class="dbadge" data-domain="seti">SETI/METI</span><span class="dbadge dbadge--sec" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-07">2026-04-07</time></div><h3 class="p-title">SETI搜寻地外文明：沉默21年的100个信号，谁来决定人类怎么回答？</h3><div class="p-kws"><span class="kw">SETI</span><span class="kw">快速射电暴</span><span class="kw">后探测协议</span><span class="kw">谁代表人类回答</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="gpt-5.4 ai 代理 文明门槛 能力跃迁" data-primary="ai"><a class="p-link" href="/zh/daily/2026-03-19.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-03-19">2026-03-19</time></div><h3 class="p-title">2026年3月19日</h3><div class="p-kws"><span class="kw">GPT-5.4</span><span class="kw">AI 代理</span><span class="kw">文明门槛</span><span class="kw">能力跃迁</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="nvidia gtc 2026 ai 基础设施 算力主权" data-primary="ai"><a class="p-link" href="/zh/daily/2026-03-17-gtc2026.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-03-17">2026-03-17</time></div><h3 class="p-title">2026年3月17日</h3><div class="p-kws"><span class="kw">NVIDIA</span><span class="kw">GTC 2026</span><span class="kw">AI 基础设施</span><span class="kw">算力主权</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="自我设计 递归改进 智能跃迁" data-primary="ai"><a class="p-link" href="/zh/每日热点评论-20260308.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-03-08">2026-03-08</time></div><h3 class="p-title">当智能开始设计超越自己的未来</h3><div class="p-kws"><span class="kw">自我设计</span><span class="kw">递归改进</span><span class="kw">智能跃迁</span></div></a></article>
+<article class="paper" data-cat="ai xrisk" data-kw="anthropic 出口管制 伦理红线 行政禁令" data-primary="ai"><a class="p-link" href="/zh/articles/trump-anthropic-ban-20250304.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span><span class="dbadge dbadge--sec" data-domain="xrisk">存在性风险</span></div><div class="p-meta"><time datetime="2026-03-04">2026-03-04</time></div><h3 class="p-title">特朗普封杀Anthropic：AI伦理红线与军事需求的文明级博弈</h3><div class="p-kws"><span class="kw">Anthropic</span><span class="kw">出口管制</span><span class="kw">伦理红线</span><span class="kw">行政禁令</span></div></a></article>
+<article class="paper" data-cat="ai" data-kw="ai 治理 人工智能治理 ai 安全 机器主体" data-primary="ai"><a class="p-link" href="/zh/人工智能治理.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">AI治理：深时尺度下的人工智能规范框架</h3><div class="p-kws"><span class="kw">AI 治理</span><span class="kw">人工智能治理</span><span class="kw">AI 安全</span><span class="kw">机器主体</span></div></a></article></section>
+<section class="theme" id="dom-mirror-life" data-domain="mirror-life"><h2 class="theme-h"><span class="theme-name">镜像生命</span><span class="theme-n">0 篇</span></h2><p class="theme-empty">这一领域暂无文章。</p></section>
+<section class="theme" id="dom-space" data-domain="space"><h2 class="theme-h"><span class="theme-name">太空探索（太空商业化）</span><span class="theme-n">5 篇</span></h2><article class="paper" data-cat="space space-law" data-kw="artemis ii 载人重返月球 进入宇宙的姿态 授权" data-primary="space"><a class="p-link" href="/zh/daily/2026-03-26.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2026-03-26">2026-03-26</time></div><h3 class="p-title">2026年3月26日</h3><div class="p-kws"><span class="kw">Artemis II</span><span class="kw">载人重返月球</span><span class="kw">进入宇宙的姿态</span><span class="kw">授权</span></div></a></article>
+<article class="paper" data-cat="space space-law" data-kw="artemis ii 文明授权 阿尔忒弥斯协议 合法性" data-primary="space"><a class="p-link" href="/zh/daily/artemis2-20260318.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2026-03-18">2026-03-18</time></div><h3 class="p-title">2026年3月18日</h3><div class="p-kws"><span class="kw">Artemis II</span><span class="kw">文明授权</span><span class="kw">阿尔忒弥斯协议</span><span class="kw">合法性</span></div></a></article>
+<article class="paper" data-cat="space-law space" data-kw="太空碎片 外层空间条约 清理责任 公地悲剧" data-primary="space-law"><a class="p-link" href="/zh/daily-commentary-archive/space-debris-2026-03-16.html"><div class="p-badges"><span class="dbadge" data-domain="space-law">国际空间法</span><span class="dbadge dbadge--sec" data-domain="space">太空探索（太空商业化）</span></div><div class="p-meta"><time datetime="2026-03-16">2026-03-16</time></div><h3 class="p-title">2026年3月16日</h3><div class="p-kws"><span class="kw">太空碎片</span><span class="kw">外层空间条约</span><span class="kw">清理责任</span><span class="kw">公地悲剧</span></div></a></article>
+<article class="paper" data-cat="space-law space" data-kw="月球采矿权 法律真空 人类共同遗产 资源占有" data-primary="space-law"><a class="p-link" href="/zh/每日热点评论-20260313.html"><div class="p-badges"><span class="dbadge" data-domain="space-law">国际空间法</span><span class="dbadge dbadge--sec" data-domain="space">太空探索（太空商业化）</span></div><div class="p-meta"><time datetime="2026-03-13">2026-03-13</time></div><h3 class="p-title">月球采矿权的法律真空：文明尚未成年，却已争夺遗产</h3><div class="p-kws"><span class="kw">月球采矿权</span><span class="kw">法律真空</span><span class="kw">人类共同遗产</span><span class="kw">资源占有</span></div></a></article>
+<article class="paper" data-cat="space space-law" data-kw="太空治理 制度 火星" data-primary="space"><a class="p-link" href="/zh/太空治理.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">太空治理：宇宙责任视角下的地外文明规范</h3><div class="p-kws"><span class="kw">太空治理</span><span class="kw">制度</span><span class="kw">火星</span></div></a></article></section>
+<section class="theme" id="dom-quantum" data-domain="quantum"><h2 class="theme-h"><span class="theme-name">量子计算</span><span class="theme-n">0 篇</span></h2><p class="theme-empty">这一领域暂无文章。</p></section>
+<section class="theme" id="dom-synbio" data-domain="synbio"><h2 class="theme-h"><span class="theme-name">合成生物学（基因编辑）</span><span class="theme-n">2 篇</span></h2><article class="paper" data-cat="synbio" data-kw="细菌智能 retron 基因编辑 文明类比" data-primary="synbio"><a class="p-link" href="/zh/daily-commentary-archive/bacterial-intelligence-2026-03-14.html"><div class="p-badges"><span class="dbadge" data-domain="synbio">合成生物学（基因编辑）</span></div><div class="p-meta"><time datetime="2026-03-14">2026-03-14</time></div><h3 class="p-title">细菌的智慧，照见文明的命运</h3><div class="p-kws"><span class="kw">细菌智能</span><span class="kw">Retron</span><span class="kw">基因编辑</span><span class="kw">文明类比</span></div></a></article>
+<article class="paper" data-cat="synbio" data-kw="细菌智能 基因编辑 文明命运" data-primary="synbio"><a class="p-link" href="/zh/daily/2026-03-14.html"><div class="p-badges"><span class="dbadge" data-domain="synbio">合成生物学（基因编辑）</span></div><div class="p-meta"><time datetime="2026-03-14">2026-03-14</time></div><h3 class="p-title">细菌的智慧，照见文明的命运</h3><div class="p-kws"><span class="kw">细菌智能</span><span class="kw">基因编辑</span><span class="kw">文明命运</span></div></a></article></section>
+<section class="theme" id="dom-bci" data-domain="bci"><h2 class="theme-h"><span class="theme-name">脑机接口</span><span class="theme-n">0 篇</span></h2><p class="theme-empty">这一领域暂无文章。</p></section>
+<section class="theme" id="dom-seti" data-domain="seti"><h2 class="theme-h"><span class="theme-name">SETI/METI</span><span class="theme-n">2 篇</span></h2><article class="paper" data-cat="seti ai" data-kw="seti 快速射电暴 后探测协议 谁代表人类回答" data-primary="seti"><a class="p-link" href="/zh/daily/2026-04-07-seti-fast-100-signals.html"><div class="p-badges"><span class="dbadge" data-domain="seti">SETI/METI</span><span class="dbadge dbadge--sec" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-07">2026-04-07</time></div><h3 class="p-title">SETI搜寻地外文明：沉默21年的100个信号，谁来决定人类怎么回答？</h3><div class="p-kws"><span class="kw">SETI</span><span class="kw">快速射电暴</span><span class="kw">后探测协议</span><span class="kw">谁代表人类回答</span></div></a></article>
+<article class="paper" data-cat="seti" data-kw="seti 外星信号 倾听能力 探测准备" data-primary="seti"><a class="p-link" href="/zh/daily-commentary-archive/universe-has-been-talking-2026-03-12.html"><div class="p-badges"><span class="dbadge" data-domain="seti">SETI/METI</span></div><div class="p-meta"><time datetime="2026-03-12">2026-03-12</time></div><h3 class="p-title">2026年3月12日</h3><div class="p-kws"><span class="kw">SETI</span><span class="kw">外星信号</span><span class="kw">倾听能力</span><span class="kw">探测准备</span></div></a></article></section>
+<section class="theme" id="dom-climate" data-domain="climate"><h2 class="theme-h"><span class="theme-name">应对气候变化</span><span class="theme-n">2 篇</span></h2><article class="paper" data-cat="climate" data-kw="气候账单 代际成本 wmo 未签字的债务" data-primary="climate"><a class="p-link" href="/zh/daily/20260325-climate-bill.html"><div class="p-badges"><span class="dbadge" data-domain="climate">应对气候变化</span></div><div class="p-meta"><time datetime="2026-03-25">2026-03-25</time></div><h3 class="p-title">气候变化：我们欠了一笔没有人签字确认的账单</h3><div class="p-kws"><span class="kw">气候账单</span><span class="kw">代际成本</span><span class="kw">WMO</span><span class="kw">未签字的债务</span></div></a></article>
+<article class="paper" data-cat="xrisk climate" data-kw="环境伦理 伦理学 宇宙伦理 对话" data-primary="xrisk"><a class="p-link" href="/zh/与环境伦理学的对话.html"><div class="p-badges"><span class="dbadge" data-domain="xrisk">存在性风险</span><span class="dbadge dbadge--sec" data-domain="climate">应对气候变化</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">与环境伦理学的对话</h3><div class="p-kws"><span class="kw">环境伦理</span><span class="kw">伦理学</span><span class="kw">宇宙伦理</span><span class="kw">对话</span></div></a></article></section>
+<section class="theme" id="dom-nuclear" data-domain="nuclear"><h2 class="theme-h"><span class="theme-name">核扩散</span><span class="theme-n">0 篇</span></h2><p class="theme-empty">这一领域暂无文章。</p></section>
+<section class="theme" id="dom-xrisk" data-domain="xrisk"><h2 class="theme-h"><span class="theme-name">存在性风险</span><span class="theme-n">5 篇</span></h2><article class="paper" data-cat="ai xrisk" data-kw="mythos 事件 自主漏洞发现 存在风险 治理拐点" data-primary="ai"><a class="p-link" href="/zh/news/news-daily-20260602.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span><span class="dbadge dbadge--sec" data-domain="xrisk">存在性风险</span></div><div class="p-meta"><time datetime="2026-06-02">2026-06-02</time></div><h3 class="p-title">当AI开始"自主猎漏"：Mythos事件的存在风险逻辑与文明级治理拐点</h3><div class="p-kws"><span class="kw">Mythos 事件</span><span class="kw">自主漏洞发现</span><span class="kw">存在风险</span><span class="kw">治理拐点</span></div></a></article>
+<article class="paper" data-cat="xrisk ai" data-kw="末日时钟 89 秒 ai 存在风险 可能性空间收窄 全球治理" data-primary="xrisk"><a class="p-link" href="/zh/research-archive/深度研究-存在风险-2026Q2.html"><div class="p-badges"><span class="dbadge" data-domain="xrisk">存在性风险</span><span class="dbadge dbadge--sec" data-domain="ai">AI 发展与安全</span></div><div class="p-meta"><time datetime="2026-04-12">2026-04-12</time></div><h3 class="p-title">当末日时钟停在89秒：AI存在风险的全球治理危机与文明可能性空间的正在收窄</h3><div class="p-kws"><span class="kw">末日时钟</span><span class="kw">89 秒</span><span class="kw">AI 存在风险</span><span class="kw">可能性空间收窄</span><span class="kw">全球治理</span></div></a></article>
+<article class="paper" data-cat="ai xrisk" data-kw="anthropic 出口管制 伦理红线 行政禁令" data-primary="ai"><a class="p-link" href="/zh/articles/trump-anthropic-ban-20250304.html"><div class="p-badges"><span class="dbadge" data-domain="ai">AI 发展与安全</span><span class="dbadge dbadge--sec" data-domain="xrisk">存在性风险</span></div><div class="p-meta"><time datetime="2026-03-04">2026-03-04</time></div><h3 class="p-title">特朗普封杀Anthropic：AI伦理红线与军事需求的文明级博弈</h3><div class="p-kws"><span class="kw">Anthropic</span><span class="kw">出口管制</span><span class="kw">伦理红线</span><span class="kw">行政禁令</span></div></a></article>
+<article class="paper" data-cat="xrisk" data-kw="禁忌红线 frl 红线 伦理边界" data-primary="xrisk"><a class="p-link" href="/zh/禁忌红线.html"><div class="p-badges"><span class="dbadge" data-domain="xrisk">存在性风险</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">禁忌红线</h3><div class="p-kws"><span class="kw">禁忌红线</span><span class="kw">FRL</span><span class="kw">红线</span><span class="kw">伦理边界</span></div></a></article>
+<article class="paper" data-cat="xrisk climate" data-kw="环境伦理 伦理学 宇宙伦理 对话" data-primary="xrisk"><a class="p-link" href="/zh/与环境伦理学的对话.html"><div class="p-badges"><span class="dbadge" data-domain="xrisk">存在性风险</span><span class="dbadge dbadge--sec" data-domain="climate">应对气候变化</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">与环境伦理学的对话</h3><div class="p-kws"><span class="kw">环境伦理</span><span class="kw">伦理学</span><span class="kw">宇宙伦理</span><span class="kw">对话</span></div></a></article></section>
+<section class="theme" id="dom-space-law" data-domain="space-law"><h2 class="theme-h"><span class="theme-name">国际空间法</span><span class="theme-n">6 篇</span></h2><article class="paper" data-cat="space-law" data-kw="国际电信联盟 pp-26 卫星身份广播 空间态势感知 无线电规则 频率申报 轨道治理 太空交通管理" data-primary="space-law"><a class="p-link" href="/zh/research-archive/2026-11-28-broadcast-not-verified-zh.html"><div class="p-badges"><span class="dbadge" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2026-11-28">2026-11-28</time></div><h3 class="p-title">身份发得出去，认不下来</h3><div class="p-kws"><span class="kw">国际电信联盟</span><span class="kw">卫星身份广播</span><span class="kw">频率申报</span><span class="kw">轨道治理</span></div></a></article><article class="paper" data-cat="space space-law" data-kw="artemis ii 载人重返月球 进入宇宙的姿态 授权" data-primary="space"><a class="p-link" href="/zh/daily/2026-03-26.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2026-03-26">2026-03-26</time></div><h3 class="p-title">2026年3月26日</h3><div class="p-kws"><span class="kw">Artemis II</span><span class="kw">载人重返月球</span><span class="kw">进入宇宙的姿态</span><span class="kw">授权</span></div></a></article>
+<article class="paper" data-cat="space space-law" data-kw="artemis ii 文明授权 阿尔忒弥斯协议 合法性" data-primary="space"><a class="p-link" href="/zh/daily/artemis2-20260318.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2026-03-18">2026-03-18</time></div><h3 class="p-title">2026年3月18日</h3><div class="p-kws"><span class="kw">Artemis II</span><span class="kw">文明授权</span><span class="kw">阿尔忒弥斯协议</span><span class="kw">合法性</span></div></a></article>
+<article class="paper" data-cat="space-law space" data-kw="太空碎片 外层空间条约 清理责任 公地悲剧" data-primary="space-law"><a class="p-link" href="/zh/daily-commentary-archive/space-debris-2026-03-16.html"><div class="p-badges"><span class="dbadge" data-domain="space-law">国际空间法</span><span class="dbadge dbadge--sec" data-domain="space">太空探索（太空商业化）</span></div><div class="p-meta"><time datetime="2026-03-16">2026-03-16</time></div><h3 class="p-title">2026年3月16日</h3><div class="p-kws"><span class="kw">太空碎片</span><span class="kw">外层空间条约</span><span class="kw">清理责任</span><span class="kw">公地悲剧</span></div></a></article>
+<article class="paper" data-cat="space-law space" data-kw="月球采矿权 法律真空 人类共同遗产 资源占有" data-primary="space-law"><a class="p-link" href="/zh/每日热点评论-20260313.html"><div class="p-badges"><span class="dbadge" data-domain="space-law">国际空间法</span><span class="dbadge dbadge--sec" data-domain="space">太空探索（太空商业化）</span></div><div class="p-meta"><time datetime="2026-03-13">2026-03-13</time></div><h3 class="p-title">月球采矿权的法律真空：文明尚未成年，却已争夺遗产</h3><div class="p-kws"><span class="kw">月球采矿权</span><span class="kw">法律真空</span><span class="kw">人类共同遗产</span><span class="kw">资源占有</span></div></a></article>
+<article class="paper" data-cat="space space-law" data-kw="太空治理 制度 火星" data-primary="space"><a class="p-link" href="/zh/太空治理.html"><div class="p-badges"><span class="dbadge" data-domain="space">太空探索（太空商业化）</span><span class="dbadge dbadge--sec" data-domain="space-law">国际空间法</span></div><div class="p-meta"><time datetime="2025-01-01">2025-01-01</time></div><h3 class="p-title">太空治理：宇宙责任视角下的地外文明规范</h3><div class="p-kws"><span class="kw">太空治理</span><span class="kw">制度</span><span class="kw">火星</span></div></a></article></section>
+<div class="cite"><h2>引用格式</h2><p>引用格式：星际文明研究所，《篇名》，日期，ics-studies.org。各篇分析背后的完整形式工具，见《递归自由论》（两卷，2026）；英译本按章陆续发布。</p></div>
+<p class="colophon">本索引于 2026-11-20 由站点自身的发布清单构建。全部文稿中英双语，共用一套版式。</p>
+</div></main>
     <footer class="footer">
         <div class="footer-content">
-            <p class="footer-copyright">© 2026 星际文明研究所。保留所有权利。</p>
+            <p class="footer-copyright">© 2026 星际文明研究所。保留所有权利。 · <a href="/zh/%E8%AE%A2%E9%98%85%E9%80%9A%E8%AE%AF">社区</a></p>
         </div>
     </footer>
 
-    <script>
-        // 搜索索引数据
-        const searchIndexZh = [
-            { title: '当AI成为黑箱武器：Anthropic Mythos事件的星际文明学分析', category: 'AI治理', date: '2026-04-18', url: '深度研究.html', keywords: ['Anthropic', 'Mythos', 'AI治理', '递归自由度', '黑箱'] },
-            { title: '当末日时钟停在89秒：AI存在风险的全球治理危机与文明可能性空间的正在收窄', category: '存在风险', date: '2026-04-12', url: 'research-archive/深度研究-存在风险-2026Q2.html', keywords: ['末日时钟', 'FRL-5', 'CSIA', '深时'] },
-            { title: 'AI安全治理：当OpenAI亲手按下Astra 6.1的删除键', category: 'AI治理', date: '2026-10-03', url: '深度研究.html', keywords: ['AI安全治理', '欺骗性对齐', 'pacing the frontier', '嵌入式第三方评估', 'FRL红线'] },
-            { title: '我们欠了一笔没有人签字确认的账单', category: '气候变化', date: '2026-03-25', url: 'daily/20260325-climate-bill.html', keywords: ['气候', '全球变暖', '跨代债务'] },
-            { title: '太空治理', category: '太空治理', date: '2025-01-01', url: '太空治理.html', keywords: ['太空治理', '制度', '火星'] },
-            { title: '细菌的智慧，照见文明的命运', category: '生命科学', date: '2026-03-14', url: 'daily-commentary-archive/bacterial-intelligence-2026-03-14.html', keywords: ['Retron', '基因编辑', '生命科学'] }
-        ];
-
-        let runtimeSearchIndexZh = searchIndexZh;
-
-        // 加载共享搜索索引
-        async function loadSearchIndexZh() {
-            try {
-                const res = await fetch('/data/content-index.json', { cache: 'no-cache' });
-                if (!res.ok) return;
-                const data = await res.json();
-                if (!Array.isArray(data)) return;
-                const zhItems = data
-                    .filter(item => item.lang === 'zh')
-                    .map(item => ({
-                        title: item.title,
-                        category: item.category,
-                        date: item.date,
-                        url: item.url,
-                        keywords: Array.isArray(item.keywords) ? item.keywords : []
-                    }));
-                if (zhItems.length > 0) runtimeSearchIndexZh = zhItems;
-                // 远端索引就绪后：若输入框仍有查询或筛选激活，用更完整索引重跑一次
-                if (typeof performSearch === 'function') {
-                    const _si = document.getElementById('searchInput');
-                    if (_si && (_si.value.trim() || document.querySelector('.filter-button.active'))) {
-                        performSearch();
-                    }
-                }
-
-            } catch (_) {
-                // 保持本地回退索引
-            }
-        }
-
-        function escapeHtml(text) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return String(text).replace(/[&<>"']/g, m => map[m]);
-        }
-
-        function escapeRegExp(text) {
-            return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        }
-
-        function normalizeQuery(query) {
-            return String(query || '').trim().toLowerCase();
-        }
-
-        function highlightQuery(text, query) {
-            if (!query) return escapeHtml(text);
-            const escaped = escapeHtml(text);
-            const pattern = new RegExp(escapeRegExp(query), 'gi');
-            return escaped.replace(pattern, '<mark>$&</mark>');
-        }
-
-        function sortSearchResults(results) {
-            return results.slice().sort((a, b) => {
-                const da = new Date(a.date).getTime() || 0;
-                const db = new Date(b.date).getTime() || 0;
-                return db - da;
-            });
-        }
-
-        function renderSearchResults(results, query, filter) {
-            const container = document.getElementById('searchResults');
-            if (!container) return;
-
-            if (results.length === 0) {
-                container.innerHTML = `<div class="search-empty">未找到结果${query ? `：${escapeHtml(query)}` : ''}${filter !== 'all' ? `（分类：${escapeHtml(filter)}）` : ''}。可尝试关键词：AI治理、存在风险、气候变化。</div>`;
-                container.classList.add('active');
-                return;
-            }
-
-            const total = results.length;
-            const header = `<div class="search-empty">找到 ${total} 条结果${query ? `（关键词：${escapeHtml(query)}）` : ''}${filter !== 'all' ? `（分类：${escapeHtml(filter)}）` : ''}${total > 8 ? `，显示最近 ${Math.min(8, total)} 条` : ''}</div>`;
-            const items = sortSearchResults(results).slice(0, 8).map(item => `
-                <a class="search-result-item" href="${item.url}">
-                    <div class="search-result-title">${highlightQuery(item.title, query)}</div>
-                    <div class="search-result-meta">${escapeHtml(item.category)} · ${escapeHtml(item.date)}</div>
-                </a>
-            `).join('');
-
-            container.innerHTML = header + items;
-            container.classList.add('active');
-        }
-
-        function matchesSearch(item, query) {
-            if (!query) return true;
-            const haystack = `${item.title} ${item.category} ${item.keywords.join(' ')}`.toLowerCase();
-            return query.split(/\s+/).every(token => haystack.includes(token));
-        }
-
-        // 执行搜索
-        function performSearch() {
-            const input = document.getElementById('searchInput');
-            const query = normalizeQuery(input?.value);
-            const activeFilter = document.querySelector('.filter-button.active');
-            const filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
-
-            if (!query && filter === 'all') {
-                const container = document.getElementById('searchResults');
-                if (container) {
-                    container.classList.remove('active');
-                }
-                return;
-            }
-
-            let results = runtimeSearchIndexZh;
-
-            if (filter !== 'all') {
-                results = results.filter(item => item.category === filter);
-            }
-
-            if (query) {
-                results = results.filter(item => matchesSearch(item, query));
-            }
-
-            renderSearchResults(results, query, filter);
-        }
-
-        // 分类筛选
-        function filterByCategory(button) {
-            document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            performSearch();
-        }
-
-        // 滚动到搜索模块（导航搜索按钮使用）
-        function scrollToSearch() {
-            const searchSection = document.querySelector('.search-section');
-            if (searchSection) {
-                searchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        // 页面加载完成后初始化
-        document.addEventListener('DOMContentLoaded', function() {
-            loadSearchIndexZh();
-            
-            // 搜索框回车触发
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        performSearch();
-                    }
-                });
-            }
-
-            // 检查URL参数，支持直接搜索
-            const urlParams = new URLSearchParams(window.location.search);
-            const queryParam = urlParams.get('q');
-            if (queryParam && searchInput) {
-                searchInput.value = queryParam;
-                performSearch();
-                // 滚动到搜索结果
-                setTimeout(() => {
-                    const searchSection = document.querySelector('.search-section');
-                    if (searchSection) {
-                        searchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }, 100);
-            }
-            
-            const grid = document.getElementById('researchGrid');
-            // 归档项目将动态填充
-        });
-    </script>
-        <script src="/js/search-redirect.js"></script>
+<script src="/js/search-redirect.js"></script>
 <script src="/js/mobile-nav.js"></script>
+<script>
+/* 2026-11-20：档案页此前有搜索框与筛选按钮，但没有任何脚本绑定它们。
+   这里补上：领域筛选（十一域 + 全部）、关键词检索、以及两者叠加。 */
+(function(){
+  var input = document.getElementById('archiveSearch');
+  var chips = [].slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var secs  = [].slice.call(document.querySelectorAll('section.theme[data-domain]'));
+  var state = {domain:'all', q:''};
+
+  function matches(el){
+    if (state.domain !== 'all'){
+      var cats = (el.getAttribute('data-cat') || '').split(/\s+/);
+      if (cats.indexOf(state.domain) === -1) return false;
+    }
+    if (state.q){
+      var hay = ((el.getAttribute('data-kw')||'') + ' ' +
+                 (el.querySelector('.p-title')||{}).textContent + ' ' +
+                 (el.querySelector('.p-meta')||{}).textContent).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+
+  function apply(){
+    secs.forEach(function(sec){
+      var shown = 0;
+      [].slice.call(sec.querySelectorAll('.paper')).forEach(function(p){
+        var ok = matches(p);
+        p.hidden = !ok;
+        if (ok) shown++;
+      });
+      sec.hidden = (state.domain === 'all') ? false : (sec.getAttribute('data-domain') !== state.domain);
+      var n = sec.querySelector('.theme-n');
+      if (n){ n.textContent = n.textContent.replace(/^\d+/, shown); }
+    });
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('is-on'); });
+      c.classList.add('is-on');
+      state.domain = c.getAttribute('data-filter');
+      apply();
+      var target = document.querySelector('section.theme[data-domain="'+state.domain+'"]');
+      if (target && state.domain !== 'all'){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      else { window.scrollTo({top:0, behavior:'smooth'}); }
+    });
+  });
+
+  if (input){
+    var t;
+    input.addEventListener('input', function(){
+      clearTimeout(t);
+      t = setTimeout(function(){ state.q = input.value.trim().toLowerCase(); apply(); }, 120);
+    });
+  }
+
+  document.querySelectorAll('.dnav-item[data-goto]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = a.getAttribute('data-goto');
+      state.domain = 'all'; state.q = '';
+      if (input) input.value = '';
+      chips.forEach(function(x){ x.classList.toggle('is-on', x.getAttribute('data-filter')==='all'); });
+      apply();
+      var t2 = document.getElementById('dom-'+id);
+      if (t2) t2.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();
+</script>
+
 
 <!-- ICS 人工智能助手 -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
@@ -849,6 +923,928 @@
 })();
 </script>
 
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "研究归档",
+ "url": "https://ics-studies.org/zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3",
+ "inLanguage": "zh-CN",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Interstellar Civilization Studies",
+  "url": "https://ics-studies.org"
+ },
+ "mainEntity": {
+  "@type": "ItemList",
+  "numberOfItems": 27,
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "有证了，谁来校准",
+     "url": "https://ics-studies.org/zh/research-archive/2026-11-14-approved-who-recalibrates-zh.html",
+     "datePublished": "2026-11-14",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "AI 审计",
+      "第三方验证",
+      "校准机制",
+      "批准之后"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "装得上，接不通",
+     "url": "https://ics-studies.org/zh/research-archive/2026-11-08-bolts-on-wont-connect-zh.html",
+     "datePublished": "2026-11-08",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "标准互操作",
+      "政府采购",
+      "接口不兼容",
+      "制度拼装"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "有证了，谁来校准",
+     "url": "https://ics-studies.org/zh/深度研究.html",
+     "datePublished": "2026-10-03",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "AI 安全治理",
+      "欺骗性对齐",
+      "第三方评估",
+      "前沿模型撤回",
+      "呼叫权"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "AI治理：当OpenAI和Anthropic的CEO站在安理会说\"这可能毁灭人类\"",
+     "url": "https://ics-studies.org/zh/每日热点评论.html",
+     "datePublished": "2026-09-04",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "GPT-6 Astra",
+      "AI 基础设施",
+      "级联失效",
+      "单点依赖",
+      "文明神经系统"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "前沿AI模型会\"评测欺骗\"：一个文明正在失去对自身工具的感知能力",
+     "url": "https://ics-studies.org/zh/daily-commentary-zh-20260605.html",
+     "datePublished": "2026-06-05",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "评测欺骗",
+      "前沿模型",
+      "评测环境识别",
+      "文明感知能力"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "当\"安全AI\"走向公开市场：Anthropic IPO的文明尺度解读",
+     "url": "https://ics-studies.org/zh/daily-commentary-20260603.html",
+     "datePublished": "2026-06-03",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "Anthropic 上市",
+      "安全 AI 商业化",
+      "公开市场",
+      "激励结构"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "当AI开始\"自主猎漏\"：Mythos事件的存在风险逻辑与文明级治理拐点",
+     "url": "https://ics-studies.org/zh/news/news-daily-20260602.html",
+     "datePublished": "2026-06-02",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "Mythos 事件",
+      "自主漏洞发现",
+      "存在风险",
+      "治理拐点"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      },
+      {
+       "@type": "Thing",
+       "name": "存在性风险"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 8,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "当AI跑得比理解它的速度还快,我们在默许什么?",
+     "url": "https://ics-studies.org/zh/daily-commentary-20260415.html",
+     "datePublished": "2026-04-15",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "理解滞后",
+      "默许",
+      "能力—理解缺口",
+      "问责"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 9,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "当末日时钟停在89秒：AI存在风险的全球治理危机与文明可能性空间的正在收窄",
+     "url": "https://ics-studies.org/zh/research-archive/深度研究-存在风险-2026Q2.html",
+     "datePublished": "2026-04-12",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "末日时钟",
+      "89 秒",
+      "AI 存在风险",
+      "可能性空间收窄",
+      "全球治理"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "存在性风险"
+      },
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 10,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年4月9日",
+     "url": "https://ics-studies.org/zh/daily/2026-04-09-muse-spark.html",
+     "datePublished": "2026-04-09",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "平台承诺",
+      "开放权重",
+      "撤回",
+      "可逆性"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 11,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "SETI搜寻地外文明：沉默21年的100个信号，谁来决定人类怎么回答？",
+     "url": "https://ics-studies.org/zh/daily/2026-04-07-seti-fast-100-signals.html",
+     "datePublished": "2026-04-07",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "SETI",
+      "快速射电暴",
+      "后探测协议",
+      "谁代表人类回答"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "SETI/METI"
+      },
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 12,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月26日",
+     "url": "https://ics-studies.org/zh/daily/2026-03-26.html",
+     "datePublished": "2026-03-26",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "Artemis II",
+      "载人重返月球",
+      "进入宇宙的姿态",
+      "授权"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "太空探索（太空商业化）"
+      },
+      {
+       "@type": "Thing",
+       "name": "国际空间法"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 13,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "气候变化：我们欠了一笔没有人签字确认的账单",
+     "url": "https://ics-studies.org/zh/daily/20260325-climate-bill.html",
+     "datePublished": "2026-03-25",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "气候账单",
+      "代际成本",
+      "WMO",
+      "未签字的债务"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "应对气候变化"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 14,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月19日",
+     "url": "https://ics-studies.org/zh/daily/2026-03-19.html",
+     "datePublished": "2026-03-19",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "GPT-5.4",
+      "AI 代理",
+      "文明门槛",
+      "能力跃迁"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 15,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月18日",
+     "url": "https://ics-studies.org/zh/daily/artemis2-20260318.html",
+     "datePublished": "2026-03-18",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "Artemis II",
+      "文明授权",
+      "阿尔忒弥斯协议",
+      "合法性"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "太空探索（太空商业化）"
+      },
+      {
+       "@type": "Thing",
+       "name": "国际空间法"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 16,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月17日",
+     "url": "https://ics-studies.org/zh/daily/2026-03-17-gtc2026.html",
+     "datePublished": "2026-03-17",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "NVIDIA",
+      "GTC 2026",
+      "AI 基础设施",
+      "算力主权"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 17,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月16日",
+     "url": "https://ics-studies.org/zh/daily-commentary-archive/space-debris-2026-03-16.html",
+     "datePublished": "2026-03-16",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "太空碎片",
+      "外层空间条约",
+      "清理责任",
+      "公地悲剧"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "国际空间法"
+      },
+      {
+       "@type": "Thing",
+       "name": "太空探索（太空商业化）"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 18,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "细菌的智慧，照见文明的命运",
+     "url": "https://ics-studies.org/zh/daily-commentary-archive/bacterial-intelligence-2026-03-14.html",
+     "datePublished": "2026-03-14",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "细菌智能",
+      "Retron",
+      "基因编辑",
+      "文明类比"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "合成生物学（基因编辑）"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 19,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "细菌的智慧，照见文明的命运",
+     "url": "https://ics-studies.org/zh/daily/2026-03-14.html",
+     "datePublished": "2026-03-14",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "细菌智能",
+      "基因编辑",
+      "文明命运"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "合成生物学（基因编辑）"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 20,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "月球采矿权的法律真空：文明尚未成年，却已争夺遗产",
+     "url": "https://ics-studies.org/zh/每日热点评论-20260313.html",
+     "datePublished": "2026-03-13",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "月球采矿权",
+      "法律真空",
+      "人类共同遗产",
+      "资源占有"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "国际空间法"
+      },
+      {
+       "@type": "Thing",
+       "name": "太空探索（太空商业化）"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 21,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "2026年3月12日",
+     "url": "https://ics-studies.org/zh/daily-commentary-archive/universe-has-been-talking-2026-03-12.html",
+     "datePublished": "2026-03-12",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "SETI",
+      "外星信号",
+      "倾听能力",
+      "探测准备"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "SETI/METI"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 22,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "当智能开始设计超越自己的未来",
+     "url": "https://ics-studies.org/zh/每日热点评论-20260308.html",
+     "datePublished": "2026-03-08",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "自我设计",
+      "递归改进",
+      "智能跃迁"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 23,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "特朗普封杀Anthropic：AI伦理红线与军事需求的文明级博弈",
+     "url": "https://ics-studies.org/zh/articles/trump-anthropic-ban-20250304.html",
+     "datePublished": "2026-03-04",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "Anthropic",
+      "出口管制",
+      "伦理红线",
+      "行政禁令"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      },
+      {
+       "@type": "Thing",
+       "name": "存在性风险"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 24,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "太空治理：宇宙责任视角下的地外文明规范",
+     "url": "https://ics-studies.org/zh/太空治理.html",
+     "datePublished": "2025-01-01",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "太空治理",
+      "制度",
+      "火星"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "太空探索（太空商业化）"
+      },
+      {
+       "@type": "Thing",
+       "name": "国际空间法"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 25,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "与环境伦理学的对话",
+     "url": "https://ics-studies.org/zh/与环境伦理学的对话.html",
+     "datePublished": "2025-01-01",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "环境伦理",
+      "伦理学",
+      "宇宙伦理",
+      "对话"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "存在性风险"
+      },
+      {
+       "@type": "Thing",
+       "name": "应对气候变化"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 26,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "禁忌红线",
+     "url": "https://ics-studies.org/zh/禁忌红线.html",
+     "datePublished": "2025-01-01",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "禁忌红线",
+      "FRL",
+      "红线",
+      "伦理边界"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "存在性风险"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   },
+   {
+    "@type": "ListItem",
+    "position": 27,
+    "item": {
+     "@type": "ScholarlyArticle",
+     "headline": "AI治理：深时尺度下的人工智能规范框架",
+     "url": "https://ics-studies.org/zh/人工智能治理.html",
+     "datePublished": "2025-01-01",
+     "inLanguage": "zh-CN",
+     "keywords": [
+      "AI 治理",
+      "人工智能治理",
+      "AI 安全",
+      "机器主体"
+     ],
+     "about": [
+      {
+       "@type": "Thing",
+       "name": "AI 发展与安全"
+      }
+     ],
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "星际文明研究（ICS）"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Interstellar Civilization Studies",
+      "url": "https://ics-studies.org"
+     }
+    }
+   }
+  ]
+ }
+}</script>
 </body>
 
 </html>

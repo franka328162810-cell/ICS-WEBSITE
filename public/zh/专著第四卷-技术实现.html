@@ -1,0 +1,1006 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+    <meta name="theme-color" content="#a78bfa">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第二版第四卷：技术实现 | 星际文明学</title>
+    <meta name="description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="星际文明学 | ICS">
+    <meta property="og:title" content="第二版第四卷：技术实现 | 星际文明学">
+    <meta property="og:description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+    <meta property="og:image" content="https://ics-studies.org/images/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="第二版第四卷：技术实现 | 星际文明学">
+    <meta name="twitter:description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="../css/ics-sizefix.css">
+    <link rel="stylesheet" href="../css/ics-zh.css">
+    <style>
+        :root {
+            --color-deep-space: #0a1628;
+            --color-quantum-purple: #7c3aed;
+            --color-quantum-purple-light: #a78bfa;
+            --color-nebula-cyan: #06b6d4;
+            --color-nebula-cyan-light: #22d3ee;
+            --color-energy-gold: #f59e0b;
+            --color-energy-gold-light: #fbbf24;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #e2e8f0;
+            --font-zh-title: 'Noto Serif SC', serif;
+            --font-zh-body: 'Noto Sans SC', sans-serif;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-zh-body);
+            font-weight: 300;
+            background: var(--color-deep-space);
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+            transition: all var(--transition-normal);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            width: 44px;
+            height: 44px;
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-title {
+            font-family: var(--font-zh-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .nav-subtitle {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-family: var(--font-zh-title);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--color-quantum-purple-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-search {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color var(--transition-normal);
+        }
+
+        .nav-search:hover {
+            color: var(--color-quantum-purple-light);
+        }
+
+        .nav-search svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            font-family: var(--font-zh-title);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all var(--transition-normal);
+        }
+
+        .lang-btn.active {
+            background: rgba(167, 139, 250, 0.2);
+            color: var(--color-quantum-purple-light);
+        }
+
+        .nav-contact {
+            font-family: var(--font-zh-title);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--color-quantum-purple), var(--color-nebula-cyan));
+            color: var(--color-text-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all var(--transition-normal);
+        }
+
+        .nav-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(167, 139, 250, 0.3);
+        }
+
+        .page-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0;
+            overflow: hidden;
+        }
+
+        .page-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .nebula-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--color-quantum-purple), transparent);
+            top: -200px;
+            left: -100px;
+        }
+
+        .nebula-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--color-nebula-cyan), transparent);
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .zh-page-title {
+            font-family: var(--font-zh-title);
+            font-size: clamp(3.5rem, 4.5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, var(--color-quantum-purple-light) 50%, var(--color-nebula-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1em;
+            line-height: 1.5;
+        }
+
+        .hero-intro-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25), 0 2px 8px rgba(6, 182, 212, 0.12);
+
+            transition: box-shadow 0.3s, transform 0.3s;
+            transform: translateY(0);
+
+        }
+
+        .hero-intro-card:hover {
+            box-shadow: 0 16px 48px rgba(124, 58, 237, 0.35), 0 4px 16px rgba(6, 182, 212, 0.18);
+
+            transform: translateY(-12px) scale(1.03);
+
+        }
+
+        .hero-intro-card p {
+            font-size: 1.0625rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 2.0;
+            text-align: left;
+            letter-spacing: 0.02em;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 4rem 0;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .zh-section-title {
+            font-family: var(--font-zh-title);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, var(--color-quantum-purple-light) 50%, var(--color-nebula-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .zh-subsection-title {
+            font-family: var(--font-zh-title);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-energy-gold);
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .zh-subsection-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 1.8rem;
+            background: linear-gradient(135deg, var(--color-energy-gold), var(--color-energy-gold-light));
+            border-radius: 2px;
+        }
+
+        .content-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            transition: all var(--transition-normal);
+        }
+
+        .content-card:hover {
+            border-color: rgba(167, 139, 250, 0.4);
+            box-shadow: 0 8px 32px rgba(167, 139, 250, 0.2);
+        }
+
+        .content-card p {
+            font-size: 1.0625rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+            text-align: left;
+        }
+
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
+            border-left: 4px solid var(--color-nebula-cyan);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-box p {
+            font-size: 1.0625rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.9;
+            letter-spacing: 0.02em;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .info-list li {
+            font-size: 1.0625rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        .info-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-nebula-cyan);
+            font-size: 1.2rem;
+        }
+
+        .architecture-diagram {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .architecture-svg {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.4);
+            box-shadow: 0 8px 24px rgba(167, 139, 250, 0.2);
+        }
+
+        .stat-number {
+            font-family: var(--font-zh-title);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-energy-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9375rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .related-links {
+            margin: 4rem 0 2rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+
+        .link-item:hover {
+            transform: translateX(8px);
+            border-color: rgba(167, 139, 250, 0.5);
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        .link-text {
+            font-size: 0.9375rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .link-arrow {
+            font-size: 1.5rem;
+            color: var(--color-nebula-cyan);
+            transition: transform var(--transition-normal);
+        }
+
+        .link-item:hover .link-arrow {
+            transform: translateX(4px);
+        }
+
+        .footer {
+            background: rgba(10, 22, 40, 0.95);
+            border-top: 1px solid rgba(167, 139, 250, 0.1);
+            padding: 3rem 0 1rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo-title {
+            font-family: var(--font-zh-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .footer-logo-sub {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-desc {
+            font-size: 0.875rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-zh-title);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+            transition: color var(--transition-normal);
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-quantum-purple-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(167, 139, 250, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.4);
+            transition: color var(--transition-normal);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-quantum-purple-light);
+        }
+
+        @media (max-width: 1024px) {
+.footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+}
+
+        @media (max-width: 768px) {
+.nav-links {
+                display: none;
+            }
+.zh-page-title {
+                font-size: 2rem;
+            }
+.zh-section-title {
+                font-size: 1.75rem;
+            }
+.content-card {
+                padding: 1.5rem;
+            }
+.footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+.footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+.links-grid {
+                grid-template-columns: 1fr;
+            }
+.stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+}
+    </style>
+    <!-- ICS-SEO-START -->
+    <link rel="canonical" href="https://ics-studies.org/zh/专著第四卷-技术实现">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/work-volume-4">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/专著第四卷-技术实现">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/work-volume-4">
+    <meta name="description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+
+    <meta property="og:type" content="article">
+
+    <meta property="og:title" content="第二版第四卷：技术实现 | 星际文明学">
+
+    <meta property="og:description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+
+    <meta property="og:url" content="https://ics-studies.org/zh/专著第四卷-技术实现">
+    <meta property="og:site_name" content="Interstellar Civilization Studies">
+
+    <meta property="og:locale" content="zh_CN">
+
+    <meta property="og:locale:alternate" content="en">
+    <meta property="og:image" content="https://ics-studies.org/images/og-default.jpg">
+
+    <meta property="og:image:width" content="1200">
+
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:image:type" content="image/jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="第二版第四卷：技术实现 | 星际文明学">
+
+    <meta name="twitter:description" content="《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。">
+
+    <meta name="twitter:image" content="https://ics-studies.org/images/og-default.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "第二版第四卷：技术实现",
+      "url": "https://ics-studies.org/zh/专著第四卷-技术实现",
+      "description": "《星际文明的规范性重构》第二版第四卷「技术实现」内容介绍：把第三卷的指标与制度实现为可部署、可复现、可审计的系统与流程。第二版计划 2027 年出版，当前仅提供内容介绍。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {"@type": "Book", "name": "星际文明的规范性重构（第二版）"},
+      "author": {"@type": "Person", "name": "薛志新"},
+      "publisher": {"@type": "Organization", "name": "Interstellar Civilization Studies"},
+      "datePublished": "2027",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ics-studies.org/zh/专著第四卷-技术实现"}
+    }
+    </script>
+
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
+                    <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+                    <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                    <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+                    <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+                        <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
+                            repeatCount="indefinite" />
+                    </circle>
+                </svg>
+                <div class="nav-brand-text">
+                    <span class="nav-title">ICS</span>
+                    <span class="nav-subtitle">星际文明学</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/zh/" class="nav-link">首页</a></li>
+                <li><a href="关于星际文明学" class="nav-link">关于星际文明学</a></li>
+                <li><a href="/zh/著作总览" class="nav-link">著作</a></li>
+                <li><a href="资源" class="nav-link">资源</a></li>
+                <li><a href="焦点（公开版）" class="nav-link">焦点（公开版）</a></li>
+                <li><a href="/zh/briefing" class="nav-link">会员</a></li>
+                <li><a href="订阅通讯" class="nav-link">社区</a></li>
+                <li><a href="深度研究" class="nav-link">研究</a></li>
+                <li><a href="人工智能助手" class="nav-link">AI助手</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="nav-search" aria-label="搜索">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div class="lang-switch">
+                    <a class='lang-btn' href='/en/work-volume-4'>EN</a>
+                    <a href="专著第四卷-技术实现" class="lang-btn active">中文</a>
+                </div>
+                <a class='nav-contact' href='联系我们'>联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-bg">
+            <div class="nebula nebula-1"></div>
+            <div class="nebula nebula-2"></div>
+        </div>
+        <div class="page-hero-content">
+            <div class="container">
+                    <div class="ed-badge" style="display:block;width:max-content;max-width:100%;margin:0 auto 1rem auto;">第二版 &middot; 2027 修订版 &middot; v2.0.0.0</div>
+                    <h1 class="zh-page-title">第二版第四卷：技术实现<br>从可审计到可部署</h1>
+                <div class="hero-intro-card">
+                    <p>第二版第四卷把第三卷的指标与制度做成可运行的系统：规格、参考实现、算例与可复现的验证环境。它修复的是第一版第四卷与前三卷脱节的问题&mdash;&mdash;本卷不再是与正文并列的附录汇编，而是整条论证链的落地端。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+            <div class="container">
+
+            <section>
+                <h2 class="zh-section-title">核心挑战</h2>
+
+                <div class="content-card">
+                    
+                    <p>第一版第四卷以附录形式汇集了工具与资源，但它与前三卷之间是<b>并列关系</b>：读者拿不到一条从哲学主张到可运行实现的连续路径。</p><p>第二版第四卷把这一卷改造成<b>实现层</b>：第三卷定义的每一个指标，在这里都有一份可执行的规格与参考实现，使&ldquo;规范&rdquo;不仅能被审计，还能被部署。</p>
+                </div>
+
+            </section>
+
+            <section>
+                <h2 class="zh-section-title">在六卷本中的位置</h2>
+
+                <div class="content-card">
+                    
+                    <p>如果说第三卷回答&ldquo;如何测量与问责&rdquo;，第四卷回答的是&ldquo;如何把它做成系统&rdquo;。它是六卷本中唯一以代码、规格与验证报告为主要内容的一卷，也是与前四卷耦合最紧的一卷&mdash;&mdash;脱离第三卷的指标定义，第四卷的实现没有判据。</p><div class="highlight-box"><p>一句话概括本卷：把纸面上的规范，做成可以部署、可以被对手复现、也可以被攻破的系统。</p></div>
+                </div>
+
+            </section>
+
+            <section>
+                <h2 class="zh-section-title">内容结构</h2>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">第一部分 &middot; 指标计算实现（第一至五章）</h3>
+                    <p>六大指标的计算实现与参考数据管线：输入格式、缺省值处理、误差传播、结果校验。附可复现的算例，读者可用同一份数据得到同一组数值。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">第二部分 &middot; 规范决策支持（第六至十章）</h3>
+                    <p>把原则层的判断变成可选方案集：给定约束与不确定性，输出可逆性排序与风险敞口，而不是一个假装确定的推荐值。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">第三部分 &middot; AI 对齐应用（第十一至十五章）</h3>
+                    <p>把三条规范原则转成可施加于模型训练与部署的约束：偏好构造、可逆性惩罚项、失效回滚条件，并给出对齐失败的判定标准。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">第四部分 &middot; 仿真与验证平台（第十六至十九章）</h3>
+                    <p>承第一版第三卷的四个极端情境，改造成可运行的仿真环境：场景参数化、指标在线监测、理论修订的触发记录。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">第五部分 &middot; 开源与协作（第二十至二十二章）</h3>
+                    <p>代码与数据的开放边界、复现要求、外部审计接口，以及第三方如何在不必信任作者的前提下验证结论。</p>
+                </div>
+
+            </section>
+
+            <section>
+                <h2 class="zh-section-title">核心特色</h2>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">规格先于实现</h3>
+                    <p>每章先给可检验的规格，再给参考实现。实现可以被替换，规格不能。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">可复现优先于性能</h3>
+                    <p>算例以他人能独立复现为准，不以速度为准；不可复现的优化一律不进正文。</p>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="zh-subsection-title">暴露弱点而非隐藏</h3>
+                    <p>已知失效场景与未解决的工程困难单独成节列出&mdash;&mdash;这一节的篇幅本身就是本卷的可信度。</p>
+                </div>
+
+            </section>
+
+            <section>
+                <h2 class="zh-section-title">本卷一览</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">48万</div>
+                        <div class="stat-label">字数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">22</div>
+                        <div class="stat-label">章数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">490</div>
+                        <div class="stat-label">页数（约）</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">v2.0.0.0</div>
+                        <div class="stat-label">版本号</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <p><strong>修订性质：</strong>大幅重写（第一版为附录汇编，第二版改为实现层） &middot; <strong>卷次：</strong>第四卷（六卷本第 4 卷）。</p>
+                </div>
+
+            </section>
+
+            <section>
+                <h2 class="zh-section-title">读者对象</h2>
+
+                <div class="content-card">
+                    
+                    <p>本卷适合以下领域的研究者与读者：</p><ul class="info-list"><li>AI 对齐与安全工程研究者</li><li>指标计算与数据工程从业者</li><li>仿真、建模与验证平台开发者</li><li>科技治理沙盒与合规测试设计者</li><li>希望独立复现本书结论的第三方审计者</li></ul>
+                </div>
+
+            </section>
+
+            </div>
+
+            <section class="related-links">
+                <h2 class="zh-section-title">相关链接</h2>
+                <div class="links-grid">
+                    <a href="/zh/著作总览" class="link-item">
+                        <span class="link-text">返回出版物概览</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="专著第一卷-哲学基础" class="link-item">
+                        <span class="link-text">第一卷：哲学基础</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="专著第二卷-形式化系统" class="link-item">
+                        <span class="link-text">第二卷：形式化系统</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="专著第三卷-指标与制度" class="link-item">
+                        <span class="link-text">第三卷：指标与制度</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="专著第五卷" class="link-item">
+                        <span class="link-text">第五卷：应用与对话</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="专著第六卷" class="link-item">
+                        <span class="link-text">附录卷：工具与资源</span>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 44 44" fill="none">
+                        <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+                        <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                        <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+                        <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+                            <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22"
+                                dur="8s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                    <div class="footer-logo-text">
+                        <span class="footer-logo-title">ICS</span>
+                        <span class="footer-logo-sub">Interstellar Civilization Studies</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Exploring the frontiers of civilization studies, from cosmic governance to
+                    inter-civilizational contact, providing theoretical guidance for humanity's interstellar future.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Discipline</h4>
+                <a href='/en/about'>Overview</a>
+                <a href='/'>Core Concepts</a>
+                <a href='/en/institutions'>Methodology</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href='/en/publication-information'>Publications</a>
+                <a href='/en/resources'>Reading List</a>
+                <a href='/en/resources'>Glossary</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href='/en/contact-us'>Contact Us</a>
+                <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href='/en/newsletter'>The Brief</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copyright">© 2026 Interstellar Civilization Studies. All rights reserved.</span>
+            <div class="footer-links">
+                <a href='/en/privacy'>Privacy Policy</a>
+                <a href='/en/terms'>Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 0) {
+                navbar.style.background = 'rgba(10, 22, 40, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(10, 22, 40, 0.8)';
+            }
+        });
+    </script>
+        <script src="/js/search-redirect.js"></script>
+<script src="/js/mobile-nav.js"></script>
+
+<!-- ICS AI Assistant -->
+<script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
+<script src="/js/ai-assistant.js"></script>
+<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
+
+</body>
+
+</html>

@@ -3,12 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1628">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,12 +21,16 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Bacterial Intelligence Reveals Civilization's Fate | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="— An Interstellar Civilization Studies Reading of UT Austin's Retron Gene-Editing Breakthrough">
-    <link rel="canonical" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/daily-commentary-archive/bacterial-intelligence-2026-03-14.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14.html">
+    <link rel="canonical" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily-commentary-archive/bacterial-intelligence-2026-03-14">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -36,7 +39,7 @@
     <link rel="stylesheet" href="../../css/ics-en.css">
     <style>
         :root {
-            /* 第12批-rfd与归档页样式修复：补齐缺失的 CSS 变量 */
+            /* Batch 12 - rfd & archive page style fix: restore missing CSS variables */
             --font-zh-sans: 'Noto Sans SC', sans-serif;
             --font-zh-serif: 'Noto Serif SC', serif;
             --font-en-serif: 'Playfair Display', serif;
@@ -557,6 +560,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -729,11 +765,12 @@
         }
     
         /* ================================================================
-           第12批-rfd与归档页样式修复：补齐本页缺失的样式定义
-           原因：本页 HTML 使用了以下 class，但页内 CSS 未定义，
-                 导致相关区块无样式、退化为纯文本竖排
-                 （视觉上如同内容消失、布局塌陷）。
-           来源：多来源解析（四模板 > 中文同构页 > 全站兜底）。
+           Batch 12 - rfd & archive page style fix: restore the style rules missing from this page
+           Cause: this page's HTML uses the classes below, but the inline
+           CSS never defined them, so the blocks collapsed visually as if
+           the content had disappeared.
+           Source: multi-source resolution (four templates > Chinese
+           isomorphic page > site-wide fallback).
            ================================================================ */
 
         .footer-brand {
@@ -945,16 +982,60 @@
         }
     
         /* ================================================================
-           P1-10：让「衬线副标题」这一既有设计意图真正生效
+           P1-10: make the existing "serif subtitle" design intent actually take effect
            ----------------------------------------------------------------
-           页面 CSS 早已写着 .en-section-subtitle { var(--font-en-serif) }，
-           但这些页面把该 class 用在了 <h3> 上，导致 .article-content h3
-           （特异性 0,1,1）压过 .en-section-subtitle（0,1,0），意图从未生效。
-           修法：加一条同等特异性、但位置更靠后的选择器使之胜出。
-           仅影响 h3.en-section-subtitle，不改 HTML 结构、不改既有字节。
+           The page CSS already declared .en-section-subtitle { var(--font-en-serif) },
+           but these pages applied that class to <h3>, so .article-content h3
+           (specificity 0,1,1) overrode .en-section-subtitle (0,1,0) and the intent
+           never took effect.
+           Fix: add a selector of equal specificity placed later in the sheet so it wins.
+           Affects h3.en-section-subtitle only; no HTML changes, no existing bytes changed.
            ================================================================ */
 
         h3.en-section-subtitle { font-family: var(--font-en-serif); }
+
+        /* ================================================================
+           Batch 4e - sitewide mobile overflow containment.
+           A full 510-page sweep at 390px found 30 pages still wider than the
+           screen. Each was traced with a hide-and-remeasure walk to one of
+           five causes: absolutely positioned glow decorations, long nowrap
+           paragraph leads, nowrap badges/stat blocks, nav items that cannot
+           wrap, and over-wide tables. All five are handled below, plus a
+           containment guard so no future wide element can stretch the page.
+           ================================================================ */
+        html, body { max-width: 100%; }
+        .nebula, .mc-glow, .glow, .aurora { pointer-events: none; }
+        main, .main-content, .container, .rd-wrap, .article-content {
+            max-width: 100%;
+        }
+        @media (max-width: 760px) {
+            html, body { overflow-x: clip; }
+            .section-lead, .lead, .hero-lead, .subtitle, .tagline {
+                white-space: normal !important;
+                max-width: 100%;
+            }
+            .ed-badge, .stat-number, .stat-label, .category-badge, .badge {
+                white-space: normal !important;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .nav-link, .nav-contact, .nav-launch, .lang-btn, .search-btn, .action-btn {
+                white-space: normal !important;
+                min-width: 0;
+            }
+            .nav-actions, .nav-container, .stats-grid, .article-actions, .action-bar {
+                min-width: 0;
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+            .article-actions, .action-bar { gap: 0.4rem; }
+            .article-actions .action-btn, .action-bar .action-btn {
+                padding-left: 0.6rem; padding-right: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .stat-card, .stat-number { min-width: 0; }
+            table { max-width: 100%; }
+        }
 </style>
     <!-- ICS-SEO-START -->
     <meta name="description" content="Bacterial Intelligence Reveals Civilization's Fate. — An Interstellar Civilization Studies Reading of UT Austin's Retron Gene-Editing Breakthrough">
@@ -980,7 +1061,7 @@
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -997,7 +1078,7 @@
             </a>
 
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/applications'>Resources</a></li>
@@ -1016,7 +1097,7 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/en/daily-commentary-archive/bacterial-intelligence-2026-03-14'>EN</a>
-                    <a class='lang-btn' href='/zh/daily-commentary-archive/bacterial-intelligence-2026-03-14'>中文</a>
+                    <a class='lang-btn' href='/zh/daily-commentary-archive/bacterial-intelligence-2026-03-14'>ZH</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact Us</a>
             </div>
@@ -1084,171 +1165,171 @@
                 <article class="article-content">
 
                     <!-- Actions -->
-                    <div class="article-actions">
-                        <button class="action-btn" onclick="window.print()">
-                            <span>🖨️</span>
-                            <span>Print</span>
-                        </button>
-                        <button class="action-btn" onclick="shareArticle()" style="cursor: pointer;">
-                            <span>🔗</span>
-                            <span>Share</span>
-                        </button>
-                        <a class='action-btn' href='/en/daily-commentary' style='text-decoration: none; color: inherit;'>
-                            <span>📚</span>
-                            <span>Archive</span>
-                        </a>
-                    </div>
+ <div class="article-actions">
+ <button class="action-btn" onclick="window.print()">
+ <span>🖨️</span>
+ <span>Print</span>
+ </button>
+ <button class="action-btn" onclick="shareArticle()" style="cursor: pointer;">
+ <span>🔗</span>
+ <span>Share</span>
+ </button>
+ <a class='action-btn' href='/en/daily-commentary' style='text-decoration: none; color: inherit;'>
+ <span>📚</span>
+ <span>Archive</span>
+ </a>
+ </div>
 
-                    <section class="article-intro">
-                        <h2 class="en-section-title">Bacterial Intelligence Reveals Civilization's Fate</h2>
-                        <h3 class="en-section-subtitle">— An Interstellar Civilization Studies Reading of UT Austin's
-                            Retron Gene-Editing Breakthrough</h3>
-                        <div class="news-source">
-                            <span>Source: UT Austin / Nature Biotechnology</span>
-                            <span class="source-divider">|</span>
-                            <span>March 14, 2026 09:00</span>
-                        </div>
-                        <div class="content-card intro-text">
-                            <p>Picture this: a single bacterium, billions of years ago, evolved a defense mechanism
-                                called Retron. Its sole function was to fight off bacteriophage invasions, protecting
-                                its thin cell wall. Today, a research team at the University of Texas at Austin has
-                                transformed this ancient weapon into the most precise 'genetic scalpel' in human medical
-                                history: a single operation that simultaneously repairs multiple disease-causing
-                                mutations, boosting cell editing efficiency from 1.5% to 30%, published in the
-                                prestigious journal Nature Biotechnology.</p>
-                            <p>The media headlines shout 'revolution,' but we must ask a deeper question: What exactly
-                                is this knife cutting?</p>
-                        </div>
-                    </section>
+ <section class="article-intro">
+ <h2 class="en-section-title">Bacterial Intelligence Reveals Civilization's Fate</h2>
+ <h3 class="en-section-subtitle">— An Interstellar Civilization Studies Reading of UT Austin's
+ Retron Gene-Editing Breakthrough</h3>
+ <div class="news-source">
+ <span>Source: UT Austin / Nature Biotechnology</span>
+ <span class="source-divider">|</span>
+ <span>March 14, 2026 09:00</span>
+ </div>
+ <div class="content-card intro-text">
+ <p>Picture this: a single bacterium, billions of years ago, evolved a defense mechanism
+ called Retron. Its sole function was to fight off bacteriophage invasions, protecting
+ its thin cell wall. Today, a research team at the University of Texas at Austin has
+ transformed this ancient weapon into the most precise 'genetic scalpel' in human medical
+ history: a single operation that simultaneously repairs multiple disease-causing
+ mutations, boosting cell editing efficiency from 1.5% to 30%, published in the
+ prestigious journal Nature Biotechnology.</p>
+ <p>The media headlines shout 'revolution,' but we must ask a deeper question: What exactly
+ is this knife cutting?</p>
+ </div>
+ </section>
 
-                    <section class="article-section">
-                        <h3 class="section-heading">▌ Not Treatment, But Probability Rewriting</h3>
-                        <div class="content-card">
-                            <p>Cystic fibrosis has over a thousand disease-causing mutations, with different patients
-                                carrying different combinations. Previous CRISPR systems could only develop therapies
-                                targeting single-point mutations—meaning patients with 'rare mutations' are, from a
-                                business logic standpoint, abandoned.</p>
-                            <p>Professor Finkelstein stated the harsh truth: 'Developing a gene therapy for three people
-                                is commercially unfeasible.'</p>
-                            <p>The disruptive nature of the Retron system lies in its ability to directly excise entire
-                                defective DNA regions and replace them with healthy templates. It doesn't matter which
-                                mutation you have—just swap out the entire segment. The ICS framework identifies this as
-                                an RFD (Recursive Freedom Degree) leap event—it not only expands current patient
-                                treatment possibilities but also opens a new window in the entire possibility space of
-                                genetic medicine.</p>
-                        </div>
-                    </section>
+ <section class="article-section">
+ <h3 class="section-heading">▌ Not Treatment, But Probability Rewriting</h3>
+ <div class="content-card">
+ <p>Cystic fibrosis has over a thousand disease-causing mutations, with different patients
+ carrying different combinations. Previous CRISPR systems could only develop therapies
+ targeting single-point mutations—meaning patients with 'rare mutations' are, from a
+ business logic standpoint, abandoned.</p>
+ <p>Professor Finkelstein stated the harsh truth: 'Developing a gene therapy for three people
+ is commercially unfeasible.'</p>
+ <p>The disruptive nature of the Retron system lies in its ability to directly excise entire
+ defective DNA regions and replace them with healthy templates. It doesn't matter which
+ mutation you have—just swap out the entire segment. The ICS framework identifies this as
+ an RFD (Recursive Freedom Degree) leap event—it not only expands current patient
+ treatment possibilities but also opens a new window in the entire possibility space of
+ genetic medicine.</p>
+ </div>
+ </section>
 
-                    <section class="article-section">
-                        <h3 class="section-heading">▌ Bacterial Immune Memory, Human Civilization's Leap</h3>
-                        <div class="content-card">
-                            <p>Pause to consider: the weapon we're wielding comes from life's most fundamental
-                                evolutionary intelligence. Retron wasn't invented by humans—it's defense code refined
-                                through 3.5 billion years of Earth's life system iterations.</p>
-                            <p>The ICS New Life Paradigm (NL-1) reminds us: life's essence is the organizational pattern
-                                of information, not the accidental assembly of carbon-based matter. Retron's
-                                transformation perfectly validates this—crossing species boundaries, transplanting
-                                bacterial information defense logic into human cellular repair mechanisms. This is the
-                                first operational transformation of cross-substrate life intelligence.</p>
-                            <p>But here's a key detail most reports overlook: the system delivers RNA wrapped in lipid
-                                nanoparticles, introducing no foreign DNA. From the ICS REV (Reversibility Principle)
-                                perspective, this is the highest CRV (Reversibility-Verifiability) class among all
-                                gene-editing approaches—RNA degrades, editing effects occur at the cellular level, not
-                                the germline genetic level. Rollback capability is preserved. This isn't trivial; it
-                                determines whether a technology can cross ethical red lines into clinical practice.</p>
-                        </div>
-                    </section>
+ <section class="article-section">
+ <h3 class="section-heading">▌ Bacterial Immune Memory, Human Civilization's Leap</h3>
+ <div class="content-card">
+ <p>Pause to consider: the weapon we're wielding comes from life's most fundamental
+ evolutionary intelligence. Retron wasn't invented by humans—it's defense code refined
+ through 3.5 billion years of Earth's life system iterations.</p>
+ <p>The ICS New Life Paradigm (NL-1) reminds us: life's essence is the organizational pattern
+ of information, not the accidental assembly of carbon-based matter. Retron's
+ transformation perfectly validates this—crossing species boundaries, transplanting
+ bacterial information defense logic into human cellular repair mechanisms. This is the
+ first operational transformation of cross-substrate life intelligence.</p>
+ <p>But here's a key detail most reports overlook: the system delivers RNA wrapped in lipid
+ nanoparticles, introducing no foreign DNA. From the ICS REV (Reversibility Principle)
+ perspective, this is the highest CRV (Reversibility-Verifiability) class among all
+ gene-editing approaches—RNA degrades, editing effects occur at the cellular level, not
+ the germline genetic level. Rollback capability is preserved. This isn't trivial; it
+ determines whether a technology can cross ethical red lines into clinical practice.</p>
+ </div>
+ </section>
 
-                    <section class="article-section">
-                        <h3 class="section-heading">▌ Democratizing Gene Therapy: Shadows in the Light</h3>
-                        <div class="content-card">
-                            <p>'Democratizing gene therapy'—this slogan sounds appealing, but the ICS framework must
-                                ask: whose democratization?</p>
-                            <p>When a universal gene-editing tool is called 'off-the-shelf,' it lowers both treatment
-                                barriers and abuse barriers. Today it fixes cystic fibrosis; tomorrow? The technical
-                                pathway has no built-in moral brakes.</p>
-                            <p>The ICS framework's CSIA rating: somatic cell therapy is CSIA-4 (global civilization
-                                level), but once extended to germline cells it jumps to CSIA-5 (trans-generational
-                                deep-time impact), triggering mandatory C-IRB (Cosmic-scale Institutional Review Board)
-                                procedures. FRL-4 (prohibition of extreme externalization of trans-generational entropy
-                                costs) and FRL-3 (prohibition of irreversible cognitive or genetic modifications without
-                                consent) activate simultaneously—not alarmism, but maintaining the brightness of
-                                normative beacons during technological acceleration.</p>
-                        </div>
-                    </section>
+ <section class="article-section">
+ <h3 class="section-heading">▌ Democratizing Gene Therapy: Shadows in the Light</h3>
+ <div class="content-card">
+ <p>'Democratizing gene therapy'—this slogan sounds appealing, but the ICS framework must
+ ask: whose democratization?</p>
+ <p>When a universal gene-editing tool is called 'off-the-shelf,' it lowers both treatment
+ barriers and abuse barriers. Today it fixes cystic fibrosis; tomorrow? The technical
+ pathway has no built-in moral brakes.</p>
+ <p>The ICS framework's CSIA rating: somatic cell therapy is CSIA-4 (global civilization
+ level), but once extended to germline cells it jumps to CSIA-5 (trans-generational
+ deep-time impact), triggering mandatory C-IRB (Cosmic-scale Institutional Review Board)
+ procedures. FRL-4 (prohibition of extreme externalization of trans-generational entropy
+ costs) and FRL-3 (prohibition of irreversible cognitive or genetic modifications without
+ consent) activate simultaneously—not alarmism, but maintaining the brightness of
+ normative beacons during technological acceleration.</p>
+ </div>
+ </section>
 
-                    <section class="article-section">
-                        <h3 class="section-heading">▌ ICS Six Core Metrics: Conceptual Estimates</h3>
-                        <div class="content-card">
-                            <table class="ics-metrics-table">
-                                <thead>
-                                    <tr>
-                                        <th>Metric</th>
-                                        <th>Estimate</th>
-                                        <th>Interpretation (all with ±30% uncertainty)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>RFD Recursive Freedom Degree</td>
-                                        <td>0.75±0.15</td>
-                                        <td>Significant expansion at somatic cell level; germline direction unopened;
-                                            maintaining high CRV</td>
-                                    </tr>
-                                    <tr>
-                                        <td>CRV Reversibility-Verifiability</td>
-                                        <td>0.70±0.15</td>
-                                        <td>RNA delivery highly reversible; regulatory pathways clear; rollback
-                                            mechanisms exist</td>
-                                    </tr>
-                                    <tr>
-                                        <td>CDI Civilization Development Index</td>
-                                        <td>0.65±0.15</td>
-                                        <td>Substantially reduces genetic disease entropy loss; enhances human
-                                            negentropy maintenance capacity</td>
-                                    </tr>
-                                    <tr>
-                                        <td>UCS Universal Consciousness Scale</td>
-                                        <td>N/A (technical event)</td>
-                                        <td>Tool itself has no consciousness; but affects consciousness sustainability
-                                            conditions for billions</td>
-                                    </tr>
-                                    <tr>
-                                        <td>MBCL Memetic Biosafety Level</td>
-                                        <td>MBCL-2</td>
-                                        <td>Democratized gene narrative highly contagious; potential cognitive biases
-                                            require vigilance</td>
-                                    </tr>
-                                    <tr>
-                                        <td>CSIA Cosmic-Scale Impact Assessment</td>
-                                        <td>CSIA-4/5 boundary</td>
-                                        <td>Somatic: CSIA-4; if germline: CSIA-5, triggering mandatory C-IRB review</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
+ <section class="article-section">
+ <h3 class="section-heading">▌ ICS Six Core Metrics: Conceptual Estimates</h3>
+ <div class="content-card">
+ <table class="ics-metrics-table">
+ <thead>
+ <tr>
+ <th>Metric</th>
+ <th>Estimate</th>
+ <th>Interpretation (all with ±30% uncertainty)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>RFD Recursive Freedom Degree</td>
+ <td>0.75±0.15</td>
+ <td>Significant expansion at somatic cell level; germline direction unopened;
+ maintaining high CRV</td>
+ </tr>
+ <tr>
+ <td>CRV Reversibility-Verifiability</td>
+ <td>0.70±0.15</td>
+ <td>RNA delivery highly reversible; regulatory pathways clear; rollback
+ mechanisms exist</td>
+ </tr>
+ <tr>
+ <td>CDI Civilization Development Index</td>
+ <td>0.65±0.15</td>
+ <td>Substantially reduces genetic disease entropy loss; enhances human
+ negentropy maintenance capacity</td>
+ </tr>
+ <tr>
+ <td>UCS Universal Consciousness Scale</td>
+ <td>N/A (technical event)</td>
+ <td>Tool itself has no consciousness; but affects consciousness sustainability
+ conditions for billions</td>
+ </tr>
+ <tr>
+ <td>MBCL Memetic Biosafety Level</td>
+ <td>MBCL-2</td>
+ <td>Democratized gene narrative highly contagious; potential cognitive biases
+ require vigilance</td>
+ </tr>
+ <tr>
+ <td>CSIA Cosmic-Scale Impact Assessment</td>
+ <td>CSIA-4/5 boundary</td>
+ <td>Somatic: CSIA-4; if germline: CSIA-5, triggering mandatory C-IRB review</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
 
-                    <section class="article-section">
-                        <h3 class="section-heading">▌ Beacon Conclusion</h3>
-                        <div class="content-card">
-                            <p>UT Austin's Retron breakthrough is fundamentally an active restoration action targeting
-                                life's internal order. Bacteria use it against viruses; we use it against hereditary
-                                entropy increase. The logic is strikingly similar: defend complexity, defend
-                                possibility, defend survival conditions.</p>
-                            <p>ICS framework analysis indicates: this is a典型 negentropy action for human civilization's
-                                advance toward Kardashev Type I, worthy of full-force pursuit—but must proceed under RFP
-                                (Recursive Freedom Principle) guardrails: let today's genetic tools become keys opening
-                                the future, not silently locking away descendants' choice rights.</p>
-                        </div>
-                    </section>
+ <section class="article-section">
+ <h3 class="section-heading">▌ Beacon Conclusion</h3>
+ <div class="content-card">
+ <p>UT Austin's Retron breakthrough is fundamentally an active restoration action targeting
+ life's internal order. Bacteria use it against viruses; we use it against hereditary
+ entropy increase. The logic is strikingly similar: defend complexity, defend
+ possibility, defend survival conditions.</p>
+ <p>ICS framework analysis indicates: this is a typical negentropy action for human civilization's
+ advance toward Kardashev Type I, worthy of full-force pursuit—but must proceed under RFP
+ (Recursive Freedom Principle) guardrails: let today's genetic tools become keys opening
+ the future, not silently locking away descendants' choice rights.</p>
+ </div>
+ </section>
 
-                    <section class="article-footer">
-                        <div class="content-card footer-note">
-                            <p>【ICS Framework Analysis | Conceptual Estimates, Not Medical Advice | Produced by
-                                Interstellar Civilization Studies】</p>
-                        </div>
-                    </section>
+ <section class="article-footer">
+ <div class="content-card footer-note">
+ <p>[ICS Framework Analysis | Conceptual Estimates, Not Medical Advice | Produced by
+ Interstellar Civilization Studies]</p>
+ </div>
+ </section>
 
                     <!-- Related Articles -->
                     <section class="related-section">
@@ -1271,7 +1352,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
             </div>
             <div class="footer-col">
                 <h4>Resources</h4>
@@ -1282,11 +1363,12 @@
                 <h4>Contact</h4>
                 <a href='/en/contact-us'>Contact Us</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href='/en/newsletter'>Community</a>
             </div>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Scroll to search module
         function scrollToSearch() {
             const searchSection = document.querySelector('.search-section');
@@ -1463,45 +1545,10 @@
     <!-- ICS AI Assistant -->
     <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYTdkNDlmNmI4YzhiNmVjYzAzOGY0NCIsImlzc3VlciI6Im5mc2VydmVyIn0.qWSXGKro5gRiLq8OryUbhFv3zhc7ju2X9QaeDutmtqg"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3b7efd56eab9f1e',t:'MTc4OTQ3ODUxMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b136bee4fb994',t:'MTc5MDg1MzYwMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+
+</body>
 
 </html>

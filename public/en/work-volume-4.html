@@ -3,17 +3,20 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Volume IV: Technical Implementation | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="Volume IV (&ldquo;Technical Implementation&rdquo;) of the six-volume second edition of The Normative Reconstruction of Interstellar Civilization &mdash; A Continuous Path from Philosophy to Engineering.">
-    <link rel="canonical" href="https://ics-studies.org/en/work-volume-4.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/work-volume-4.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E4%B8%93%E8%91%97%E7%AC%AC%E5%9B%9B%E5%8D%B7.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/work-volume-4.html">
+    <link rel="canonical" href="https://ics-studies.org/en/work-volume-4">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/work-volume-4">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/work-volume-4">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Interstellar Civilization Studies | ICS">
@@ -31,7 +34,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-
 
     <link rel="stylesheet" href="../css/ics-sizefix.css">
     <link rel="stylesheet" href="../css/ics-en.css">
@@ -304,17 +306,17 @@
             margin: 0 auto;
             -webkit-backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25), 0 2px 8px rgba(6, 182, 212, 0.12);
-            
+
             transition: box-shadow 0.3s, transform 0.3s;
             transform: translateY(0);
-            
+
         }
 
         .hero-intro-card:hover {
             box-shadow: 0 16px 48px rgba(124, 58, 237, 0.35), 0 4px 16px rgba(6, 182, 212, 0.18);
-            
+
             transform: translateY(-12px) scale(1.03);
-            
+
         }
 
         .hero-intro-card p {
@@ -704,8 +706,8 @@
     </style>
 
 <style id="nav-responsive-patch">
-/* ICS 导航响应式补丁 v5：9 项导航 + Launch + 语言切换在 1024px 以上完整显示 */
-/* 关键：.nav-link 取消左右内边距（原 16px×2 每项，9 项浪费 288px）；Launch 永不隐藏，仅逐档缩尺寸 */
+/* ICS nav responsive patch v5: all 9 nav items + Launch + language switch fit above 1024px */
+/* Key: .nav-link loses horizontal padding (was 16px x 2 per item, 288px wasted across 9 items); Launch is never hidden, only scaled down step by step */
 .navbar { padding: 0; }
 .navbar.scrolled { padding: 0; }
 .nav-container { padding: 1rem 2rem; }
@@ -718,7 +720,7 @@
 .nav-actions { flex-shrink: 0; }
 .nav-brand { flex-shrink: 0; }
 
-/* ── Launch 按钮（第77轮补齐：原为浏览器默认裸链接）── */
+/* ── Launch button (restored in round 77: previously an unstyled default browser link) ── */
 .nav-launch {
   font-family: var(--font-en-display, 'Orbitron', sans-serif);
   font-size: 0.75rem;
@@ -795,13 +797,134 @@
   .nav-contact, .nav-cta { padding: 0.42rem 0.62rem; font-size: 0.65rem; }
   .lang-btn { padding: 0.22rem 0.34rem; font-size: 0.6rem; }
 }
+
+        /* ================================================================
+           Batch 4e - sitewide mobile overflow containment.
+           A full 510-page sweep at 390px found 30 pages still wider than the
+           screen. Each was traced with a hide-and-remeasure walk to one of
+           five causes: absolutely positioned glow decorations, long nowrap
+           paragraph leads, nowrap badges/stat blocks, nav items that cannot
+           wrap, and over-wide tables. All five are handled below, plus a
+           containment guard so no future wide element can stretch the page.
+           ================================================================ */
+        html, body { max-width: 100%; }
+        .nebula, .mc-glow, .glow, .aurora { pointer-events: none; }
+        main, .main-content, .container, .rd-wrap, .article-content {
+            max-width: 100%;
+        }
+        @media (max-width: 760px) {
+            html, body { overflow-x: clip; }
+            .section-lead, .lead, .hero-lead, .subtitle, .tagline {
+                white-space: normal !important;
+                max-width: 100%;
+            }
+            .ed-badge, .stat-number, .stat-label, .category-badge, .badge {
+                white-space: normal !important;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .nav-link, .nav-contact, .nav-launch, .lang-btn, .search-btn, .action-btn {
+                white-space: normal !important;
+                min-width: 0;
+            }
+            .nav-actions, .nav-container, .stats-grid, .article-actions, .action-bar {
+                min-width: 0;
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+            .article-actions, .action-bar { gap: 0.4rem; }
+            .article-actions .action-btn, .action-bar .action-btn {
+                padding-left: 0.6rem; padding-right: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .stat-card, .stat-number { min-width: 0; }
+            table { max-width: 100%; }
+        }
 </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebPage",
+        "Article"
+      ],
+      "@id": "https://ics-studies.org/en/work-volume-4.html#webpage",
+      "url": "https://ics-studies.org/en/work-volume-4.html",
+      "name": "Volume IV: Technical Implementation | Interstellar Civilization Studies",
+      "description": "Open-source toolkits for indicator computation, a normative decision-support system, AI-alignment applications and simulation platforms.",
+      "isPartOf": {
+        "@id": "https://ics-studies.org/#website"
+      },
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ics-studies.org/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Volume IV: Technical Implementation | Interstellar Civilization Studies",
+            "item": "https://ics-studies.org/en/work-volume-4.html"
+          }
+        ]
+      },
+      "workTranslation": {
+        "@type": "WebPage",
+        "url": "https://ics-studies.org/zh/%E4%B8%93%E8%91%97%E7%AC%AC%E5%9B%9B%E5%8D%B7.html",
+        "inLanguage": "zh-CN"
+      },
+      "about": [
+        {
+          "@id": "https://ics-studies.org/en/book-overview.html#book"
+        }
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://ics-studies.org/en/work-volume-4.html#volume",
+      "name": "Volume IV: Technical Implementation",
+      "isPartOf": {
+        "@id": "https://ics-studies.org/en/book-overview.html#book"
+      },
+      "position": 4,
+      "author": {
+        "@type": "Person",
+        "name": "Xue Zhixin"
+      },
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "bookEdition": "Second Edition",
+      "datePublished": "2027",
+      "publisher": {
+        "@id": "https://ics-studies.org/#organization"
+      },
+      "numberOfPages": "520",
+      "description": "Open-source toolkits for indicator computation, a normative decision-support system, AI-alignment applications and simulation platforms.",
+      "hasPart": {
+        "@type": "Chapter",
+        "numberOfPages": "23",
+        "name": "Volume IV: Technical Implementation"
+      }
+    }
+  ]
+}
+    </script>
+    <meta name="robots" content="index, follow">
 </head>
 
 <body>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -818,7 +941,7 @@
             </a>
 
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/resources'>Resources</a></li>
@@ -838,9 +961,8 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/en/work-volume-4'>EN</a>
-                    <a href="../zh/%E4%B8%93%E8%91%97%E7%AC%AC%E5%9B%9B%E5%8D%B7.html" class="lang-btn">中文</a>
+                    <a href="../zh/%E4%B8%93%E8%91%97%E7%AC%AC%E5%9B%9B%E5%8D%B7" class="lang-btn">ZH</a>
                 </div>
-                <a class='nav-launch' href='/en/launch'>Launch</a>
                 <a class='nav-contact' href='/en/contact-us'>Contact</a>
             </div>
         </div>
@@ -853,6 +975,7 @@
         </div>
         <div class="page-hero-content">
             <div class="container">
+                <div class="ed-badge" style="display:block;width:max-content;max-width:100%;margin:0 auto 1rem auto;">Second Edition &middot; 2027 Revision &middot; v2.0.0.0</div>
                 <h1 class="en-page-title">Volume IV: Technical Implementation<br>A Continuous Path from Philosophy to Engineering</h1>
                 <div class="hero-intro-card">
                     <p>Volume IV is an entirely new creation that closes the &ldquo;technical disconnection&rdquo; of the first edition. It delivers open-source tooling &mdash; indicator computation packages, a normative decision-support system, AI-alignment applications, and simulation and verification suites &mdash; so that the formal specifications of Volume II become running code.</p>
@@ -1046,7 +1169,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
                 <a href='/en/institutions'>Methodology</a>
             </div>
             <div class="footer-col">
@@ -1059,7 +1182,7 @@
                 <h4>Contact</h4>
                 <a href='/en/contact-us'>Contact Us</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
-                <a href='/en/newsletter'>The Brief</a>
+                <a href='/en/newsletter'>Community</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -1071,7 +1194,7 @@
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.pageYOffset > 0) {
@@ -1087,43 +1210,8 @@
 <!-- ICS AI Assistant -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b15c628c7fff3',t:'MTc5MDg1MzY5OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</body>
 
 </html>

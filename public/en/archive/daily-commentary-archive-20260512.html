@@ -2,24 +2,27 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>When the Stellar Energy Ledger Tips: Super El Ni帽o and the Intergenerational Trial of Civilizational Maturity
+    <title>When the Stellar Energy Ledger Tips: Super El Niño and the Intergenerational Trial of Civilizational Maturity
         | ICS</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
-        content="The 2026 Super El Ni帽o is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks to ask whether a civilization unable to steward its own planetary energy balance has earned the right to reach toward the cosmos.">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+        content="The 2026 Super El Niño is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks to ask whether a civilization unable to steward its own planetary energy balance has earned the right to reach toward the cosmos.">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1628">
     <meta name="author" content="ICS Research Institute">
     <meta name="publisher" content="Interstellar Civilization Studies">
-    <link rel="canonical" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/archive/每日热点评论-旧版-20260512.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
+    <link rel="canonical" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -33,7 +36,7 @@
         }
 
         :root {
-            /* 第12批-rfd与归档页样式修复：补齐缺失的 CSS 变量 */
+            /* Batch 12 - rfd & archive page style fix: restore missing CSS variables */
             --color-energy-gold-light: #fbbf24;
             --font-en-display: 'Orbitron', sans-serif;
             --font-zh-sans: 'Noto Sans SC', sans-serif;
@@ -473,6 +476,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -750,11 +786,12 @@
         }
     
         /* ================================================================
-           第12批-rfd与归档页样式修复：补齐本页缺失的样式定义
-           原因：本页 HTML 使用了以下 class，但页内 CSS 未定义，
-                 导致相关区块无样式、退化为纯文本竖排
-                 （视觉上如同内容消失、布局塌陷）。
-           来源：多来源解析（四模板 > 中文同构页 > 全站兜底）。
+           Batch 12 - rfd & archive page style fix: restore styles missing
+           from this page. Cause: the page's HTML uses the classes below,
+           but the inline CSS never defined them, so the blocks collapsed
+           visually as if the content had disappeared.
+           Source: multi-source resolution (four templates > Chinese
+           isomorphic page > site-wide fallback).
            ================================================================ */
 
         .footer-brand {
@@ -833,14 +870,57 @@
             line-height: 1.7;
         }
 
-    </style>
+    
+        /* ================================================================
+           Batch 4e - sitewide mobile overflow containment.
+           A full 510-page sweep at 390px found 30 pages still wider than the
+           screen. Each was traced with a hide-and-remeasure walk to one of
+           five causes: absolutely positioned glow decorations, long nowrap
+           paragraph leads, nowrap badges/stat blocks, nav items that cannot
+           wrap, and over-wide tables. All five are handled below, plus a
+           containment guard so no future wide element can stretch the page.
+           ================================================================ */
+        html, body { max-width: 100%; }
+        .nebula, .mc-glow, .glow, .aurora { pointer-events: none; }
+        main, .main-content, .container, .rd-wrap, .article-content {
+            max-width: 100%;
+        }
+        @media (max-width: 760px) {
+            html, body { overflow-x: clip; }
+            .section-lead, .lead, .hero-lead, .subtitle, .tagline {
+                white-space: normal !important;
+                max-width: 100%;
+            }
+            .ed-badge, .stat-number, .stat-label, .category-badge, .badge {
+                white-space: normal !important;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .nav-link, .nav-contact, .nav-launch, .lang-btn, .search-btn, .action-btn {
+                white-space: normal !important;
+                min-width: 0;
+            }
+            .nav-actions, .nav-container, .stats-grid, .article-actions, .action-bar {
+                min-width: 0;
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+            .article-actions, .action-bar { gap: 0.4rem; }
+            .article-actions .action-btn, .action-bar .action-btn {
+                padding-left: 0.6rem; padding-right: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .stat-card, .stat-number { min-width: 0; }
+            table { max-width: 100%; }
+        }
+</style>
     <!-- ICS-SEO-START -->
-    <meta name="description" content="When the Stellar Energy Ledger Tips: Super El Ni帽o and the Intergenerational Trial of Civilizational Maturity。Quickly find relevant commentary articles by ke…">
+    <meta name="description" content="When the Stellar Energy Ledger Tips: Super El Niño and the Intergenerational Trial of Civilizational Maturity. Quickly find relevant commentary articles by keyword.">
     <meta property="og:type" content="article">
     <meta property="og:title"
-        content="When the Stellar Energy Ledger Tips: Super El Ni帽o and the Intergenerational Trial of Civilizational Maturity - ICS">
+        content="When the Stellar Energy Ledger Tips: Super El Niño and the Intergenerational Trial of Civilizational Maturity - ICS">
     <meta property="og:description"
-        content="The 2026 Super El Ni帽o is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks to ask whether a civilization unable to steward its own planetary energy balance has earned the right to reach toward the cosmos.">
+        content="The 2026 Super El Niño is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks to ask whether a civilization unable to steward its own planetary energy balance has earned the right to reach toward the cosmos.">
     <meta property="og:url" content="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
     <meta property="og:site_name" content="Interstellar Civilization Studies">
     <meta property="og:locale" content="en_US">
@@ -849,11 +929,11 @@
     <meta property="article:author" content="ICS Research Institute">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title"
-        content="When the Stellar Energy Ledger Tips: Super El Ni帽o and Civilizational Maturity - ICS">
+        content="When the Stellar Energy Ledger Tips: Super El Niño and Civilizational Maturity - ICS">
     <meta name="twitter:description"
-        content="The 2026 Super El Ni帽o is approaching century-scale intensity. ICS asks: does a civilization that cannot steward its own planetary energy balance have the right to reach toward the cosmos?">
+        content="The 2026 Super El Niño is approaching century-scale intensity. ICS asks: does a civilization that cannot steward its own planetary energy balance have the right to reach toward the cosmos?">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"NewsArticle","headline":"When the Stellar Energy Ledger Tips: Super El Ni帽o and the Intergenerational Trial of Civilizational Maturity","description":"The 2026 Super El Ni帽o is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks.","datePublished":"2026-05-11","author":{"@type":"Organization","name":"ICS Research Institute"},"publisher":{"@type":"Organization","name":"Interstellar Civilization Studies","url":"https://ics-studies.org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html"}}
+    {"@context":"https://schema.org","@type":"NewsArticle","headline":"When the Stellar Energy Ledger Tips: Super El Niño and the Intergenerational Trial of Civilizational Maturity","description":"The 2026 Super El Niño is approaching its century-scale threshold. ICS applies the Negentropy Responsibility Principle, Forbidden Red Lines, and intergenerational justice frameworks.","datePublished":"2026-05-11","author":{"@type":"Organization","name":"ICS Research Institute"},"publisher":{"@type":"Organization","name":"Interstellar Civilization Studies","url":"https://ics-studies.org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html"}}
     </script>
     <!-- ICS-SEO-END -->
 </head>
@@ -862,7 +942,7 @@
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -878,7 +958,7 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/applications'>Resources</a></li>
@@ -896,7 +976,7 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/en/archive/daily-commentary-archive-20260512'>EN</a>
-                    <a href="../../zh/首页.html" class="lang-btn">中文</a>
+                    <a href="/zh/" class="lang-btn">ZH</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact</a>
             </div>
@@ -910,7 +990,7 @@
         </div>
         <div class="page-hero-content">
             <div class="container">
-                <h1 class="en-page-title">When the Stellar Energy Ledger Tips:<br>Super El Ni帽o and the
+                <h1 class="en-page-title">When the Stellar Energy Ledger Tips:<br>Super El Niño and the
                     Intergenerational Trial of Civilizational Maturity</h1>
                 <div class="hero-meta">
                     📅 May 11, 2026 | ⏱️ Reading Time: ~14 min | 🌏 Climate Governance · Existential Risk · ICS Analysis
@@ -918,10 +998,10 @@
                 <div class="hero-intro-card">
                     <p>The latest integrated model runs from the European Centre for Medium-Range Weather Forecasts
                         (ECMWF) and the National Oceanic and Atmospheric Administration (NOAA) project that sea-surface
-                        temperature anomalies in the Ni帽o 3.4 region may exceed +2.2掳C by autumn 2026 —the threshold
-                        for a Super El Ni帽o —with extreme ensemble members reaching +3掳C. Multiple climate scientists
+                        temperature anomalies in the Niño 3.4 region may exceed +2.2°C by autumn 2026 —the threshold
+                        for a Super El Niño —with extreme ensemble members reaching +3°C. Multiple climate scientists
                         have declared this a "Code Red" for the Earth's climate system. If the projections verify, this
-                        would be the most intense El Ni帽o since the documented catastrophe of 1877—878, and would make
+                        would be the most intense El Niño since the documented catastrophe of 1877—878, and would make
                         2027 the warmest year in the instrumental temperature record. Interstellar Civilization Studies
                         (ICS) does not treat this as merely an extreme weather event. It is a public trial of this
                         species' governance capacity, adjudicated by a cosmic-scale ethical framework —and the verdict
@@ -972,14 +1052,14 @@
             <div class="article-layout">
                 <article class="article-content">
                     <div class="article-actions">
-                        <button class="action-btn" onclick="window.print()"><span>🖨️/span><span>Print</span></button>
+                        <button class="action-btn" onclick="window.print()"><span>🖨️</span><span>Print</span></button>
                         <button class="action-btn" onclick="shareArticle()"><span>🔗</span><span>Share</span></button>
                         <a class='action-btn' href='/en/daily-commentary' style='text-decoration: none; color: inherit;'><span>📚</span><span>Archive</span></a>
                         <button class="citation-toggle" onclick="toggleCitation()">📖 Cite This Article</button>
                     </div>
 
                     <div class="citation-box" id="citationBox">
-                        ICS Research Institute (2026). "When the Stellar Energy Ledger Tips: Super El Ni帽o and the
+                        ICS Research Institute (2026). "When the Stellar Energy Ledger Tips: Super El Niño and the
                         Intergenerational Trial of Civilizational Maturity." The Stewardship Brief, May 11, 2026.
                         Retrieved from: https://ics-studies.org/en/super-el-nino-2026.html<br><br>
                         <em>Theoretical framework cited from: "The Normative Foundations of Interstellar Civilization:
@@ -989,12 +1069,12 @@
                     <section class="article-intro">
                         <h2 class="en-section-title">I. Not Weather —A Bill Coming Due</h2>
                         <div class="content-card">
-                            <p>El Ni帽o is not an anomaly; it is the climate system's internal oscillation —a periodic
+                            <p>El Niño is not an anomaly; it is the climate system's internal oscillation —a periodic
                                 release of heat accumulated in the equatorial Pacific. Human civilizations have
                                 coexisted with this rhythm across millennia, and most events amount to seasonal
                                 perturbation. But 2026 is different. The median estimate from over 600 ECMWF ensemble
-                                runs places the Ni帽o 3.4 temperature anomaly at +2.2掳C by autumn —firmly within Super
-                                El Ni帽o territory —while extreme runs reach +3掳C. Carbon Brief's composite forecast
+                                runs places the Niño 3.4 temperature anomaly at +2.2°C by autumn —firmly within Super
+                                El Niño territory —while extreme runs reach +3°C. Carbon Brief's composite forecast
                                 positions 2026 as the second-warmest year on record, with 2027 carrying a substantially
                                 elevated probability of becoming the absolute warmest. NOAA climatologist Ryan Maue
                                 characterized the current trajectory as "Code Red for Earth's climate system" on May 5,
@@ -1011,12 +1091,12 @@
 
                     <section class="article-section">
                         <h2 class="en-section-title">II. The New Three Views: What Kind of Failure Is This?</h2>
-                        <p class="en-section-subtitle">—From Ontology to Ethics: The Derivation Chain —/p>
+                        <p class="en-section-subtitle">—From Ontology to Ethics: The Derivation Chain —</p>
 
                         <div class="content-card">
                             <h3 class="section-heading">New Cosmological View (NC): Relation as Reality</h3>
                             <p>ICS theory rests on three mutually supporting ontological-epistemological frameworks
-                                collectively called the New Three Views (NC/NL/NK).<sup>①/sup> The core proposition of
+                                collectively called the New Three Views (NC/NL/NK).<sup>①</sup> The core proposition of
                                 the New Cosmological View (NC-1) holds that the universe is isomorphic to a relational
                                 graph: entities are nodes in a relational network, and their properties are determined
                                 by their relational position rather than by some isolated, self-subsisting substance.
@@ -1041,12 +1121,12 @@
                             <p>The New View of Life's core proposition (NL-2) restates the conditions of life's
                                 persistence in thermodynamic language: life is a dissipative structure that maintains
                                 positive negentropic flux; once its negentropy source is interrupted, decay is
-                                inevitable.<sup>①/sup> Earth's climate stability is precisely the foundational
+                                inevitable.<sup>①</sup> Earth's climate stability is precisely the foundational
                                 negentropy source upon which human civilization —and the vast majority of known
                                 biosphere forms —depends. Stable monsoons bring rainfall; stable temperature bands
                                 support agriculture; stable ocean chemistry sustains marine food webs. All of these are
                                 the negentropic sources that civilization's persistence requires.</p>
-                            <p>The threat posed by a Super El Ni帽o is not merely extreme flooding and drought in certain
+                            <p>The threat posed by a Super El Niño is not merely extreme flooding and drought in certain
                                 regions —it is a systemic disruption to this negentropic network. When monsoon belts
                                 shift, breadbaskets come under pressure, and freshwater distribution patterns are
                                 rearranged, the negentropic foundations of civilization undergo genuine erosion. NL-2's
@@ -1058,7 +1138,7 @@
                             <h3 class="section-heading">New View of Cognition (NK): Knowledge Is Social; Responsibility
                                 Is Normative</h3>
                             <p>NK-2 holds that knowledge depends on a community's social validation, and that collective
-                                knowledge may be irreducible to any single individual's knowledge.<sup>①/sup> Climate
+                                knowledge may be irreducible to any single individual's knowledge.<sup>①</sup> Climate
                                 science is exactly such collective knowledge: no single researcher or institution could
                                 independently hold the complete understanding of "how Earth's climate system is
                                 evolving." That understanding exists only within the cognitive community formed by
@@ -1086,12 +1166,12 @@
                         <div class="highlight-box">
                             <p><strong>The Recursive Freedom Principle (RFP)</strong> is the highest-priority target
                                 principle among ICS's three core principles. Its core statement: actions should maintain
-                                or expand the possibility space rather than irreversibly compressing it.<sup>①/sup>
+                                or expand the possibility space rather than irreversibly compressing it.<sup>①</sup>
                                 Measured against RFP, industrial civilization's climate conduct has been a systematic
                                 violation. Each increment of cumulative atmospheric CO₂irreversibly compresses the
                                 possibility space available to future generations —less stable agricultural zone, less
                                 habitable coastline, less freshwater, and crucially, fewer degrees of freedom. The Super
-                                El Ni帽o is one visible event in this ongoing compression. As climate models shift from
+                                El Niño is one visible event in this ongoing compression. As climate models shift from
                                 "uncertain" to "high-confidence extreme event," the already-occurred contraction of
                                 possibility space becomes undeniable. The operationalization metric for RFP —the
                                 Recursive Freedom Degree (RFD) —is on a sustained downward trajectory in the climate
@@ -1101,7 +1181,7 @@
                         <div class="content-card">
                             <p><strong>The Negentropy Responsibility Principle (NRP)</strong> states: maintain
                                 negentropy sources and do not externalize entropy costs onto others or future
-                                generations.<sup>①/sup> The NRP's connection to climate change is the most direct of
+                                generations.<sup>①</sup> The NRP's connection to climate change is the most direct of
                                 the three. Industrial civilization's carbon emission pattern is, in essence, the
                                 externalization of entropy costs (the destruction of atmospheric stability) onto:
                                 geographical others (low-latitude developing countries who bear the brunt first),
@@ -1109,7 +1189,7 @@
                                 biosphere). All three dimensions of externalization hold simultaneously and compound
                                 each other.</p>
                             <p>NRP also contains a responsibility-allocation formula: R(S) is weighted by contributions
-                                to consumption, capability, benefit, and a baseline share.<sup>①/sup> By this formula,
+                                to consumption, capability, benefit, and a baseline share.<sup>①</sup> By this formula,
                                 nations with the highest cumulative historical emissions, the greatest technical
                                 capacity, and the largest returns from fossil-fuel-based economies cannot equate their
                                 responsibility share with that of least-developed nations whose per-capita emissions are
@@ -1120,11 +1200,11 @@
                         <div class="content-card">
                             <p><strong>The Reversibility Principle (REV)</strong> requires that under deep uncertainty,
                                 reversible actions be preferred and the capacity for error correction be
-                                preserved.<sup>①/sup> Climate change is one of REV's most severe stress-test scenarios.
+                                preserved.<sup>①</sup> Climate change is one of REV's most severe stress-test scenarios.
                                 Atmospheric greenhouse gas accumulation is not reversible on human decision timescales —                                even if global emissions ceased immediately, existing CO₂concentrations would continue
                                 influencing the climate system for centuries. This means every unit of current inaction
                                 increases the marginal cost of future correction and compresses the reversibility of any
-                                future intervention. From REV's standpoint, the 2026 Super El Ni帽o warning is an honest
+                                future intervention. From REV's standpoint, the 2026 Super El Niño warning is an honest
                                 answer to the question "do we still retain adequate error-correction capacity?" In some
                                 specific climate tipping-point domains: barely, and decreasingly so.</p>
                         </div>
@@ -1134,14 +1214,14 @@
                         <h2 class="en-section-title">IV. Forbidden Red Lines: FRL-2 and FRL-4</h2>
                         <div class="content-card">
                             <p>ICS establishes five Forbidden Red Lines (FRL) —absolute boundaries with no exceptions,
-                                regardless of context or consequence.<sup>①/sup> The current climate trajectory most
+                                regardless of context or consequence.<sup>①</sup> The current climate trajectory most
                                 directly implicates two:</p>
                             <p><strong>FRL-2: Prohibition of Irreversible Large-Scale Environmental
                                     Destruction.</strong> Formally: any action that constitutes irreversible large-scale
                                 environmental destruction is impermissible. A climate trajectory sustaining more than
-                                1.5掳C of warming above pre-industrial baselines will cause irreversible collapse of
+                                1.5°C of warming above pre-industrial baselines will cause irreversible collapse of
                                 certain ecosystems —mass coral die-offs are already in progress; the Amazon's tipping
-                                point is under sustained approach. If the Super El Ni帽o verifies, these irreversible
+                                point is under sustained approach. If the Super El Niño verifies, these irreversible
                                 destruction processes will accelerate further. Under FRL-2, the current climate
                                 trajectory has already entered the borderline zone, with specific concrete damages
                                 already well within the prohibited domain.</p>
@@ -1151,7 +1231,7 @@
                                 well-documented: the most severe physical consequences of present-day emissions will
                                 fall predominantly on generations born after 2050. Among ICS's four institutional
                                 archetypes, the Intergenerational Trust is designed precisely to provide a procedural
-                                voice for these not-yet-existing people.<sup>①/sup> Yet in no current sovereign
+                                voice for these not-yet-existing people.<sup>①</sup> Yet in no current sovereign
                                 political framework do future generations have a meaningful institutional representative
                                 —this is a structural violation of FRL-4's spirit.</p>
                         </div>
@@ -1171,11 +1251,11 @@
                                 <tr>
                                     <td><strong>CSIA<br>(Cosmic-Scale Impact Assessment)</strong></td>
                                     <td>L3–L4<br>High to Extreme Risk</td>
-                                    <td>D₂Scale (global) 脳 D₂Depth (century-scale) 脳 D₂Severity (existential
-                                        boundary) 脳 D₂Reversibility (low; inverted = high score) 脳 D₂Uncertainty (deep
-                                        uncertainty) 脳 D₂Cascading risk (global cascade). All six dimensions drive
+                                    <td>D₂Scale (global) × D₂Depth (century-scale) × D₂Severity (existential
+                                        boundary) × D₂Reversibility (low; inverted = high score) × D₂Uncertainty (deep
+                                        uncertainty) × D₂Cascading risk (global cascade). All six dimensions drive
                                         climate change's CSIA rating stably to L3–L4. Reference: AGI development
-                                        benchmark CSIA ≥0.858 (L4).</td>
+                                        benchmark CSIA rated L4 (L4).</td>
                                 </tr>
                                 <tr>
                                     <td><strong>RFD<br>(Recursive Freedom Degree)</strong></td>
@@ -1198,7 +1278,7 @@
                                     <td>Internally imbalanced</td>
                                     <td>The global CDI's five dimensions (Energy, Information, Matter, Society, Ecology
                                         —E/I/M/S/G) are severely imbalanced: E and I are growing rapidly; G (ecology)
-                                        is in sustained decline. Earth's current CDI is approximately 0.44 (reference
+                                        is in sustained decline. Earth's current CDI is approximately 0.35 (interval 0.219–0.413) (reference
                                         value), with the ecology dimension dragging the composite.</td>
                                 </tr>
                             </tbody>
@@ -1208,7 +1288,7 @@
                     <section class="article-section">
                         <h2 class="en-section-title">VI. Deep-Time Perspective: T2 and T3 Horizons</h2>
                         <div class="content-card">
-                            <p><strong>T2 Horizon (50 years, to approximately 2076):</strong> If the 2026 Super El Ni帽o
+                            <p><strong>T2 Horizon (50 years, to approximately 2076):</strong> If the 2026 Super El Niño
                                 confirms and pushes 2027 temperatures to a historical peak, the medium-term
                                 socio-political consequences will be profound. Food security pressure will drive
                                 geopolitical realignment; water resource disputes will become a new variable in regional
@@ -1230,7 +1310,7 @@
                                     reaching other star systems but unable to steward its own home ecosystem's
                                     equilibrium would function in the cosmos as a threat, not a resource.</strong></p>
                             <p>This is not pessimism. It is the other face of ICS's core maxim: <em>"Freedom is the
-                                    Stewardship of Possibility."</em><sup>①/sup> Stewardship implies active
+                                    Stewardship of Possibility."</em><sup>①</sup> Stewardship implies active
                                 responsibility, not passive waiting. Any civilization that takes pride in possessing
                                 possibility but refuses the obligation of stewarding it will find its possibility space
                                 collapsing before the laws of physics.</p>
@@ -1241,7 +1321,7 @@
                         <h2 class="en-section-title">VII. Institutional Response Pathways</h2>
                         <div class="content-card">
                             <p>Critique is easy; construction is hard. ICS's L₂institutional layer offers four
-                                institutional archetypes designed for long-horizon challenges,<sup>①/sup> two of which
+                                institutional archetypes designed for long-horizon challenges,<sup>①</sup> two of which
                                 are most directly relevant to climate governance:</p>
                             <p><strong>The Intergenerational Trust</strong> is a procedural institution representing the
                                 interests of future generations, grounded in intergenerational equity and long-range
@@ -1258,7 +1338,7 @@
                                 but trigger a versioning iteration of the governance framework itself.</p>
                             <p>To be candid: ICS self-assesses its overall framework robustness at 0.58 (moderate), and
                                 the "ecological tipping point" scenario registers a composite applicability score of
-                                0.58, with the institutional design dimension at only 0.48.<sup>①/sup> This is an
+                                0.58, with the institutional design dimension at only 0.48.<sup>①</sup> This is an
                                 honest self-assessment, not a disclaimer. An imperfect analytical lens still clarifies
                                 certain structural problems better than the naked eye.</p>
                         </div>
@@ -1267,8 +1347,8 @@
                     <section class="article-section">
                         <h2 class="en-section-title">Conclusion: The Bench Is Empty</h2>
                         <div class="content-card">
-                            <p>The 2026 Super El Ni帽o threat is an event that translates abstract ethical inference into
-                                physically visible signal. The ECMWF's red-warning maps and NOAA's +2.2掳C median
+                            <p>The 2026 Super El Niño threat is an event that translates abstract ethical inference into
+                                physically visible signal. The ECMWF's red-warning maps and NOAA's +2.2°C median
                                 projection are not philosophical propositions —they are test questions about how this
                                 generation responds, and the window for answering is shorter than anyone believes.</p>
                             <p>From the ICS perspective, this trial's bench is occupied by two categories of absent
@@ -1296,19 +1376,19 @@
                         <h2 class="en-section-title">Notes &amp; Citations</h2>
                         <div class="content-card" style="font-size: 0.875rem;">
                             <p>①New Three Views (NC/NL/NK): Cited from Vol. 1, Ch. 2 of "The Normative Foundations of
-                                Interstellar Civilization"; ICS Anchor Document v2.0 搂2.</p>
-                            <p>①NL-2 Negentropy Persistence Condition: ICS Anchor Document v2.0 搂2.2. The concept of
+                                Interstellar Civilization"; ICS Anchor Document v2.0 §2.</p>
+                            <p>①NL-2 Negentropy Persistence Condition: ICS Anchor Document v2.0 §2.2. The concept of
                                 dissipative structures originates with Ilya Prigogine; ICS extends the ethical
                                 implications of the concept.</p>
-                            <p>①RFP/NRP/REV Three Principles: ICS Anchor Document v2.0 搂3. Authoritative abbreviations
+                            <p>①RFP/NRP/REV Three Principles: ICS Anchor Document v2.0 §3. Authoritative abbreviations
                                 follow Vol. 4, Appendix A: RFP (Recursive Freedom Principle), NRP (Negentropy
                                 Responsibility Principle), REV (Reversibility Principle).</p>
-                            <p>①Five Forbidden Red Lines (FRL): ICS Anchor Document v2.0 搂4. FRL admits no exceptions —                                this is a core design feature of the framework.</p>
-                            <p>①Four Institutional Archetypes: ICS Anchor Document v2.0 搂8. Intergenerational Trust
+                            <p>①Five Forbidden Red Lines (FRL): ICS Anchor Document v2.0 §4. FRL admits no exceptions —                                this is a core design feature of the framework.</p>
+                            <p>①Four Institutional Archetypes: ICS Anchor Document v2.0 §8. Intergenerational Trust
                                 robustness: 0.56; Versioned Governance robustness: 0.54.</p>
-                            <p>①Core Maxim "Freedom is the Stewardship of Possibility": ICS Anchor Document v2.0 搂0.
+                            <p>①Core Maxim "Freedom is the Stewardship of Possibility": ICS Anchor Document v2.0 §0.
                             </p>
-                            <p>①ICS Stress Test Data: ICS Anchor Document v2.0 搂9. Overall framework robustness: 0.58;
+                            <p>①ICS Stress Test Data: ICS Anchor Document v2.0 §9. Overall framework robustness: 0.58;
                                 Ecological Tipping Point scenario applicability: 0.58 (institutional dimension: 0.48).
                             </p>
                             <p><em>Climate science data sources: ECMWF, NOAA ENSO Outlook (updated May 7, 2026), Carbon
@@ -1361,7 +1441,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
             </div>
             <div class="footer-col">
                 <h4>Resources</h4>
@@ -1372,11 +1452,12 @@
                 <h4>Contact</h4>
                 <a href='/en/contact-us'>Contact Us</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href='/en/newsletter'>Community</a>
             </div>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         function scrollToSearch() {
             const s = document.querySelector('.search-section');
             if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1448,9 +1529,10 @@
     </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYTdkNDlmNmI4YzhiNmVjYzAzOGY0NCIsImlzc3VlciI6Im5mc2VydmVyIn0.qWSXGKro5gRiLq8OryUbhFv3zhc7ju2X9QaeDutmtqg"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3b7efcbbf5991de',t:'MTc4OTQ3ODUwOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b12ba68940e64',t:'MTc5MDg1MzU3NA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+
+<script src="/js/search-redirect.js"></script>
+</body>
 
 </html>

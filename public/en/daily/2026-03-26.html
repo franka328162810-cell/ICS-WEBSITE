@@ -3,19 +3,22 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>After 54 Years, Humanity Departs Again — But Who Decides How We Enter the Cosmos? | The Stewardship Brief
     </title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="Artemis II launches in 6 days. Behind the technical milestone lies a governance vacuum. ICS analysis: who has the right to represent humanity in deciding how we enter the cosmos?">
     <meta name="robots" content="index,follow">
-    <link rel="canonical" href="https://ics-studies.org/en/daily/2026-03-26.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily/2026-03-26.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/daily/2026-03-26.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily/2026-03-26.html">
+    <link rel="canonical" href="https://ics-studies.org/en/daily/2026-03-26">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily/2026-03-26">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily/2026-03-26">
+
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Interstellar Civilization Studies">
@@ -363,7 +366,40 @@
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
 
     <script type="application/ld+json">
 {
@@ -390,7 +426,7 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -406,7 +442,7 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/resources'>Resources</a></li>
@@ -422,7 +458,7 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/en/daily/2026-03-26'>EN</a>
-                    <a class='lang-btn' href='/zh/daily/2026-03-26'>中文</a>
+                    <a class='lang-btn' href='/zh/daily/2026-03-26'>ZH</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact</a>
             </div>
@@ -784,7 +820,7 @@
                 <a href='/en/contact-us'>Contact Us</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
                 <span style="display:block;font-size:12px;opacity:.55;line-height:1.5;margin-top:2px">If the link doesn't open, please copy this address manually.</span>
-                <a href='/en/newsletter'>Newsletter</a>
+                <a href='/en/newsletter'>Community</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -797,7 +833,7 @@
     </footer>
 
     <!-- JavaScript -->
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.pageYOffset > 0) {
@@ -813,41 +849,6 @@
     <!-- ICS AI Assistant -->
     <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <!-- ===== ICS Academic Search Module JS ===== -->
 <script id="ics-search-script">
     (function () {
@@ -895,7 +896,7 @@
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b13fabaddab40',t:'MTc5MDg1MzYyNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
 
 </html>

@@ -2,11 +2,10 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1628">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,12 +20,16 @@
     <meta http-equiv="Expires" content="0">
     <title>When a Nation Attempts to Govern Intelligence It Does Not Yet Understand: An ICS Reading of the Mythos Event
         | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="Anthropic's Mythos model triggers U.S. government security review and cascading policy responses. What appears to be a regulation story is, in substance, the first time in civilizational history that humanity has been compelled to consider governing intelligence it does not yet fully comprehend. An ICS deep reading through the New Three Views, three principles (RFP/NRP/REV), and six indicators — CSIA at L3.">
-    <link rel="canonical" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/archive/每日热点评论-previous-version-20260519.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519.html">
+    <link rel="canonical" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/archive/daily-commentary-previous-version-20260519">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -36,7 +39,7 @@
     <link rel="stylesheet" href="../../css/style-en.css">
     <style>
         :root {
-            /* 第12批-rfd与归档页样式修复：补齐缺失的 CSS 变量 */
+            /* Batch 12 - rfd & archive page style fix: restore missing CSS variables */
             --font-zh-sans: 'Noto Sans SC', sans-serif;
             --font-zh-serif: 'Noto Serif SC', serif;
             --font-en-serif: 'Playfair Display', serif;
@@ -573,6 +576,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -745,11 +781,12 @@
         }
     
         /* ================================================================
-           第12批-rfd与归档页样式修复：补齐本页缺失的样式定义
-           原因：本页 HTML 使用了以下 class，但页内 CSS 未定义，
-                 导致相关区块无样式、退化为纯文本竖排
-                 （视觉上如同内容消失、布局塌陷）。
-           来源：多来源解析（四模板 > 中文同构页 > 全站兜底）。
+           Batch 12 - rfd & archive page style fix: restore the style rules missing from this page
+           Cause: this page's HTML uses the classes below, but the inline
+           CSS never defined them, so the blocks collapsed visually as if
+           the content had disappeared.
+           Source: multi-source resolution (four templates > Chinese
+           isomorphic page > site-wide fallback).
            ================================================================ */
 
         .citation-box {
@@ -961,11 +998,13 @@
         }
     
         /* ================================================================
-           第12批补充（2026-09-17）：补写引文框内层与章节包裹层
-           `.citation-header / .citation-content / .content-section`
-           全站从未定义（同页 .citation-box 亦无，已另行补入），
-           依据本页既有设计语言（.citation-box / .article-content /
-           .article-content h2·h3 / 紫色分隔线）补写，非凭空发明。
+           Batch 12 supplement (2026-09-17): add the citation-box inner layers
+           and section wrapper `.citation-header / .citation-content /
+           .content-section`, none of which were ever defined site-wide
+           (nor was .citation-box on this page; added separately). Written to
+           match this page's existing design language (.citation-box /
+           .article-content / .article-content h2-h3 / purple divider),
+           not invented from scratch.
            ================================================================ */
 
         .citation-header {
@@ -1019,7 +1058,50 @@
             margin-bottom: 0;
         }
 
-    </style>
+    
+        /* ================================================================
+           Batch 4e - sitewide mobile overflow containment.
+           A full 510-page sweep at 390px found 30 pages still wider than the
+           screen. Each was traced with a hide-and-remeasure walk to one of
+           five causes: absolutely positioned glow decorations, long nowrap
+           paragraph leads, nowrap badges/stat blocks, nav items that cannot
+           wrap, and over-wide tables. All five are handled below, plus a
+           containment guard so no future wide element can stretch the page.
+           ================================================================ */
+        html, body { max-width: 100%; }
+        .nebula, .mc-glow, .glow, .aurora { pointer-events: none; }
+        main, .main-content, .container, .rd-wrap, .article-content {
+            max-width: 100%;
+        }
+        @media (max-width: 760px) {
+            html, body { overflow-x: clip; }
+            .section-lead, .lead, .hero-lead, .subtitle, .tagline {
+                white-space: normal !important;
+                max-width: 100%;
+            }
+            .ed-badge, .stat-number, .stat-label, .category-badge, .badge {
+                white-space: normal !important;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .nav-link, .nav-contact, .nav-launch, .lang-btn, .search-btn, .action-btn {
+                white-space: normal !important;
+                min-width: 0;
+            }
+            .nav-actions, .nav-container, .stats-grid, .article-actions, .action-bar {
+                min-width: 0;
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+            .article-actions, .action-bar { gap: 0.4rem; }
+            .article-actions .action-btn, .action-bar .action-btn {
+                padding-left: 0.6rem; padding-right: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .stat-card, .stat-number { min-width: 0; }
+            table { max-width: 100%; }
+        }
+</style>
     <!-- ICS-SEO-START -->
     <meta name="description" content="When a Nation Attempts to Govern Intelligence It Does Not Yet Understand: An ICS Reading of the Mythos Event. Anthropic's Mythos model triggers U.S. governme…">
     <meta property="og:type" content="article">
@@ -1049,7 +1131,7 @@
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -1066,7 +1148,7 @@
             </a>
 
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/applications'>Resources</a></li>
@@ -1086,7 +1168,7 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/en/archive/daily-commentary-previous-version-20260519'>EN</a>
-                    <a href="../../zh/首页.html" class="lang-btn">中文</a>
+                    <a href="/zh/" class="lang-btn">ZH</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact Us</a>
             </div>
@@ -1228,7 +1310,7 @@
 
                             <p>The ICS framework's rule is unambiguous on this point: <em>extreme situations do not
                                     constitute exceptions to FRL. FRL holds absolute priority over all other principles,
-                                    with no exceptions.</em> (Anchor Document 搂4)</p>
+                                    with no exceptions.</em> (Anchor Document §4)</p>
 
                             <p><strong>FRL-3: Latent Tension</strong></p>
 
@@ -1315,7 +1397,7 @@
                                     Compressed?</strong></p>
 
                             <p>The RFP's core proposition: actions should maintain or expand the Possibility Space, not
-                                irreversibly compress it. (Anchor Document 搂3.1)</p>
+                                irreversibly compress it. (Anchor Document §3.1)</p>
 
                             <p>The Mythos event presents a fundamental RFP contradiction. On one side, an AI system with
                                 extraordinary cybersecurity capability, if used beneficially, could substantially expand
@@ -1327,7 +1409,7 @@
                                 presumptive prohibition.</p>
 
                             <p>More significant still is the RFP's recursive clause: the application of RFP must not
-                                close off revision of RFP itself (Anchor Document 搂3.1). When a government establishes a
+                                close off revision of RFP itself (Anchor Document §3.1). When a government establishes a
                                 pre-deployment review process for AI systems, if that process lacks transparency,
                                 international coordination, and multi-stakeholder participation, then the very mechanism
                                 built to "protect freedom" becomes a new compression machine. Unilateral sovereign
@@ -1338,7 +1420,7 @@
                             </p>
 
                             <p>The NRP requires: maintain negentropy sources; do not externalize entropy costs onto
-                                others or onto future generations. (Anchor Document 搂3.2)</p>
+                                others or onto future generations. (Anchor Document §3.2)</p>
 
                             <p>NRP analysis requires distinguishing two sets of ledgers. First: has Anthropic, as
                                 Mythos's creator, externalized the risks embedded in its development—energy consumption,
@@ -1350,14 +1432,14 @@
                             <p>The CDI (Civilization Development Index) G-dimension (ecological integration, weight
                                 0.20) tracks a civilization's impact on dissipative structure networks. A development
                                 model that concentrates the negative externalities of AI R&D on specific populations
-                                will exert downward pressure on both CDI-G and CDI-S (social organization). Current
-                                Earth CDI is approximately 0.44—pre-planetary civilization. The governance gap revealed
+                                will exert downward pressure on both CDI-NM and CDI-AD (agency diversity). Current
+                                Earth CDI is approximately 0.35 (interval 0.219–0.413)—pre-planetary civilization. The governance gap revealed
                                 by the Mythos event places this figure at risk of stagnation or regression.</p>
 
                             <p><strong>Reversibility Principle (REV): How Much Correction Window Remains?</strong></p>
 
                             <p>The REV's core proposition: under deep uncertainty, prefer reversible actions and
-                                preserve the capacity to correct errors. (Anchor Document 搂3.3)</p>
+                                preserve the capacity to correct errors. (Anchor Document §3.3)</p>
 
                             <p>Evaluating the current situation using the CRV (Commitment Reversibility Verifiability)
                                 vector: V_obs (observability)—low, with Mythos's actual capability boundaries known to
@@ -1439,7 +1521,7 @@
                             <p>The ICS framework's L₂institutional layer provides one directional possibility: the
                                 Cosmic-Scale Institutional Review Board (Cosmic-Scale IRB)—a pre-authorization body for
                                 actions of cosmic-scale impact, designed around the precautionary principle and REV
-                                (Anchor Document 搂8, robustness 0.53). This institutional prototype remains at the
+                                (Anchor Document §8, robustness 0.53). This institutional prototype remains at the
                                 conceptual stage. But the concrete urgency revealed by the Mythos event is accelerating
                                 its passage from academic hypothesis toward practical necessity.</p>
 
@@ -1521,7 +1603,7 @@
                     <div class="citation-box" id="citationBox">
                         <div class="citation-header">
                             <span>📎 Cite This Article</span>
-                            <button onclick="toggleCitation()" aria-label="Close citation">脳</button>
+                            <button onclick="toggleCitation()" aria-label="Close citation">×</button>
                         </div>
                         <div class="citation-content">
                             <p>ICS Research Institute. (May 18, 2026). When a Nation Attempts to Govern Intelligence It
@@ -1572,7 +1654,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
             </div>
             <div class="footer-col">
                 <h4>Resources</h4>
@@ -1583,11 +1665,12 @@
                 <h4>Contact</h4>
                 <a href='/en/contact-us'>Contact Us</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href='/en/newsletter'>Community</a>
             </div>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Scroll to search module
         function scrollToSearch() {
             const searchSection = document.querySelector('.search-section');
@@ -1760,9 +1843,10 @@
     </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYTdkNDlmNmI4YzhiNmVjYzAzOGY0NCIsImlzc3VlciI6Im5mc2VydmVyIn0.qWSXGKro5gRiLq8OryUbhFv3zhc7ju2X9QaeDutmtqg"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3b7efc87a8d76ff',t:'MTc4OTQ3ODUwOA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b12cc0b7f6716',t:'MTc5MDg1MzU3Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+
+<script src="/js/search-redirect.js"></script>
+</body>
 
 </html>

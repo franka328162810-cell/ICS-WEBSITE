@@ -1,11 +1,491 @@
-# ICS 10.23 launch 预告页路由
-# 访问裸路径 /launch（banner 与导航按钮的链接）→ 渲染英文预告页，URL 保持不变
-/launch    /en/launch.html    200
-/launch/   /en/launch.html    200
+# ══════════════════════════════════════════════════════════════
+# 2026-11-16 · 英文首页双胞胎收拢（作者批准）
+# 背景：/ 与 /en/ 长期并存两个英文首页。/ 为新版（含"An Independent Theory of
+#       Freedom"板块、Two Volumes 卷数标注），/en/ 停留在 11-10 之前的旧版，
+#       却是中英文页语言切换的目标——点 EN 的读者拿到的是旧首页。
+# 处理：en/index.html 删除，三种写法全部 301 收拢至 /；站内 51 处链接改指 /；
+#       sitemap 的 /en/ 条目并入 / 条目（保留 zh-CN 交替链接）；4 页 hreflang 同步改指 /。
+# 写法：无斜杠、带斜杠、index.html 三形态全接，避免跳转链与残留 404。
+/en    /    301!
+/en/    /    301!
+/en/index.html    /    301!
+
+# ICS launch 预告页路由（2026-10-23 下线：中英文两页彻底删除，全部改 301 跳转）
+# 裸路径 /launch（banner 与导航按钮的链接，无语言前缀）原先渲染英文预告页，现跳英文会员页
+/launch    /en/briefing    301!
+/launch/    /en/briefing    301!
+
+# 两个预告页自身：带 .html 与不带 .html 两种写法都要接住
+/en/launch    /en/briefing    301!
+/en/launch.html    /en/briefing    301!
+/zh/launch    /zh/briefing    301!
+/zh/launch.html    /zh/briefing    301!
+
+# 英文会员登记页（免费邮件表单，2026-11-13 下线）：无扩展名与 .html 两种写法全部 301 到英文会员页
+# 中文会员登记页未动
+/en/member-signup    /en/briefing    301!
+/en/member-signup.html    /en/briefing    301!
 
 # 9/7 英文文章曾用的独立文件名 → 301 收拢到栏目页（文章内容已整合进栏目页）
 /en/daily-commentary-20260907-alien-mind.html    /en/daily-commentary.html    301
 
+# 英文站无扩展名的栏目短链（article/nav 中沿用的 /en/xxx 写法）→ 对应 .html
+/en/ucs    /en/ucs.html    200
+/en/rfd    /en/rfd.html    200
+/en/crv    /en/crv.html    200
+/en/cdi    /en/cdi.html    200
+/en/mbcl    /en/mbcl.html    200
+/en/csia    /en/csia.html    200
+/en/about    /en/about.html    200
+/en/book-overview    /en/book-overview.html    200
+/en/resources    /en/resources.html    200
+/en/in-depth-research    /en/in-depth-research.html    200
+/en/ai-assistant    /en/ai-assistant.html    200
+/en/first-edition-volume-i-read    /en/first-edition-volume-i-read.html    200
+/en/first-edition-volume-ii-read    /en/first-edition-volume-ii-read.html    200
+/en/first-edition-volume-iii-read    /en/first-edition-volume-iii-read.html    200
+/en/first-edition-volume-iv-read    /en/first-edition-volume-iv-read.html    200
+
 # 已下线的 compass 旧路径（站外爬虫/书签回访）→ 301 到首页
 /compass    /    301
 /compass/*    /    301
+
+# ── CMS / 漏洞扫描器噪音：返回 410 Gone（明确"永久移除"，抑制重复探测）──
+# 本站在 Netlify 上托管，不使用 PHP / WordPress / DedeCMS / UEditor / CKEditor 等后端，
+# 下列路径均为扫描器探针，非本站真实资源。
+/xmlrpc.php    /    410
+/wp-login.php    /    410
+/wp-admin/*    /    410
+/wp-content/*    /    410
+/wp-includes/*    /    410
+/index.php    /    410
+/include/*    /    410
+/public/plugins/*    /    410
+/public/images/*    /    410
+/statics/*    /    410
+/ucms/*    /    410
+/apps/*    /    410
+/plug/*    /    410
+/order/*    /    410
+/d/txt/*    /    410
+
+
+# ── 2026-10 新增：云凭据 / K8s / 基建状态文件扫描探针 → 410 Gone ──
+# 依据 Netlify "Top resources not found" 24h 报告：容器凭据、Terraform 状态、
+# Node/Vue 构建产物配置等 15 类探针，合计 50 次请求。均为扫描器行为，非本站资源。
+# 本站在 Netlify 静态托管，从不、也不应存在以下任何文件。
+/kubeconfig    /    410
+/config.json    /    410
+/config/*    /    410
+/.docker/*    /    410
+/docker-compose.yml    /    410
+/docker-compose.yaml    /    410
+/secrets.json    /    410
+/service-account.json    /    410
+/environment.json    /    410
+/runtime-config.json    /    410
+/runtime.json    /    410
+/webpack.json    /    410
+/terraform.tfstate    /    410
+/terraform.tfstate.backup    /    410
+/terraform.tfstate.*    /    410
+/.env    /    410
+/.env.*    /    410
+/.git/config    /    410
+/.git/*    /    410
+/.aws/*    /    410
+/.ssh/*    /    410
+/.kube/*    /    410
+/.vscode/*    /    410
+/.idea/*    /    410
+/package.json    /    410
+/package-lock.json    /    410
+/yarn.lock    /    410
+/pnpm-lock.yaml    /    410
+/_nuxt/*    /    410
+/_next/*    /    410
+/static/config.json    /    410
+/static/*    /    410
+
+# ── 2026-10-18 新增：深度路径凭据探针 + PHP 探针 → 410 Gone ──
+# 依据 Netlify 24h "Top resources not found" 报告（Oct 17 20:00 – Oct 18 20:12）：
+# 下列 15 条探针中 14 条未被上方规则命中，因上方规则只匹配根级 /\.env 与 /info.php 之外的路径。
+# 修正策略：从"逐条枚举"改为"目录级通配 + 扩展名通配"，覆盖扫描器可能换用的任意前缀。
+
+# ① PHP 探针：任何目录下的 .php 一律 410（本站纯静态，不存在任何 PHP）
+/*.php    /    410
+/*/*.php    /    410
+/*/*/*.php    /    410
+
+# ② 环境变量文件：任意目录深度（/backend/.env、/laravel/.env、/app/.env、/api/.env、/sendgrid.env）
+/*/.env    /    410
+/*/*/.env    /    410
+/*/*/*/.env    /    410
+/*.env    /    410
+/sendgrid.env    /    410
+
+# ③ CI / 版本控制 / 包管理器配置
+/.gitmodules    /    410
+/.gitattributes    /    410
+/.gitlab-ci.yml    /    410
+/.travis.yml    /    410
+/.npmrc    /    410
+/.yarnrc    /    410
+/.babelrc    /    410
+/.htaccess    /    410
+
+# ④ .NET / 云服务凭据与配置（/appsettings.json、/appsettings.Production.json、/credentials.json）
+/*appsettings*.json    /    410
+/*credentials*.json    /    410
+/*settings*.json    /    410
+/credentials.json    /    410
+
+# ⑤ 其余常见凭据文件名（根级与一级目录）
+/.git-credentials    /    410
+/*/.git-credentials    /    410
+/*.pem    /    410
+/*.key    /    410
+
+# ── 2026-10-18 新增：站内已在用、但缺规则的短链 ──
+# 注：原先此处有 /en/member-signup → /en/member-signup.html 的 200 规则。
+# 2026-11-13 该页下线，规则已并入文件顶部的 301 段，此处移除，避免与之冲突。
+
+# 中文端免费订阅入口（统一指向学术社区页的订阅表单锚点）
+# 目的：给中文读者一个语言一致、可被分享与投放的短链，不再把他们送去英文表单页。
+/zh/subscribe    /zh/%E8%AE%A2%E9%98%85%E9%80%9A%E8%AE%AF.html#subscribe    301
+/env    /    410
+/env.*    /    410
+/.env.local    /    410
+
+# ── 2026-10-18 修正：通配规则在 Netlify 上失效，改回显式枚举 ──
+# 实测（线上 v11 部署后）：/*.php、/*appsettings*.json 等通配写法未被 Netlify 命中，
+#   /info.php → 404、/appsettings.json → 404、/admin.php → 404、/phpinfo.php → 404、/server-status → 404
+# 而 /backend/.env、/.env、/credentials.json 等枚举写法 → 410 ✓，/wp-config.php → 403（catch-all 生效）
+# 结论：本站点对 _redirects 的 * 通配支持不可靠（可能被 netlify.toml 或后台配置覆盖）。
+# 策略：全部改为显式路径枚举，一条一行，不依赖任何通配语法。
+# 站内唯一的 6 个 .js 文件位于 /js/ 下（ai-assistant/cms-admin/cms-auth/mobile-nav/search-redirect/subscription），
+# 均不在下列拦截名单内，故对 .js 做枚举 410 无副作用。
+
+# ① PHP 探针（枚举常见名 + 扫描器实际用过的路径）
+/info.php    /    410
+/phpinfo.php    /    410
+/admin.php    /    410
+/wp-config.php    /    410
+/configuration.php    /    410
+/setup.php    /    410
+/install.php    /    410
+/test.php    /    410
+/shell.php    /    410
+/cmd.php    /    410
+/file.php    /    410
+/upload.php    /    410
+/db.php    /    410
+/conn.php    /    410
+/config.php    /    410
+/1.php    /    410
+/x.php    /    410
+/a.php    /    410
+/shell    /    410
+
+# ② .NET / 云凭据（枚举通配失效的补丁）
+/appsettings.json    /    410
+/appsettings.Development.json    /    410
+/appsettings.Production.json    /    410
+/credentials.json    /    410
+/aws.json    /    410
+/firebase.json    /    410
+/serviceAccountKey.json    /    410
+/key.json    /    410
+/token.json    /    410
+
+# ③ 运维/框架探针
+/server-status    /    410
+/server-info    /    410
+/actuator/env    /    410
+/actuator/health    /    410
+/debug    /    410
+/console    /    410
+/trace    /    410
+/env.js    /    410
+/config.js    /    410
+/credentials.js    /    410
+/main.js    /    410
+/app.js    /    410
+/env.json    /    410
+/secrets.json    /    410
+
+# Batch 8 - RSS standard entry points.
+# RSS readers probe /feed.xml and /rss.xml by convention; before this both
+# returned 404. Forward them to the Chinese feed (the site is bilingual,
+# zh is the more frequently updated side).
+/feed.xml    /zh/focus/feed.xml    301
+/rss.xml    /zh/focus/feed.xml    301
+
+# Batch 12 - stale inbound link seen in Netlify 404 log (2 hits on 2026-10-22).
+# The page no longer exists under this slug; send readers to the Chinese
+# research archive instead of a dead end.
+/zh/agi-safety-governance-failure-2026.html    /zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3    301
+/zh/agi-safety-governance-failure-2026    /zh/%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3    301
+
+# Batch 12 - WordPress / CMS probe paths. Log noise and a small waste of
+# bandwidth; answer 410 Gone so scanners stop retrying.
+/userfiles    /    410
+/wordpress/*    /    410
+/wp/*    /    410
+/wp1/*    /    410
+/blog/*    /    410
+/shop/*    /    410
+/cms/*    /    410
+/site/*    /    410
+/2019/*    /    410
+/web/*    /    410
+/test/*    /    410
+
+# Batch 13 - stale inbound link seen in Netlify 404 log (1 hit on 2026-11-01).
+# The article was moved from en/archive/ to the root archive/ directory;
+# send readers to the current location instead of a dead end.
+/en/archive/daily-commentary-2026-04-09-en.html    /archive/daily-commentary-2026-04-09-en.html    301
+
+# ── 2026-11-08：中文 Q2 研究文章的百分号编码重复副本已删除 ──
+# 背景：zh/research-archive/ 下曾并存两个内容不同的同名文章副本：
+#   ① 深度研究-存在风险-2026Q2.html              （真实文件名，CDI ≈ 0.35，NM 四维体系，正确）
+#   ② %E6%B7%B1%E5%BA%A6...-2026Q2.html          （百分号编码副本，CDI ≈ 0.44，误用 G 生态整合维度）
+# 经确认：0.35 为正确值，CDI 核心公式为 f(E, I, N, F, S)，不含"生态整合"维度。
+# 副本与线上旧版均含错误数据，已删除副本，旧请求 301 收拢到正式文件。
+# 注：本站在 _redirects 上的 * 通配曾被证实不生效（见上方 2026-10-18 记录），故逐条枚举。
+# 覆盖大小写编码 × 带/不带 .html，共 6 条，避免残留 404。
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026Q2    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026Q2.html    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2.html    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026Q2    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026Q2.html    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+/zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2.html    /zh/research-archive/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6-%E5%AD%98%E5%9C%A8%E9%A3%8E%E9%99%A9-2026q2    301!
+
+# ============================================================
+# 2026-11-15 中文「著作」两页合并
+# 背景：/zh/著作概述（2026 旧页，主体讲第一版）与 /zh/著作总览（完整出版记录）
+#       长期并存、内容重叠，且全站导航均指向旧页。
+# 处理：旧页独有内容（著作简介、作者介绍、写作背景、核心贡献）已并入 /zh/著作总览，
+#       旧页 301 收拢至总览页；站内 138 个页面的链接已一并改指。
+# 写法：兼收 带/不带 .html、百分号编码（大/小写十六进制）六种形态，避免残留 404。
+/zh/%E8%91%97%E4%BD%9C%E6%A6%82%E8%BF%B0    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+/zh/%E8%91%97%E4%BD%9C%E6%A6%82%E8%BF%B0.html    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+/zh/%e8%91%97%e4%bd%9c%e6%a6%82%e8%bf%b0    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+/zh/%e8%91%97%e4%bd%9c%e6%a6%82%e8%bf%b0.html    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+/zh/%e8%91%97%E4%BD%9C%E6%A6%82%E8%BF%B0    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+/zh/%e8%91%97%E4%BD%9C%E6%A6%82%E8%BF%B0.html    /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88    301!
+# ══════════════════════════════════════════════════════════════
+# 2026-11-16 · 第四批探针（Netlify 24h "Top resources not found"，Nov 15 01:00 – Nov 16 01:54）
+# 与前三批相比目标明显转向：不再找后门，改找 CI 与配置泄露——
+# Serverless / GitHub Actions / 托管平台配置 / Django settings / S3 凭据。
+# 本站纯静态，不含上列任何文件。命中一律 410 Gone（明确永久移除，抑制重试）。
+/serverless.yml    /    410
+/serverless.yaml    /    410
+/.github/workflows/deploy.yml    /    410
+/.github/workflows/main.yml    /    410
+/.github/*    /    410
+/netlify.toml    /    410
+/vercel.json    /    410
+/azure-pipelines.yml    /    410
+/bitbucket-pipelines.yml    /    410
+/graphql    /    410
+/settings.py    /    410
+/.s3cfg    /    410
+/wp-json/*    /    410
+/wp-json/gravitysmtp/v1/tests/mock-data    /    410
+
+# 注：/cdn-cgi/* 不在此列。那三条 404 是站内 HTML 残留的 Cloudflare 注入所致，
+#     已于同一批次把注入（317 块内联、198 个信标、288 个 email-decode 脚本）从 HTML 中删除；
+#     用 410 盖住只会把 bug 藏起来。邮箱仍由各页自带解码器在运行时还原，不依赖 /cdn-cgi/。
+
+# ══════════════════════════════════════════════════════════════
+# 2026-11-16 · 第二版某卷全文收回（作者指令：立即执行方案 A）
+# 背景：该卷分章正文此前随站点部署被公开上传，属上传时误带，非有意发布。
+#       第二版计划 2027 年底才确定出版方式。已从部署目录移除，源文件不留在部署包内。
+# 处理：全部 URL 返回 410（Gone）。选 410 而非 404，是因为 410 明确告诉 Google
+#       「永久删除、不要再试」，剔除速度快于 404（404 会被反复重试数周）。
+# 写法：每个路径写两种形态——带 .html 与不带 .html；非 ASCII 路径按 Netlify 官方建议
+#       一律写成百分号编码，保证本文件全为 ASCII、不因字符集问题被整份忽略。
+#       命中即返回，无副作用。具体清单见构建日志，不在此列。
+# ══════════════════════════════════════════════════════════════
+
+/en/chapter-1-formalization-methodology.html    /    410
+/en/chapter-1-formalization-methodology    /    410
+/en/chapter-10-subject-continuum.html    /    410
+/en/chapter-10-subject-continuum    /    410
+/en/chapter-11-integrated-new-view-of-life.html    /    410
+/en/chapter-11-integrated-new-view-of-life    /    410
+/en/chapter-12-participatory-cognition.html    /    410
+/en/chapter-12-participatory-cognition    /    410
+/en/chapter-13-sociality-of-knowledge.html    /    410
+/en/chapter-13-sociality-of-knowledge    /    410
+/en/chapter-14-deep-uncertainty.html    /    410
+/en/chapter-14-deep-uncertainty    /    410
+/en/chapter-15-revisability-of-knowledge.html    /    410
+/en/chapter-15-revisability-of-knowledge    /    410
+/en/chapter-16-integrated-new-view-of-cognition.html    /    410
+/en/chapter-16-integrated-new-view-of-cognition    /    410
+/en/chapter-17-bridge-principles.html    /    410
+/en/chapter-17-bridge-principles    /    410
+/en/chapter-18-recursive-freedom.html    /    410
+/en/chapter-18-recursive-freedom    /    410
+/en/chapter-19-negentropy-responsibility.html    /    410
+/en/chapter-19-negentropy-responsibility    /    410
+/en/chapter-2-basic-formal-tools.html    /    410
+/en/chapter-2-basic-formal-tools    /    410
+/en/chapter-20-reversibility.html    /    410
+/en/chapter-20-reversibility    /    410
+/en/chapter-21-integrated-three-principles.html    /    410
+/en/chapter-21-integrated-three-principles    /    410
+/en/chapter-22-measurement-theory.html    /    410
+/en/chapter-22-measurement-theory    /    410
+/en/chapter-23-ucs.html    /    410
+/en/chapter-23-ucs    /    410
+/en/chapter-24-rfd-crv.html    /    410
+/en/chapter-24-rfd-crv    /    410
+/en/chapter-25-other-indices.html    /    410
+/en/chapter-25-other-indices    /    410
+/en/chapter-26-global-consistency.html    /    410
+/en/chapter-26-global-consistency    /    410
+/en/chapter-27-new-insights.html    /    410
+/en/chapter-27-new-insights    /    410
+/en/chapter-28-boundaries-limits.html    /    410
+/en/chapter-28-boundaries-limits    /    410
+/en/chapter-3-relational-ontology-case-study.html    /    410
+/en/chapter-3-relational-ontology-case-study    /    410
+/en/chapter-4-category-theoretic-relational-ontology.html    /    410
+/en/chapter-4-category-theoretic-relational-ontology    /    410
+/en/chapter-5-process-ontology.html    /    410
+/en/chapter-5-process-ontology    /    410
+/en/chapter-6-participatory-universe.html    /    410
+/en/chapter-6-participatory-universe    /    410
+/en/chapter-7-integrated-new-cosmology.html    /    410
+/en/chapter-7-integrated-new-cosmology    /    410
+/en/chapter-8-cross-substrate-life.html    /    410
+/en/chapter-8-cross-substrate-life    /    410
+/en/chapter-9-negentropic-organization.html    /    410
+/en/chapter-9-negentropic-organization    /    410
+/en/volume-2-contents.html    /    410
+/en/volume-2-contents    /    410
+/zh/%E7%AC%AC10%E7%AB%A0-%E4%B8%BB%E4%BD%93%E8%BF%9E%E7%BB%AD%E8%B0%B1%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC10%E7%AB%A0-%E4%B8%BB%E4%BD%93%E8%BF%9E%E7%BB%AD%E8%B0%B1%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC11%E7%AB%A0-%E6%96%B0%E7%94%9F%E5%91%BD%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC11%E7%AB%A0-%E6%96%B0%E7%94%9F%E5%91%BD%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC12%E7%AB%A0-%E5%8F%82%E4%B8%8E%E5%BC%8F%E8%AE%A4%E7%9F%A5%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC12%E7%AB%A0-%E5%8F%82%E4%B8%8E%E5%BC%8F%E8%AE%A4%E7%9F%A5%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC13%E7%AB%A0-%E7%9F%A5%E8%AF%86%E7%A4%BE%E4%BC%9A%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC13%E7%AB%A0-%E7%9F%A5%E8%AF%86%E7%A4%BE%E4%BC%9A%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC14%E7%AB%A0-%E6%B7%B1%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC14%E7%AB%A0-%E6%B7%B1%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC15%E7%AB%A0-%E7%9F%A5%E8%AF%86%E5%8F%AF%E4%BF%AE%E8%AE%A2%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC15%E7%AB%A0-%E7%9F%A5%E8%AF%86%E5%8F%AF%E4%BF%AE%E8%AE%A2%E6%80%A7%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC16%E7%AB%A0-%E6%96%B0%E8%AE%A4%E7%9F%A5%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC16%E7%AB%A0-%E6%96%B0%E8%AE%A4%E7%9F%A5%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC17%E7%AB%A0-%E6%A1%A5%E6%A2%81%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC17%E7%AB%A0-%E6%A1%A5%E6%A2%81%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC18%E7%AB%A0-%E9%80%92%E5%BD%92%E8%87%AA%E7%94%B1%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC18%E7%AB%A0-%E9%80%92%E5%BD%92%E8%87%AA%E7%94%B1%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC19%E7%AB%A0-%E8%B4%9F%E7%86%B5%E8%B4%A3%E4%BB%BB%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC19%E7%AB%A0-%E8%B4%9F%E7%86%B5%E8%B4%A3%E4%BB%BB%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC1%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E6%96%B9%E6%B3%95%E8%AE%BA.html    /    410
+/zh/%E7%AC%AC1%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E6%96%B9%E6%B3%95%E8%AE%BA    /    410
+/zh/%E7%AC%AC20%E7%AB%A0-%E5%8F%AF%E9%80%86%E6%80%A7%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC20%E7%AB%A0-%E5%8F%AF%E9%80%86%E6%80%A7%E5%8E%9F%E5%88%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC21%E7%AB%A0-%E4%B8%89%E5%A4%A7%E5%8E%9F%E5%88%99%E7%9A%84%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC21%E7%AB%A0-%E4%B8%89%E5%A4%A7%E5%8E%9F%E5%88%99%E7%9A%84%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC22%E7%AB%A0-%E6%B5%8B%E9%87%8F%E8%AE%BA%E5%9F%BA%E7%A1%80.html    /    410
+/zh/%E7%AC%AC22%E7%AB%A0-%E6%B5%8B%E9%87%8F%E8%AE%BA%E5%9F%BA%E7%A1%80    /    410
+/zh/%E7%AC%AC23%E7%AB%A0-UCS%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC23%E7%AB%A0-UCS%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC24%E7%AB%A0-RFD%E4%B8%8ECRV%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC24%E7%AB%A0-RFD%E4%B8%8ECRV%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC25%E7%AB%A0-%E5%85%B6%E4%BB%96%E6%8C%87%E6%A0%87%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96.html    /    410
+/zh/%E7%AC%AC25%E7%AB%A0-%E5%85%B6%E4%BB%96%E6%8C%87%E6%A0%87%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96    /    410
+/zh/%E7%AC%AC26%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%B4%E4%BD%93%E4%B8%80%E8%87%B4%E6%80%A7.html    /    410
+/zh/%E7%AC%AC26%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%B4%E4%BD%93%E4%B8%80%E8%87%B4%E6%80%A7    /    410
+/zh/%E7%AC%AC27%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%B8%A6%E6%9D%A5%E7%9A%84%E6%96%B0%E6%B4%9E%E8%A7%81.html    /    410
+/zh/%E7%AC%AC27%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%B8%A6%E6%9D%A5%E7%9A%84%E6%96%B0%E6%B4%9E%E8%A7%81    /    410
+/zh/%E7%AC%AC28%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E7%9A%84%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%B1%80%E9%99%90.html    /    410
+/zh/%E7%AC%AC28%E7%AB%A0-%E5%BD%A2%E5%BC%8F%E5%8C%96%E7%9A%84%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%B1%80%E9%99%90    /    410
+/zh/%E7%AC%AC2%E7%AB%A0-%E5%9F%BA%E7%A1%80%E5%BD%A2%E5%BC%8F%E5%B7%A5%E5%85%B7.html    /    410
+/zh/%E7%AC%AC2%E7%AB%A0-%E5%9F%BA%E7%A1%80%E5%BD%A2%E5%BC%8F%E5%B7%A5%E5%85%B7    /    410
+/zh/%E7%AC%AC3%E7%AB%A0-%E5%85%B3%E7%B3%BB%E6%9C%AC%E4%BD%93%E8%AE%BA%E6%A1%88%E4%BE%8B%E7%A0%94%E7%A9%B6.html    /    410
+/zh/%E7%AC%AC3%E7%AB%A0-%E5%85%B3%E7%B3%BB%E6%9C%AC%E4%BD%93%E8%AE%BA%E6%A1%88%E4%BE%8B%E7%A0%94%E7%A9%B6    /    410
+/zh/%E7%AC%AC4%E7%AB%A0-%E5%85%B3%E7%B3%BB%E6%9C%AC%E4%BD%93%E8%AE%BA%E7%9A%84%E8%8C%83%E7%95%B4%E8%AE%BA%E8%A1%A8%E8%BF%B0.html    /    410
+/zh/%E7%AC%AC4%E7%AB%A0-%E5%85%B3%E7%B3%BB%E6%9C%AC%E4%BD%93%E8%AE%BA%E7%9A%84%E8%8C%83%E7%95%B4%E8%AE%BA%E8%A1%A8%E8%BF%B0    /    410
+/zh/%E7%AC%AC5%E7%AB%A0-%E8%BF%87%E7%A8%8B%E6%9C%AC%E4%BD%93%E8%AE%BA%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC5%E7%AB%A0-%E8%BF%87%E7%A8%8B%E6%9C%AC%E4%BD%93%E8%AE%BA%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC6%E7%AB%A0-%E5%8F%82%E4%B8%8E%E6%80%A7%E5%AE%87%E5%AE%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC6%E7%AB%A0-%E5%8F%82%E4%B8%8E%E6%80%A7%E5%AE%87%E5%AE%99%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC7%E7%AB%A0-%E6%96%B0%E5%AE%87%E5%AE%99%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC7%E7%AB%A0-%E6%96%B0%E5%AE%87%E5%AE%99%E8%A7%82%E6%95%B4%E5%90%88%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC8%E7%AB%A0-%E8%B7%A8%E5%9F%BA%E8%B4%A8%E7%94%9F%E5%91%BD%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC8%E7%AB%A0-%E8%B7%A8%E5%9F%BA%E8%B4%A8%E7%94%9F%E5%91%BD%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC9%E7%AB%A0-%E8%B4%9F%E7%86%B5%E7%BB%84%E7%BB%87%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F.html    /    410
+/zh/%E7%AC%AC9%E7%AB%A0-%E8%B4%9F%E7%86%B5%E7%BB%84%E7%BB%87%E7%9A%84%E5%BD%A2%E5%BC%8F%E7%B3%BB%E7%BB%9F    /    410
+/zh/%E7%AC%AC%E4%BA%8C%E5%8D%B7-%E7%9B%AE%E5%BD%95.html    /    410
+/zh/%E7%AC%AC%E4%BA%8C%E5%8D%B7-%E7%9B%AE%E5%BD%95    /    410
+
+# 2026-11-16 · 旧版首页副本清理（v11.7）
+# zh/首页.html 是 v11.x 中间态留下的旧首页（比现行 zh/index.html 少 489 字），
+# canonical 早已指向 /zh/，但线上仍 200 可访问、站内曾有 15 条链接指向它，
+# 等于让 Google 同时认识两个中文首页。删除文件并 301 收拢，旧链接不留 404。
+/zh/%E9%A6%96%E9%A1%B5    /zh/    301!
+/zh/%E9%A6%96%E9%A1%B5.html    /zh/    301!
+/zh/%e9%a6%96%e9%a1%b5    /zh/    301!
+/zh/%e9%a6%96%e9%a1%b5.html    /zh/    301!
+
+# ══════════════════════════════════════════════════════════════
+# 2026-11-19 · 补拦 12 条探针 → 410 Gone（作者批准）
+# 依据：Netlify 后台 24h「Top resources not found」（Nov 18 02:00 – Nov 19 02:21）
+#       逐条真机探针实测：下列 12 条线上返回 404，其余命中项已由上方规则拦下。
+# 为什么从 404 改 410：404 告诉扫描器「没找到，可以再来」，410 才是「永久移除」。
+#       本站没有任何后端，这些路径永远不会有内容，没有留 404 的理由。
+# 写法：全部精确匹配，不用通配——本站在 Netlify 上通配规则不可靠（见 2026-10-18 修正段）。
+# ── ① 环境变量文件：上一段的 /%2A/.env 只覆盖「目录里叫 .env」，
+#       不覆盖「根级 .env 加后缀」（.env.prod / .env.save / …），也不覆盖 .env~
+/.env.prod    /    410
+/.env.save    /    410
+/.env.old    /    410
+/.env.stage    /    410
+/.env.staging    /    410
+/.env.development    /    410
+/.env~    /    410
+
+# ── ② 集群与编辑器凭据 ──
+/.kube/config    /    410
+/.vscode/sftp.json    /    410
+
+# ── ③ PHP 信息页：上面的 /%2A.php 只吃「某级目录下的 .php」，根级少一条显式规则 ──
+/php_info.php    /    410
+
+# ── ④ Java 应用管理端点（Spring Boot Actuator / 会话接口）：本站无容器、无会话 ──
+/actuator/configprops    /    410
+/api/session/properties    /    410
+
+# ── 2026-11-20 新增：本轮 12 条精确枚举 + 领域页短链 ──
+# 依据：Nov 19 07:00 – Nov 20 07:00 后台 404 名单 66 次请求，线上逐条实测**全部 404**。
+# 根因不在枚举缺失，而在本文件此前的星号被 URL 编码成 %2A（已在本版修正，见文末注）。
+/.netrc    /    410
+/settings.json    /    410
+/.env.production    /    410
+/.env.test    /    410
+/.env.backup    /    410
+/actuator/heapdump    /    410
+/laravel/.env    /    410
+/app/.env    /    410
+/config.yml    /    410
+/web.config    /    410
+/aws-exports.js    /    410
+/service_account.json    /    410
+
+# 十一个领域页（目录式，Netlify 默认兜底；此处显式声明，避免依赖隐式行为）
+/en/topic    /en/topic/index.html    200
+/zh/topic    /zh/topic/index.html    200
+/en/research-archive/topic    /en/topic/index.html    301
+/zh/research-archive/topic    /zh/topic/index.html    301
+
+# ── 2026-11-20 修正：星号曾被编码成 %2A，导致 49 条通配规则线上从未生效 ──
+# 本次把全文的 %2A 还原为 *。验证方法：/wp-login.php、/info.php 这类枚举规则此前实测 410，
+# 而 /.git/HEAD、/.aws/credentials 实测 404——正是「通配被编码」的指纹。
+# 部署后复测：/.git/HEAD、/.aws/credentials、/.git/config 应返回 410。

@@ -2,11 +2,10 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1628">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,10 +19,14 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>When a Nation Attempts to Govern Intelligence It Does Not Yet Understand: An ICS Reading of the Mythos Event | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description" content="Anthropic's Mythos model triggers U.S. government security review and cascading policy responses. What appears to be a regulation story is, in substance, the first time in civilizational history that humanity has been compelled to consider governing intelligence it does not yet fully comprehend. An ICS deep reading through the New Three Views, three principles (RFP/NRP/REV), and six indicators — CSIA at L3.">
-    <link rel="canonical" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en.html">
+    <link rel="canonical" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/archive/mythos-ics-commentary-20260518-en">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -546,6 +549,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -742,7 +778,7 @@
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -758,7 +794,7 @@
             </a>
 
             <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
                 <li><a class='nav-link' href='/en/about'>About</a></li>
                 <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
                 <li><a class='nav-link' href='/en/applications'>Resources</a></li>
@@ -778,7 +814,7 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/archive/mythos-ics-commentary-20260518-en'>EN</a>
-                    <a href="../zh/首页.html" class="lang-btn">中文</a>
+                    <a href="/zh/" class="lang-btn">中文</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact Us</a>
             </div>
@@ -944,7 +980,7 @@
 
     <p>NRP analysis requires distinguishing two sets of ledgers. First: has Anthropic, as Mythos's creator, externalized the risks embedded in its development—energy consumption, algorithmic bias, potential capability runaway—onto society at large? Second: if the U.S. government uses a unilateral review mechanism to monopolize access to frontier AI capabilities, is it privatizing the benefits of civilization-level AI while globalizing the risk costs?</p>
 
-    <p>The CDI (Civilization Development Index) G-dimension (ecological integration, weight 0.20) tracks a civilization's impact on dissipative structure networks. A development model that concentrates the negative externalities of AI R&D on specific populations will exert downward pressure on both CDI-G and CDI-S (social organization). Current Earth CDI is approximately 0.44—pre-planetary civilization. The governance gap revealed by the Mythos event places this figure at risk of stagnation or regression.</p>
+    <p>The CDI (Civilization Development Index) G-dimension (ecological integration, weight 0.20) tracks a civilization's impact on dissipative structure networks. A development model that concentrates the negative externalities of AI R&D on specific populations will exert downward pressure on both CDI-G and CDI-S (social organization). Current Earth CDI is approximately 0.35—pre-planetary civilization. The governance gap revealed by the Mythos event places this figure at risk of stagnation or regression.</p>
 
     <p><strong>Reversibility Principle (REV): How Much Correction Window Remains?</strong></p>
 
@@ -1071,7 +1107,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
             </div>
             <div class="footer-col">
                 <h4>Resources</h4>
@@ -1086,7 +1122,7 @@
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Scroll to search module
         function scrollToSearch() {
             const searchSection = document.querySelector('.search-section');
@@ -1259,9 +1295,10 @@
     </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYTdkNDlmNmI4YzhiNmVjYzAzOGY0NCIsImlzc3VlciI6Im5mc2VydmVyIn0.qWSXGKro5gRiLq8OryUbhFv3zhc7ju2X9QaeDutmtqg"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3b7f0565969b60f',t:'MTc4OTQ3ODUzMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b1aadc8fbfba1',t:'MTc5MDg1MzkwMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+
+<script src="/js/search-redirect.js"></script>
+</body>
 
 </html>

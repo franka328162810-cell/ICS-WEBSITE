@@ -2,17 +2,20 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>当AI开始超越人类专家：文明可能性空间正在被静默关闭 | 星际文明学</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
 <meta name="description" content="基于星际文明学（ICS）框架对GPT-5.4发布及AGI临界点危机的多维度分析。ICS框架分析表明，这是一个具有CSIA-5至CSIA-6级意义的文明分岔节点，FRL-5（关闭回滚机制禁令）正被系统性逼近。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="canonical" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh.html">
-<link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh.html">
-<link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold.html">
-<link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive/gpt54-agi-civilizational-threshold.html">
+<link rel="canonical" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/zh/research-archive/gpt54-agi-zh">
+
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="星际文明学 | ICS">
@@ -267,7 +270,40 @@
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
 
     <script type="application/ld+json">
 {
@@ -293,7 +329,7 @@
 <!-- 导航栏 -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-    <a href="../首页.html" class="nav-brand">
+    <a href="/zh/" class="nav-brand">
       <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
         <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none"/>
         <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none"/>
@@ -308,12 +344,12 @@
       </div>
     </a>
     <ul class="nav-links">
-      <li><a href="../首页.html" class="nav-link">首页</a></li>
-      <li><a href="../关于星际文明学.html" class="nav-link">关于</a></li>
-      <li><a href="../著作概述.html" class="nav-link">出版物</a></li>
-      <li><a href="../资源.html" class="nav-link">资源</a></li>
-      <li><a href="../焦点（公开版）.html" class="nav-link active">焦点（公开版）</a></li>
-      <li><a href="../人工智能助手.html" class="nav-link">AI助手</a></li>
+      <li><a href="/zh/" class="nav-link">首页</a></li>
+      <li><a href="../关于星际文明学" class="nav-link">关于</a></li>
+      <li><a href="/zh/著作总览" class="nav-link">出版物</a></li>
+      <li><a href="../资源" class="nav-link">资源</a></li>
+      <li><a href="../焦点（公开版）" class="nav-link active">焦点（公开版）</a></li>
+      <li><a href="../人工智能助手" class="nav-link">AI助手</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-search" aria-label="搜索">
@@ -326,7 +362,7 @@
         <a class='lang-btn' href='/en/research-archive/gpt54-agi-civilizational-threshold'>EN</a>
         <a class='lang-btn active' href='/zh/research-archive/gpt54-agi-zh'>中文</a>
       </div>
-      <a href="../联系我们.html" class="nav-contact">联系我们</a>
+      <a href="../联系我们" class="nav-contact">联系我们</a>
     </div>
   </div>
 </nav>
@@ -665,17 +701,17 @@ https://ics-studies.org/zh/research/gpt54-agi-threshold-2026.html</div>
         <section class="related-research">
           <h2 class="zh-section-title">相关研究</h2>
           <div class="related-grid">
-            <a href="../深度研究.html" class="related-card">
+            <a href="../深度研究" class="related-card">
               <span class="related-card-tag">脑机接口</span>
               <h3 class="related-card-title">中国首批商用侵入式BCI：中美脑机接口竞争的ICS框架分析</h3>
               <p class="related-card-desc">当脑机接口进入商业化时代，认知主权与主体边界问题被推向文明治理的最前线。</p>
             </a>
-            <a href="../深度研究.html" class="related-card">
+            <a href="../深度研究" class="related-card">
               <span class="related-card-tag">国际空间法</span>
               <h3 class="related-card-title">Starlink"轨道占领"：私人企业如何悄悄架空1967年《外空条约》</h3>
               <p class="related-card-desc">10,000颗卫星同时在轨，ICS框架分析表明这是FRL-5在太空领域的另一个高风险重演。</p>
             </a>
-            <a href="../深度研究.html" class="related-card">
+            <a href="../深度研究" class="related-card">
               <span class="related-card-tag">应对气候变化</span>
               <h3 class="related-card-title">变暖加速被证实：1.5°C临界点或提前至2030年——NRP原则下的紧急审查</h3>
               <p class="related-card-desc">升温速率较2015年前提升75%，ICS框架分析表明这是NRP违反程度最深的在世代际正义危机。</p>
@@ -729,22 +765,22 @@ https://ics-studies.org/zh/research/gpt54-agi-threshold-2026.html</div>
     </div>
     <div class="footer-col">
       <h4>学科</h4>
-      <a href="../关于星际文明学.html">概述</a>
-      <a href="../首页.html">核心概念</a>
-      <a href="../制度设计.html">方法论</a>
+      <a href="../关于星际文明学">概述</a>
+      <a href="/zh/">核心概念</a>
+      <a href="../制度设计">方法论</a>
     </div>
     <div class="footer-col">
       <h4>资源</h4>
-      <a href="../著作概述.html">出版物</a>
-      <a href="../资源.html">阅读清单</a>
-      <a href="../资源.html">术语表</a>
+      <a href="/zh/著作总览">出版物</a>
+      <a href="../资源">阅读清单</a>
+      <a href="../资源">术语表</a>
     </div>
     <div class="footer-col">
       <h4>联系</h4>
-      <a href="../联系我们.html">联系我们</a>
+      <a href="../联系我们">联系我们</a>
       <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
       <span style="display:block;font-size:0.75rem;color:rgba(255,255,255,0.45);line-height:1.5;margin-top:2px">如点击无反应，请手动复制此地址发送</span>
-      <a href="../订阅通讯.html">订阅</a>
+      <a href="../订阅通讯">社区</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -756,7 +792,7 @@ https://ics-studies.org/zh/research/gpt54-agi-threshold-2026.html</div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.pageYOffset > 0);
@@ -796,41 +832,6 @@ function downloadPDF() { alert('PDF下载功能开发中...'); }
 <!-- ICS 人工智能助手 -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <!-- ===== ICS Academic Search Module JS ===== -->
 <script id="ics-search-script">
     (function () {
@@ -878,6 +879,6 @@ function downloadPDF() { alert('PDF下载功能开发中...'); }
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b173c6d9466ea',t:'MTc5MDg1Mzc1OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
 </html>

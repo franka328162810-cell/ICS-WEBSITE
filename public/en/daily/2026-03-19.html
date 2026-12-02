@@ -5,32 +5,31 @@
 <head>
 
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ⬇️ 每日更新：修改标题和描述 -->
+    <!-- ⬇️ -->
 
     <title>Not Surpassing — A Threshold | The Stewardship Brief</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
 
     <meta name="description"
         content="An ICS framework analysis of GPT-5.4: when an AI agent first surpasses human professional benchmarks across 44 occupations, this is not an endpoint — it is a civilization inflection point being quietly crossed.">
 
-    <!-- SEO优化 -->
+    <!-- SEO-->
 
     <meta name="robots" content="index,follow">
 
-    <link rel="canonical" href="https://ics-studies.org/en/daily/2026-03-19.html">
+    <link rel="canonical" href="https://ics-studies.org/en/daily/2026-03-19">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily/2026-03-19">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily/2026-03-19">
 
-    <!-- 多语言支持 -->
-
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/daily/2026-03-19.html">
-
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/daily/2026-03-19.html">
-
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/daily/2026-03-19.html">
+    <!-- -->
 
     <!-- Open Graph -->
 
@@ -61,7 +60,7 @@ Studies">
     <meta name="twitter:description"
         content="An ICS framework analysis of GPT-5.4: when an AI agent first surpasses human professional benchmarks across 44 occupations, this is not an endpoint — it is a civilization inflection point being quietly crossed.">
 
-    <!-- 字体 -->
+    <!-- -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -70,7 +69,6 @@ Studies">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-
 
     <link rel="stylesheet" href="../../css/ics-sizefix.css">
     <link rel="stylesheet" href="../../css/ics-article.css">
@@ -657,7 +655,40 @@ Studies">
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
 
     <script type="application/ld+json">
 {
@@ -683,15 +714,13 @@ Studies">
 
     <!-- ==========================================
 
-导航栏（固定不变）
-
-========================================== -->
+-->
 
     <nav class="navbar" id="navbar">
 
         <div class="nav-container">
 
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
 
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
 
@@ -723,7 +752,7 @@ Studies">
 
             <ul class="nav-links">
 
-                <li><a class='nav-link' href='/en/'>Home</a></li>
+                <li><a class='nav-link' href='/'>Home</a></li>
 
                 <li><a class='nav-link' href='/en/about'>About</a></li>
 
@@ -756,7 +785,7 @@ Studies">
 
                     <a class='lang-btn active' href='/en/daily/2026-03-19'>EN</a>
 
-                    <a class='lang-btn' href='/zh/daily/2026-03-19'>中文</a>
+                    <a class='lang-btn' href='/zh/daily/2026-03-19'>ZH</a>
 
                 </div>
 
@@ -770,9 +799,7 @@ Studies">
 
     <!-- ==========================================
 
-Hero区域（固定不变）
-
-========================================== -->
+Hero-->
 
     <section class="page-hero">
 
@@ -808,17 +835,15 @@ Hero区域（固定不变）
 
     <!-- ==========================================
 
-主内容区 - 每日更新区域开始
-
-========================================== -->
+-->
 
     <main class="main-content">
 
         <div class="container">
 
-            <!-- ⬇️⬇️⬇️ 每日更新：从这里开始替换 ⬇️⬇️⬇️ -->
+            <!-- ⬇️⬇️⬇️ -->
 
-            <!-- 文章元信息 -->
+            <!-- -->
 
             <div class="article-meta">
 
@@ -826,7 +851,7 @@ Hero区域（固定不变）
 
                     <span class="meta-icon">📅</span>
 
-                    <span>March 19, 2026</span> <!-- 例如：January 15, 2025 -->
+                    <span>March 19, 2026</span> <!-- -->
 
                 </div>
 
@@ -834,23 +859,21 @@ Hero区域（固定不变）
 
                     <span class="meta-icon">⏱️</span>
 
-                    <span>Reading Time: 6 minutes</span> <!-- 例如：5 minutes
--->
+                    <span>Reading Time: 6 minutes</span> <!-- -->
 
                 </div>
 
-                <span class="category-badge">AI Governance · Existential Risk</span> <!-- 例如：AI
-Governance / Space Exploration / Biotechnology -->
+                <span class="category-badge">AI Governance · Existential Risk</span> <!-- -->
 
             </div>
 
-            <!-- 新闻标题区 -->
+            <!-- -->
 
             <section class="news-header">
 
                 <h2 class="news-title">Not Surpassing — A Threshold</h2>
 
-                <!-- 新闻来源 -->
+                <!-- -->
 
                 <div class="news-source">
 
@@ -862,7 +885,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 新闻摘要 -->
+                <!-- -->
 
                 <div class="content-card">
 
@@ -878,7 +901,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- ICS分析 -->
+            <!-- ICS-->
 
             <section>
 
@@ -890,7 +913,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </h2>
 
-                <!-- 分析点1 -->
+                <!-- -->
 
                 <h3 class="en-subsection-title">Tool vs. Agent: The Boundary Everyone Is Skipping</h3>
 
@@ -911,7 +934,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 分析点2 -->
+                <!-- -->
 
                 <h3 class="en-subsection-title">Cognitive Homogenization: A Risk Harder to See Than Censorship</h3>
 
@@ -931,7 +954,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 分析点3（可选） -->
+                <!-- -->
 
                 <h3 class="en-subsection-title">FRL-5 Alert: The One-Way Door of Path Dependency</h3>
 
@@ -950,7 +973,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- 深时视角 -->
+            <!-- -->
 
             <section>
 
@@ -983,7 +1006,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 可选：使用引用框 -->
+                <!-- -->
 
                 <div class="quote-box">
 
@@ -995,7 +1018,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- ICS指标评估（可选） -->
+            <!-- ICS-->
 
             <section>
 
@@ -1031,7 +1054,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- 关键概念（可选） -->
+            <!-- -->
 
             <section>
 
@@ -1090,7 +1113,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- 建议与展望 -->
+            <!-- -->
 
             <section>
 
@@ -1117,7 +1140,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 可选：高亮框 -->
+                <!-- -->
 
                 <div class="highlight-box">
 
@@ -1130,7 +1153,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- 思考问题（可选） -->
+            <!-- -->
 
             <section>
 
@@ -1174,7 +1197,7 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- 标签（可选） -->
+            <!-- -->
 
             <section class="tags-container">
 
@@ -1196,9 +1219,9 @@ Governance / Space Exploration / Biotechnology -->
 
             </section>
 
-            <!-- ⬆️⬆️⬆️ 每日更新：到这里结束替换 ⬆️⬆️⬆️ -->
+            <!-- ⬆️⬆️⬆️ -->
 
-            <!-- 文章底部链接（固定不变） -->
+            <!-- -->
 
             <section class="article-footer">
 
@@ -1236,7 +1259,7 @@ Governance / Space Exploration / Biotechnology -->
 
                 </div>
 
-                <!-- 免责声明 -->
+                <!-- -->
 
                 <div class="disclaimer">
 
@@ -1275,10 +1298,8 @@ Governance / Space Exploration / Biotechnology -->
 </main>
 
     <!-- ==========================================
-
-Footer（固定不变）
-
-========================================== -->
+     Footer
+     ========================================== -->
 
     <footer class="footer">
 
@@ -1350,7 +1371,7 @@ Footer（固定不变）
 
                 <span style="display:block;font-size:12px;opacity:.55;line-height:1.5;margin-top:2px">If the link doesn't open, please copy this address manually.</span>
 
-                <a href='/en/newsletter'>Newsletter</a>
+                <a href='/en/newsletter'>Community</a>
 
             </div>
 
@@ -1374,14 +1395,12 @@ Footer（固定不变）
     </footer>
 
     <!-- ==========================================
+     JavaScript
+     ========================================== -->
 
-JavaScript（固定不变）
+    <script>
 
-========================================== -->
-
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-
-        // 导航栏滚动效果
+        // Navbar scroll effect
 
         const navbar = document.getElementById('navbar');
 
@@ -1407,41 +1426,6 @@ JavaScript（固定不变）
 <!-- ICS AI Assistant -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <!-- ===== ICS Academic Search Module JS ===== -->
 <script id="ics-search-script">
     (function () {
@@ -1532,7 +1516,7 @@ JavaScript（固定不变）
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b13ec2a8e656f',t:'MTc5MDg1MzYyMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
 
 </html>

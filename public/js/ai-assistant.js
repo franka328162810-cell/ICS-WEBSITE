@@ -499,9 +499,15 @@
   #ics-ai-assistant { bottom: 16px; right: 16px; }
   .ics-ai-toggle { width: 52px; height: 52px; }
   .ics-ai-toggle svg { width: 24px; height: 24px; }
+  /* Anchor the window to the viewport, not to the bottom-right toggle box.
+     Using width:100% here resolved against #ics-ai-assistant (a small
+     bottom-right anchor), which pushed the window thousands of pixels wide
+     and stretched the whole page. Fixed positioning + viewport units, with a
+     max-width guard, keeps it inside the screen. */
   .ics-ai-window {
     position: fixed; bottom: 0; right: 0; left: 0; top: 0;
-    width: 100%; height: 100%; border-radius: 0;
+    width: 100vw; max-width: 100vw; height: 100%;
+    border-radius: 0;
   }
 }
 `;

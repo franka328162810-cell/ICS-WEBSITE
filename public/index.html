@@ -3,22 +3,34 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+    <!-- ── 2026-11-27 · 根路径语言自动跳转已移除（v11.10） ────────────────
+         此处原为 v11.8 的「根路径语言识别」脚本：按 navigator.language 与
+         localStorage['ics-lang'] 把 / 自动跳到 /zh/。中文浏览器的读者因此永远
+         打不开英文首页（作者 2026-11-27 报障，症状持续约两周）。
+         现行为：/ 恒为英文页，/zh/ 恒为中文页，切换只靠导航上的 EN / ZH 链接
+         （都是普通 <a>，不写任何存储）。?lang=en|zh 的显式参数仍由页尾处理器支持。
+         不要再加回来：Batch 7 已经删过一次并注明「correct」，v11.8 又加了回来。 -->
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interstellar Civilization Studies | ICS</title>
-    <meta name="description" content="ICS - Exploring the Normative Foundations of Cosmic Civilizations">
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
+    <meta name="description" content="Interstellar Civilization Studies (ICS): a normative theoretical system for the interstellar age. Six volumes of The Normative Reconstruction of Interstellar Civilization (Second Edition) and the independent monograph Recursive Freedom.">
+    <meta name="keywords" content="Interstellar Civilization Studies,ICS,recursive freedom,Recursive Freedom,New Three Views,deep uncertainty,normative theory">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <link rel="canonical" href="https://ics-studies.org/">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/index.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E9%A6%96%E9%A1%B5.html">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/">
     <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Interstellar Civilization Studies | ICS">
     <meta property="og:title" content="Interstellar Civilization Studies | ICS">
-    <meta property="og:description" content="ICS - Exploring the Normative Foundations of Cosmic Civilizations">
+    <meta property="og:description" content="Interstellar Civilization Studies (ICS): a normative theoretical system for the interstellar age. Six volumes of The Normative Reconstruction of Interstellar Civilization (Second Edition) and the independent monograph Recursive Freedom.">
     <meta property="og:url" content="https://ics-studies.org/">
     <meta property="og:image" content="https://ics-studies.org/images/og-default.jpg">
     <meta property="og:image:width" content="1200">
@@ -26,7 +38,8 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Interstellar Civilization Studies | ICS">
-    <meta name="twitter:description" content="ICS - Exploring the Normative Foundations of Cosmic Civilizations">
+    <meta name="twitter:description" content="Interstellar Civilization Studies (ICS): a normative theoretical system for the interstellar age. Six volumes of The Normative Reconstruction of Interstellar Civilization (Second Edition) and the independent monograph Recursive Freedom.">
+    <meta name="twitter:image" content="https://ics-studies.org/images/og-default.jpg">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,9 +48,8 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
 
-
-    <link rel="stylesheet" href="css/ics-sizefix.css">
-    <link rel="stylesheet" href="css/ics-en.css">
+    <link rel="stylesheet" href="/css/ics-sizefix.css">
+    <link rel="stylesheet" href="/css/ics-en.css">
     <style>
         .en-page-title {
             font-size: clamp(3.5rem, 4.5vw, 4rem) !important;
@@ -59,7 +71,7 @@
             --glass-bg: rgba(255, 255, 255, 0.02);
             --glass-border: rgba(255, 255, 255, 0.06);
 
-            
+
             --font-en-display: 'Orbitron', sans-serif;
             --font-en-title: 'Orbitron', sans-serif;
             --font-en-body: 'Inter', sans-serif;
@@ -192,9 +204,8 @@
         .nav-link {
             font-family: var(--font-en-display);
             font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 0.1em;
             color: rgba(255, 255, 255, 0.75);
             padding: 8px 0;
             position: relative;
@@ -301,28 +312,6 @@
         .nav-contact:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 25px rgba(124, 58, 237, 0.5);
-        }
-
-        .nav-launch {
-            font-family: var(--font-en-display);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            height: 42px;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #ffffff;
-            border-radius: var(--radius-md);
-            transition: all var(--transition-normal);
-            box-shadow: var(--shadow-glow);
-        }
-
-        .nav-launch:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5);
         }
 
         .hero {
@@ -1106,24 +1095,26 @@
         }
 
         @media (max-width: 1024px) {
-.book-volumes {
+            .book-volumes {
                 gap: 1.2rem;
             }
-.volume-item {
+
+            .volume-item {
                 min-width: 180px;
                 max-width: 100%;
                 padding: 1.2rem 1.5rem;
                 font-size: 0.95rem;
                 height: 80px;
             }
-}
+        }
 
         @media (max-width: 600px) {
-.book-volumes {
+            .book-volumes {
                 flex-direction: column;
                 align-items: center;
             }
-.volume-item {
+
+            .volume-item {
                 width: 100%;
                 min-width: 0;
                 max-width: 100%;
@@ -1131,7 +1122,7 @@
                 padding: 1rem 1rem;
                 font-size: 0.9rem;
             }
-}
+        }
 
         .btn-volume-group {
             display: flex;
@@ -1547,98 +1538,160 @@
         }
 
         @media (max-width: 1024px) {
-.about-content,
+
+            .about-content,
             .book-showcase,
             .ai-container {
                 grid-template-columns: 1fr;
                 gap: 3rem;
             }
-.book-showcase {
+
+            .book-showcase {
                 text-align: center;
             }
-.book-container {
+
+            .book-container {
                 order: -1;
             }
-.framework-grid,
+
+            .framework-grid,
             .news-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-.footer-content {
+
+            .footer-content {
                 grid-template-columns: repeat(2, 1fr);
             }
-}
+        }
 
         @media (max-width: 768px) {
-.nav-links {
+            .nav-links {
                 display: none;
             }
-.framework-grid,
+
+            .framework-grid,
             .news-grid,
             .book-volumes {
                 grid-template-columns: 1fr;
             }
-.footer-content {
+
+            .footer-content {
                 grid-template-columns: 1fr;
                 text-align: center;
             }
-.footer-brand {
+
+            .footer-brand {
                 align-items: center;
             }
-.footer-bottom {
+
+            .footer-bottom {
                 flex-direction: column;
                 text-align: center;
             }
-.en-hero-title {
+
+            .en-hero-title {
                 font-size: clamp(2rem, 6vw, 3rem);
             }
-.hero-buttons {
+
+            .hero-buttons {
                 flex-direction: column;
                 align-items: center;
             }
-.btn-primary,
+
+            .btn-primary,
             .btn-secondary {
                 width: 100%;
                 max-width: 280px;
                 text-align: center;
             }
-.book-3d {
+
+            .book-3d {
                 width: 240px;
                 height: 340px;
             }
-.quote-mark {
+
+            .quote-mark {
                 display: none;
             }
-}
+        }
 
         @media (max-width: 480px) {
-.nav-contact {
+            .nav-contact {
                 display: none;
             }
-.en-hero-title {
+
+            .en-hero-title {
                 font-size: 1.75rem;
             }
-.hero-quote {
+
+            .hero-quote {
                 font-size: 1rem;
             }
-.book-3d {
+
+            .book-3d {
                 width: 200px;
                 height: 280px;
             }
-.quote-text {
+
+            .quote-text {
                 font-size: 1.25rem;
             }
-}
+        }
     </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Interstellar Civilization Studies","alternateName":"ICS 星际文明学","url":"https://ics-studies.org","logo":"https://ics-studies.org/images/og-default.jpg","description":"星际文明学（ICS）是一个跨学科学术体系，构建面向深度时间尺度与多元智慧主体的规范性理论框架。","founder":{"@type":"Person","name":"Z. Xue"},"email":"members@ics-studies.org"}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Interstellar Civilization Studies","url":"https://ics-studies.org","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ics-studies.org/en/research-archive.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
-</script>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://ics-studies.org/#organization",
+          "name": "Interstellar Civilization Studies",
+          "alternateName": ["ICS"],
+          "url": "https://ics-studies.org",
+          "description": "An interdisciplinary research institute exploring the normative foundations of cosmic civilizations, integrating astronomy, governance theory, philosophy of technology, and AI ethics.",
+          "founder": {
+            "@type": "Person",
+            "name": "Xue Zhixin"
+          },
+          "sameAs": [],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "members@ics-studies.org",
+            "contactType": "general inquiry"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ics-studies.org/#website",
+          "name": "Interstellar Civilization Studies",
+          "url": "https://ics-studies.org",
+          "publisher": { "@id": "https://ics-studies.org/#organization" },
+          "inLanguage": ["en", "zh-CN"],
+          "description": "ICS - Exploring the Normative Foundations of Cosmic Civilizations",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://ics-studies.org/en/research-archive.html?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://ics-studies.org/en/index.html",
+          "name": "Interstellar Civilization Studies | ICS",
+          "url": "https://ics-studies.org/en/index.html",
+          "isPartOf": { "@id": "https://ics-studies.org/#website" },
+          "about": { "@id": "https://ics-studies.org/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
 
 <style id="nav-responsive-patch">
-/* ICS 导航响应式补丁 v5：9 项导航 + Launch + 语言切换在 1024px 以上完整显示 */
-/* 关键：.nav-link 取消左右内边距（原 16px×2 每项，9 项浪费 288px）；Launch 永不隐藏，仅逐档缩尺寸 */
+/* ICS nav responsive patch v5: all 9 nav items + Launch + language switch fit above 1024px */
+/* Key: .nav-link loses horizontal padding (was 16px x 2 per item, 288px wasted across 9 items); Launch is never hidden, only scaled down step by step */
 .navbar { padding: 0; }
 .navbar.scrolled { padding: 0; }
 .nav-container { padding: 1rem 2rem; }
@@ -1651,7 +1704,7 @@
 .nav-actions { flex-shrink: 0; }
 .nav-brand { flex-shrink: 0; }
 
-/* ── Launch 按钮（第77轮补齐：原为浏览器默认裸链接）── */
+/* ── Launch button (restored in round 77: previously an unstyled default browser link) ── */
 .nav-launch {
   font-family: var(--font-en-display, 'Orbitron', sans-serif);
   font-size: 0.75rem;
@@ -1729,461 +1782,468 @@
   .lang-btn { padding: 0.22rem 0.34rem; font-size: 0.6rem; }
 }
 </style>
+<!-- Batch 7 - root address now serves the English homepage. Previously index.html was a bilingual gateway that redirected Chinese browsers to /zh/. The gateway page is preserved as /gateway.html. -->
 </head>
-
 <body>
-    <!-- ==========================================
-         Navigation Bar
-         ========================================== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a class='nav-brand' href='/'>
-                <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
-                    <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
-                    <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
-                    <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
-                    <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
-                        <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
-                            repeatCount="indefinite" />
-                    </circle>
-                </svg>
-                <div class="nav-brand-text">
-                    <span class="nav-title">ICS</span>
-                    <span class="nav-subtitle">Interstellar Civilization Studies</span>
-                </div>
-            </a>
+========================================== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a class='nav-brand' href='/'>
+            <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
+                <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+                <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+                <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+                    <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
+                        repeatCount="indefinite" />
+                </circle>
+            </svg>
+            <div class="nav-brand-text">
+                <span class="nav-title">ICS</span>
+                <span class="nav-subtitle">Interstellar Civilization Studies</span>
+            </div>
+        </a>
 
-            <ul class="nav-links">
-                <li><a class='nav-link' href='/'>Home</a></li>
-                <li><a class='nav-link active' href='/en/about'>About</a></li>
-                <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
-                <li><a class='nav-link' href='/en/resources'>Resources</a></li>
-                <li><a class='nav-link' href='/en/focus-public-edition'>Focus (Public Edition)</a></li>
+        <ul class="nav-links">
+            <li><a class='nav-link' href='/'>Home</a></li>
+            <li><a class='nav-link active' href='/en/about'>About</a></li>
+            <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
+            <li><a class='nav-link' href='/en/resources'>Resources</a></li>
+            <li><a class='nav-link' href='/en/focus-public-edition'>Focus (Public Edition)</a></li>
                 <li><a class='nav-link' href='/en/briefing'>Membership</a></li>
                 <li><a class='nav-link' href='/en/newsletter'>Community</a></li>
 
-                <li><a class='nav-link' href='/en/in-depth-research'>Research</a></li>
-                <li><a class='nav-link' href='/en/ai-assistant'>AI Assistant</a></li>
-            </ul>
+            <li><a class='nav-link' href='/en/in-depth-research'>Research</a></li>
+            <li><a class='nav-link' href='/en/ai-assistant'>AI Assistant</a></li>
+        </ul>
 
-            <div class="nav-actions">
-                <button class="nav-search" aria-label="Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.35-4.35"></path>
-                    </svg>
-                </button>
-                <div class="lang-switch">
-                    <a class='lang-btn active' href='/'>EN</a>
-                    <a href="zh/首页.html" class="lang-btn">中文</a>
-                </div>
-                <a class='nav-launch' href='/en/launch'>Launch</a>
-                <a class='nav-contact' href='/en/contact-us'>Contact</a>
+        <div class="nav-actions">
+            <button class="nav-search" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <div class="lang-switch">
+                <a class='lang-btn active' href='/'>EN</a>
+                <a href="/zh/" class="lang-btn">ZH</a>
             </div>
+            <a class='nav-contact' href='/en/contact-us'>Contact</a>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- ==========================================
+<!-- ==========================================
          Hero Section
          ========================================== -->
-    <!-- ...existing code... -->
-    <section class="hero" id="hero">
-        <div class="hero-bg">
-            <div class="nebula nebula-1"></div>
-            <div class="nebula nebula-2"></div>
-            <div class="starfield" id="starfield"></div>
-            <div class="hero-glow"></div>
-            <div class="hero-rays"></div>
+<!-- ...existing code... -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="starfield" id="starfield"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-rays"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Exploring the Normative Foundations of Cosmic Civilizations</span>
         </div>
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                <span>Exploring the Normative Foundations of Cosmic Civilizations</span>
-            </div>
-            <div class="hero-title-wrap">
-                <h1 class="hero-title">
-                    <span class="hero-title-line">Interstellar Civilization</span>
-                    <span class="hero-title-line">Studies</span>
-                </h1>
-                <div class="hero-halo"></div>
-            </div>
-            <p class="hero-subtitle">A New Paradigm for the Cosmic Age</p>
-            <p class="hero-quote">"Freedom is the custody of possibilities"</p>
-            <div class="hero-buttons">
-                <a class='btn-primary' href='/en/about'>Explore Discipline →</a>
-                <a class='btn-secondary' href='/en/book-overview'>Read Works →</a>
-            </div>
+        <div class="hero-title-wrap">
+            <h1 class="hero-title">
+                <span class="hero-title-line">Interstellar Civilization</span>
+                <span class="hero-title-line">Studies</span>
+            </h1>
+            <div class="hero-halo"></div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
+        <p class="hero-subtitle">A New Paradigm for the Cosmic Age</p>
+        <p class="hero-quote">"Freedom is the Stewardship of Possibility"</p>
+        <div class="hero-buttons">
+            <a class='btn-primary' href='/en/briefing'>Read The Stewardship Brief →</a>
+            <a class='btn-secondary' href='/en/about'>Explore Discipline →</a>
+            <a class='btn-secondary' href='/en/book-overview'>Read Works →</a>
         </div>
-    </section>
+        <p class="hero-subtitle" style="margin-top:18px;font-size:0.95rem;opacity:0.8">A weekly judgement on frontier technology — with the reasoning shown. <a href='/en/briefing' style="color:inherit;text-decoration:underline">Become a member →</a></p>
+    </div>
+    <div class="scroll-indicator">
+        <span>Scroll Down</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
 
 
-    <style>
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+<style>
+    .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
+        z-index: 1;
+    }
+
+    .starfield,
+    .nebula,
+    .hero-glow,
+    .hero-rays {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .hero-glow {
+        background: radial-gradient(circle at 50% 40%, rgba(124, 58, 237, 0.18) 0%, transparent 70%);
+        z-index: 2;
+    }
+
+    .hero-rays {
+        background: repeating-conic-gradient(from 0deg, rgba(6, 182, 212, 0.08) 0deg 10deg, transparent 10deg 20deg);
+        opacity: 0.15;
+        z-index: 2;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 0 2rem;
+        max-width: 900px;
+        margin-top: 120px;
+
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(124, 58, 237, 0.12);
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        border-radius: 9999px;
+        padding: 12px 32px;
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+        color: #a78bfa;
+        box-shadow: 0 2px 18px rgba(124, 58, 237, 0.12);
+    }
+
+    .badge-dot {
+        width: 10px;
+        height: 10px;
+        background: #06b6d4;
+        border-radius: 50%;
+        animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+        0%,
+        100% {
+            opacity: 1;
         }
 
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
-            z-index: 1;
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    .hero-title-wrap {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2rem;
+    }
+
+    .hero-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(2rem, 3.2vw, 2.75rem);
+
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: 0.04em;
+        background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 8px 40px rgba(124, 58, 237, 0.18);
+        text-transform: uppercase;
+    }
+
+    .hero-halo {
+        position: absolute;
+        left: 50%;
+        top: 60%;
+        transform: translate(-50%, -50%);
+        width: 260px;
+        height: 40px;
+
+        background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.18) 0%, transparent 80%);
+        filter: blur(18px);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .hero-subtitle {
+        font-family: var(--font-en-title);
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .hero-quote {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1rem, 1.8vw, 1.3rem);
+
+        font-weight: 400;
+        color: #fbbf24;
+        font-style: italic;
+        margin-bottom: 2.5rem;
+        letter-spacing: 0.18em;
+        text-shadow: 0 2px 15px rgba(245, 158, 11, 0.18);
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+        font-family: var(--font-en-title);
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 14px 36px;
+        background: linear-gradient(135deg, #7c3aed, #06b6d4);
+        color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.18);
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #06b6d4, #7c3aed);
+        transform: translateY(-4px) scale(1.04);
+    }
+
+    .btn-secondary {
+        font-family: var(--font-en-title);
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 14px 36px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #a78bfa;
+        border-radius: 12px;
+        border: 1px solid #a78bfa;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(124, 58, 237, 0.12);
+        color: #06b6d4;
+        border-color: #06b6d4;
+        transform: translateY(-4px) scale(1.04);
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        opacity: 0.85;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .scroll-indicator span {
+        font-family: var(--font-en-title);
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+        width: 24px;
+        height: 24px;
+        border-right: 2px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+        transform: rotate(45deg);
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateX(-50%) translateY(0);
         }
 
-        .starfield,
-        .nebula,
-        .hero-glow,
-        .hero-rays {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
+        50% {
+            transform: translateX(-50%) translateY(-12px);
         }
+    }
 
-        .hero-glow {
-            background: radial-gradient(circle at 50% 40%, rgba(124, 58, 237, 0.18) 0%, transparent 70%);
-            z-index: 2;
-        }
-
-        .hero-rays {
-            background: repeating-conic-gradient(from 0deg, rgba(6, 182, 212, 0.08) 0deg 10deg, transparent 10deg 20deg);
-            opacity: 0.15;
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 0 2rem;
-            max-width: 900px;
-            margin-top: 120px;
-            
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(124, 58, 237, 0.12);
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            border-radius: 9999px;
-            padding: 12px 32px;
-            margin-bottom: 2.5rem;
-            font-size: 1rem;
-            color: #a78bfa;
-            box-shadow: 0 2px 18px rgba(124, 58, 237, 0.12);
-        }
-
-        .badge-dot {
-            width: 10px;
-            height: 10px;
-            background: #06b6d4;
-            border-radius: 50%;
-            animation: pulseDot 2s ease-in-out infinite;
-        }
-
-        @keyframes pulseDot {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.5;
-            }
-        }
-
-        .hero-title-wrap {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 2rem;
-        }
-
+    @media (max-width: 900px) {
         .hero-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 3.2vw, 2.75rem);
-            
-            font-weight: 600;
-            line-height: 1.15;
-            letter-spacing: 0.04em;
-            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 8px 40px rgba(124, 58, 237, 0.18);
-            text-transform: uppercase;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
         }
 
         .hero-halo {
-            position: absolute;
-            left: 50%;
-            top: 60%;
-            transform: translate(-50%, -50%);
-            width: 260px;
-            height: 40px;
-            
-            background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.18) 0%, transparent 80%);
-            filter: blur(18px);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .hero-subtitle {
-            font-family: var(--font-en-title);
-            font-size: clamp(1.1rem, 2vw, 1.5rem);
-            
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 2rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .hero-quote {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1rem, 1.8vw, 1.3rem);
-            
-            font-weight: 400;
-            color: #fbbf24;
-            font-style: italic;
-            margin-bottom: 2.5rem;
-            letter-spacing: 0.18em;
-            text-shadow: 0 2px 15px rgba(245, 158, 11, 0.18);
+            width: 120px;
+            height: 20px;
         }
 
         .hero-buttons {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
+            gap: 1rem;
         }
 
-        .btn-primary {
-            font-family: var(--font-en-title);
-            font-size: 1rem;
-            font-weight: 500;
-            padding: 14px 36px;
-            background: linear-gradient(135deg, #7c3aed, #06b6d4);
-            color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.18);
-            transition: all 0.3s;
+        .hero-content {
+            margin-top: 60px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-content {
+            padding: 0 1rem;
+            margin-top: 30px;
         }
 
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #06b6d4, #7c3aed);
-            transform: translateY(-4px) scale(1.04);
+        .hero-title {
+            font-size: 1.2rem;
         }
 
+        .hero-halo {
+            width: 60px;
+            height: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+        }
+
+        .hero-quote {
+            font-size: 0.9rem;
+        }
+
+        .btn-primary,
         .btn-secondary {
-            font-family: var(--font-en-title);
-            font-size: 1rem;
-            font-weight: 500;
-            padding: 14px 36px;
-            background: rgba(255, 255, 255, 0.06);
-            color: #a78bfa;
-            border-radius: 12px;
-            border: 1px solid #a78bfa;
-            transition: all 0.3s;
+            padding: 8px 16px;
+            font-size: 0.9rem;
         }
+    }
+</style>
+<!-- ...existing code... -->
 
-        .btn-secondary:hover {
-            background: rgba(124, 58, 237, 0.12);
-            color: #06b6d4;
-            border-color: #06b6d4;
-            transform: translateY(-4px) scale(1.04);
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-            opacity: 0.85;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .scroll-indicator span {
-            font-family: var(--font-en-title);
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4);
-            text-transform: uppercase;
-        }
-
-        .scroll-arrow {
-            width: 24px;
-            height: 24px;
-            border-right: 2px solid rgba(255, 255, 255, 0.4);
-            border-bottom: 2px solid rgba(255, 255, 255, 0.4);
-            transform: rotate(45deg);
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateX(-50%) translateY(0);
-            }
-
-            50% {
-                transform: translateX(-50%) translateY(-12px);
-            }
-        }
-
-        @media (max-width: 900px) {
-.hero-title {
-                font-size: clamp(1.5rem, 6vw, 2.5rem);
-            }
-.hero-halo {
-                width: 120px;
-                height: 20px;
-            }
-.hero-buttons {
-                gap: 1rem;
-            }
-.hero-content {
-                margin-top: 60px;
-            }
-}
-
-        @media (max-width: 600px) {
-.hero-content {
-                padding: 0 1rem;
-                margin-top: 30px;
-            }
-.hero-title {
-                font-size: 1.2rem;
-            }
-.hero-halo {
-                width: 60px;
-                height: 10px;
-            }
-.hero-subtitle {
-                font-size: 0.9rem;
-            }
-.hero-quote {
-                font-size: 0.9rem;
-            }
-.btn-primary,
-            .btn-secondary {
-                padding: 8px 16px;
-                font-size: 0.9rem;
-            }
-}
-    </style>
-    <!-- ...existing code... -->
-
-    <!-- ==========================================
+<!-- ==========================================
          About Section
          ========================================== -->
-    <section class="section section-about" id="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2 class="section-title-inline">What is ICS?</h2>
-                    <p>Interstellar Civilization Studies (ICS) is an interdisciplinary academic field based on the "New
-                        Three Views" (New Cosmology, New Life View, New Epistemology) as its ontological and
-                        epistemological foundation, with cosmic responsibility ethics as its normative framework.</p>
-                    <p>It studies the existence, development, governance, and normative issues of intelligent life on a
-                        cosmic scale. Its core mission is to provide systematic theoretical guidance and practical
-                        solutions for humanity's long-term survival, interstellar expansion, and potential
-                        cross-civilization contact.</p>
-                    <a class='btn-primary' href='/en/about'>Learn More →</a>
-                </div>
-                <div class="about-visual">
-                    <div class="about-orb"></div>
-                </div>
+<section class="section section-about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title-inline">What is ICS?</h2>
+                <p>Interstellar Civilization Studies (ICS) is an interdisciplinary academic field based on the "New
+                    Three Views" (New Cosmology, New Life View, New Epistemology) as its ontological and
+                    epistemological foundation, with cosmic responsibility ethics as its normative framework.</p>
+                <p>It studies the existence, development, governance, and normative issues of intelligent life on a
+                    cosmic scale. Its core mission is to provide systematic theoretical guidance and practical
+                    solutions for humanity's long-term survival, interstellar expansion, and potential
+                    cross-civilization contact.</p>
+                <a class='btn-primary' href='/en/about'>Learn More →</a>
+            </div>
+            <div class="about-visual">
+                <div class="about-orb"></div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ==========================================
+<!-- ==========================================
          Framework Section - Unified Cards
          ========================================== -->
-    <section class="section section-framework" id="framework">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="en-section-title">Core Framework</h2>
-                <p class="section-subtitle">Building the theoretical foundation and methodology of ICS</p>
+<section class="section section-framework" id="framework">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="en-section-title">Core Framework</h2>
+            <p class="section-subtitle">Building the theoretical foundation and methodology of ICS</p>
+        </div>
+        <div class="framework-grid">
+            <div class="unified-card">
+                <div class="card-body">
+                    <div class="card-icon">Ψ</div>
+                    <h3 class="card-title">New Three Views</h3>
+                    <p class="card-text">New Cosmology, New Life View, New Epistemology — reimagining the essence of
+                        universe, life, and cognition</p>
+                    <a class='card-link' href='/en/new-three-views'>Learn More →</a>
+                </div>
             </div>
-            <div class="framework-grid">
-                <div class="unified-card">
-                    <div class="card-body">
-                        <div class="card-icon">Ψ</div>
-                        <h3 class="card-title">New Three Views</h3>
-                        <p class="card-text">New Cosmology, New Life View, New Epistemology — reimagining the essence of
-                            universe, life, and cognition</p>
-                        <a class='card-link' href='/en/new-three-views'>Learn More →</a>
-                    </div>
-                </div>
 
-                <div class="unified-card">
-                    <div class="card-body">
-                        <div class="card-icon">Ω</div>
-                        <h3 class="card-title">Cosmic Responsibility Ethics</h3>
-                        <p class="card-text">Recursive Freedom Principle, Negative Entropy Responsibility, Reversibility
-                            Principle — normative guidance for cosmic-scale actions</p>
-                        <a class='card-link' href='/en/normative-principles'>Learn More →</a>
-                    </div>
+            <div class="unified-card">
+                <div class="card-body">
+                    <div class="card-icon">Ω</div>
+                    <h3 class="card-title">Cosmic Responsibility Ethics</h3>
+                    <p class="card-text">Recursive Freedom Principle, Negative Entropy Responsibility, Reversibility
+                        Principle — normative guidance for cosmic-scale actions</p>
+                    <a class='card-link' href='/en/normative-principles'>Learn More →</a>
                 </div>
+            </div>
 
-                <div class="unified-card">
-                    <div class="card-body">
-                        <div class="card-icon">∇</div>
-                        <h3 class="card-title">Protocol Stack Methodology</h3>
-                        <p class="card-text">Layered, evolvable, and rollbackable institutional design framework —
-                            governance tools for deep uncertainty</p>
-                        <a class='card-link' href='/en/institutions'>Learn More →</a>
-                    </div>
+            <div class="unified-card">
+                <div class="card-body">
+                    <div class="card-icon">∇</div>
+                    <h3 class="card-title">Protocol Stack Methodology</h3>
+                    <p class="card-text">Layered, evolvable, and rollbackable institutional design framework —
+                        governance tools for deep uncertainty</p>
+                    <a class='card-link' href='/en/institutions'>Learn More →</a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ==========================================
+<!-- ==========================================
          Book Section
          ========================================== -->
-    <section class="section section-book" id="book">
-        <div class="container">
-            <div class="book-showcase">
-                <div class="book-container">
-                    <div class="book-3d">
-                        <div class="book-spine"></div>
-                        <div class="book-pages"></div>
-                        <div class="book-cover">
-                            <div class="book-inner-border"></div>
-                            <div class="book-content">
-                                <div class="book-series">Interdisciplinary Foundation · Six Volumes</div>
-                                <div class="book-title-area">
-                                    <div class="book-title-main">The Normative<br>Reconstruction
-                                        of<br>Interstellar<br>Civilization</div>
-                                    <div class="book-divider"></div>
-                                    <div class="book-subtitle">New Three Views and Governance<br>Under Deep Uncertainty
-                                    </div>
-                                </div>
-                                <div class="book-author">
-                                    <span class="book-author-name">Zhixin Xue</span>
+<section class="section section-book" id="book">
+    <div class="container">
+        <div class="book-showcase">
+            <div class="book-container">
+                <div class="book-3d">
+                    <div class="book-spine"></div>
+                    <div class="book-pages"></div>
+                    <div class="book-cover">
+                        <div class="book-inner-border"></div>
+                        <div class="book-content">
+                            <div class="book-series">Interdisciplinary Foundation · Six Volumes</div>
+                            <div class="book-title-area">
+                                <div class="book-title-main">The Normative<br>Reconstruction
+                                    of<br>Interstellar<br>Civilization</div>
+                                <div class="book-divider"></div>
+                                <div class="book-subtitle">New Three Views and Governance<br>Under Deep Uncertainty
                                 </div>
                             </div>
+                            <div class="book-author">
+                                <span class="book-author-name">Zhixin Xue</span>
+                            </div>
                         </div>
-                        <div class="book-shadow"></div>
                     </div>
+                    <div class="book-shadow"></div>
                 </div>
+            </div>
                 <div class="book-info">
                     <h2 class="section-title-inline">Foundational Work</h2>
                     <p>A groundbreaking interdisciplinary academic system in six volumes totalling <strong>4.68 million characters</strong> (Second Edition, 2027 revision · v2.0.0.0). It systematically constructs a normative theoretical framework for deep time scales and diverse intelligent agents, carrying the "New Three Views" through from philosophical propositions to operable formal systems, indicator systems, technical implementation, and applied dialogue. The original manuscript is complete; the publication format and date of the Second Edition will be determined in 2027.</p>
@@ -2195,196 +2255,237 @@
                         <a class='btn-volume' href='/en/work-volume-5'>Volume V: Applications & Dialogue</a>
                         <a class='btn-volume' href='/en/work-volume-6'>Volume Appendix: Tools & Resources</a>
                     </div>
-                    <a class='btn-primary' href='/en/book-overview' style='margin-top:1.5rem;display:block;width:320px;max-width:90vw;text-align:center;margin-left:auto;margin-right:auto;'>View
+                    <a class='btn-primary' href='/en/book-overview' style='margin-top:1.75rem;display:inline-block;'>View
                         Details →</a>
                 </div>
-    </section>
+        </div>
+        <!-- ===== Recursive Freedom · home intro BEGIN ===== -->
+        <div class="book-showcase" style="margin-top:5rem;padding-top:4.5rem;border-top:1px solid rgba(167,139,250,0.12);">
+            <div class="book-container">
+                <div class="book-3d">
+                    <div class="book-spine"></div>
+                    <div class="book-pages"></div>
+                    <div class="book-cover">
+                        <div class="book-inner-border"></div>
+                        <div class="book-content">
+                            <div class="book-series" style="color:rgba(167,139,250,0.72);font-size:0.5625rem;letter-spacing:0.04em;line-height:1.5;">Independent Monograph &middot; Two Volumes</div>
+                            <div class="book-title-area">
+                                <div class="book-title-main" style="font-size:1.45rem;line-height:1.14;">Recursive<br>Freedom</div>
+                                <div class="book-divider"></div>
+                                <div class="book-subtitle" style="font-size:0.68rem;color:rgba(255,255,255,0.8);">A Theory of the Freedom to Revise</div>
+                            </div>
+                            <div class="book-author">
+                                <span class="book-author-name">Zhixin Xue</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-shadow"></div>
+                </div>
+            </div>
+            <div class="book-info">
+                <h2 class="section-title-inline">An Independent Theory of Freedom</h2>
+                <p><em>Recursive Freedom: A Theory of the Freedom to Revise</em> (First Edition, v1.0.0) is a monograph published independently of the six-volume system: two volumes, thirty-two chapters, <strong>900,000 characters</strong> as counted for copyright registration (approximately 615,000 when read). It does not restate the six volumes. It takes the Recursive Freedom Principle out of that framework and argues for it again from within the tradition of freedom theory itself — from conceptual history and normative standing through to a formal system and its measurement.</p>
+                <p>Freedom is usually understood as the capacity to choose within a given structure of values. This book argues that a more fundamental freedom is the capacity to examine and revise that structure itself, and names it <strong>recursive freedom</strong>. The first volume reconstructs a genealogy running from classical Greece and pre-Qin China to Berlin, Frankfurt and Sen, giving the concept an independent foundation; the second develops its formal language, its axiom system, and a measurement theory for the Recursive Freedom Degree (RFD), and carries it into AI alignment, human enhancement, digital surveillance, education, democracy, climate, and cross-civilizational contact.</p>
+                <p style="margin-top:1.25rem;padding-left:1rem;border-left:2px solid rgba(167,139,250,0.4);">Its guiding maxim: <strong style="letter-spacing:0.03em;">freedom is the stewardship of possibility.</strong></p>
+                <div style="margin-top:1.75rem;">
+                    <span style="display:inline-block;padding:14px 34px;border:1px solid rgba(167,139,250,0.42);border-radius:8px;font-size:0.875rem;letter-spacing:0.06em;color:rgba(255,255,255,0.62);background:rgba(167,139,250,0.06);cursor:default;">English Translation in Preparation</span>
+                    <p style="margin-top:0.85rem;font-size:0.8125rem;opacity:0.6;line-height:1.7;">The complete English edition will be free to download and to read online here, to the same specification as the First Edition.</p>
+                </div>
+            </div>
+        </div>
+        <!-- ===== Recursive Freedom · home intro END ===== -->
+    </div>
+</section>
 
-    <!-- ==========================================
+<!-- ==========================================
          News Section - Unified Cards
          ========================================== -->
-    <section class="section section-news" id="news">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="en-section-title">Latest Updates</h2>
-                <p class="section-subtitle">News, commentary, and research</p>
-            </div>
-            <div class="news-grid">
-                <a class='unified-card' href='/en/focus-public-edition'>
-                    <div class="card-body">
-                        <span class="card-tag">Focus</span>
-                        <h3 class="card-title">Focus (Public Edition)</h3>
-                        <p class="card-text">Civilisational-scale judgements on frontier events. Public edition, weekly.</p>
-                    </div>
-                </a>
-
-                <a class='unified-card' href='/en/in-depth-research'>
-                    <div class="card-body">
-                        <span class="card-tag">Research</span>
-                        <h3 class="card-title">Research</h3>
-                        <p class="card-text">Weekly in-depth research and thematic analysis.</p>
-                    </div>
-                </a>
-
-                <a href="#" class="unified-card" onclick="alert('Annual Report will be available next year. Stay tuned!'); return false;">
-                    <div class="card-body">
-                        <span class="card-tag">Report</span>
-                        <h3 class="card-title">Annual Report</h3>
-                        <p class="card-text">Discipline construction, research progress, and future directions...</p>
-                    </div>
-                </a>
-            </div>
+<section class="section section-news" id="news">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="en-section-title">Latest Updates</h2>
+            <p class="section-subtitle">News, commentary, and research</p>
         </div>
-    </section>
+        <div class="news-grid">
+            <a class='unified-card' href='/en/focus-public-edition'>
+                <div class="card-body">
+                    <span class="card-tag">Focus</span>
+                    <h3 class="card-title">Focus (Public Edition)</h3>
+                    <p class="card-text">Civilisational-scale judgements on frontier events. Public edition, weekly.</p>
+                </div>
+            </a>
 
-    <!-- ==========================================
+            <a class='unified-card' href='/en/in-depth-research'>
+                <div class="card-body">
+                    <span class="card-tag">Research</span>
+                    <h3 class="card-title">In-Depth Research</h3>
+                    <p class="card-text">Weekly in-depth research and thematic analysis. Click to enter.</p>
+                </div>
+            </a>
+
+            <a href="#" class="unified-card">
+                <div class="card-body">
+                    <span class="card-tag">Report</span>
+                    <h3 class="card-title">ICS Development Report 2026</h3>
+                    <p class="card-text">Discipline construction, research progress, and future directions...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
          AI Assistant Section
          ========================================== -->
-    <section class="section section-ai" id="ai">
-        <div class="container">
-            <div class="ai-container">
-                <div class="ai-info">
-                    <h2 class="section-title-inline">Chat with AI Assistant</h2>
-                    <p>Have questions about Interstellar Civilization Studies? Our AI assistant is trained on the
-                        complete ICS knowledge base and can answer questions about the New Three Views, normative
-                        principles, indicator systems, and more.</p>
-                    <div class="ai-questions">
-                        <h4>Try these questions:</h4>
-                        <div class="question-item">What is the Recursive Freedom Principle?</div>
-                        <div class="question-item">How do the New Three Views differ from traditional worldviews?</div>
-                        <div class="question-item">How can ICS be applied to AI governance?</div>
-                    </div>
-                    <a class='btn-primary' href='/en/ai-assistant'>Start Chat →</a>
+<section class="section section-ai" id="ai">
+    <div class="container">
+        <div class="ai-container">
+            <div class="ai-info">
+                <h2 class="section-title-inline">Chat with AI Assistant</h2>
+                <p>Have questions about Interstellar Civilization Studies? Our AI assistant is trained on the
+                    complete ICS knowledge base and can answer questions about the New Three Views, normative
+                    principles, indicator systems, and more.</p>
+                <div class="ai-questions">
+                    <h4>Try these questions:</h4>
+                    <div class="question-item" onclick="window.__icsAIAsk && window.__icsAIAsk(this.textContent)"
+                        style="cursor:pointer">What is the Recursive Freedom Principle?</div>
+                    <div class="question-item" onclick="window.__icsAIAsk && window.__icsAIAsk(this.textContent)"
+                        style="cursor:pointer">How do the New Three Views differ from traditional worldviews?</div>
+                    <div class="question-item" onclick="window.__icsAIAsk && window.__icsAIAsk(this.textContent)"
+                        style="cursor:pointer">How can ICS be applied to AI governance?</div>
                 </div>
-                <div class="ai-preview">
-                    <div class="chat-window">
-                        <div class="chat-header">
-                            <div class="chat-avatar">
-                                <span>AI</span>
-                            </div>
-                            <div class="chat-info">
-                                <div class="chat-title">ICS AI Assistant</div>
-                                <div class="chat-status">Online</div>
-                            </div>
+                <button class="btn-primary" onclick="window.__icsAIOpen && window.__icsAIOpen()"
+                    style="border:none;cursor:pointer">Start Chat →</button>
+            </div>
+            <div class="ai-preview">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <span>AI</span>
                         </div>
-                        <div class="chat-messages">
-                            <div class="chat-bubble bot">Hello! I'm the ICS AI Assistant. How can I help you today?
-                            </div>
-                            <div class="chat-bubble user">What is the Recursive Freedom Principle?</div>
-                            <div class="chat-bubble bot">The Recursive Freedom Principle is one of ICS's core norms. It
-                                requires that any agent exercising freedom must protect the possibility for other agents
-                                to exercise equivalent freedom...</div>
+                        <div class="chat-info">
+                            <div class="chat-title">ICS AI Assistant</div>
+                            <div class="chat-status">Online</div>
                         </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="chat-bubble bot">Hello! I'm the ICS AI Assistant. How can I help you today?
+                        </div>
+                        <div class="chat-bubble user">What is the Recursive Freedom Principle?</div>
+                        <div class="chat-bubble bot">The Recursive Freedom Principle is one of ICS's core norms. It
+                            requires that any agent exercising freedom must protect the possibility for other agents
+                            to exercise equivalent freedom...</div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ==========================================
+<!-- ==========================================
          Quotes Section - Gold Text
          ========================================== -->
-    <section class="section-quotes" id="quotes">
-        <div class="quotes-container">
-            <span class="quote-mark left">"</span>
-            <span class="quote-mark right">"</span>
+<section class="section-quotes" id="quotes">
+    <div class="quotes-container">
+        <span class="quote-mark left">"</span>
+        <span class="quote-mark right">"</span>
 
-            <div class="quote-carousel">
-                <div class="quote-item active">
-                    <p class="quote-text">Cognition is intervention. Knowledge is collaboration.</p>
-                </div>
-                <div class="quote-item">
-                    <p class="quote-text">Justice is high-dimensional negative entropy.</p>
-                </div>
-                <div class="quote-item">
-                    <p class="quote-text">Quantum is not just a metaphor. It is computational structure.</p>
-                </div>
+        <div class="quote-carousel">
+            <div class="quote-item active">
+                <p class="quote-text">Cognition is intervention. Knowledge is collaboration.</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">Justice is high-dimensional negative entropy.</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">Quantum is not just a metaphor. It is computational structure.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ==========================================
+<!-- ==========================================
          Footer
          ========================================== -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <svg viewBox="0 0 44 44" fill="none">
-                        <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
-                        <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
-                        <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
-                        <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
-                            <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22"
-                                dur="8s" repeatCount="indefinite" />
-                        </circle>
-                    </svg>
-                    <div class="footer-logo-text">
-                        <span class="footer-logo-title">ICS</span>
-                        <span class="footer-logo-sub">Interstellar Civilization Studies</span>
-                    </div>
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <svg viewBox="0 0 44 44" fill="none">
+                    <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+                    <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+                    <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+                    <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+                        <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
+                            repeatCount="indefinite" />
+                    </circle>
+                </svg>
+                <div class="footer-logo-text">
+                    <span class="footer-logo-title">ICS</span>
+                    <span class="footer-logo-sub">Interstellar Civilization Studies</span>
                 </div>
-                <p class="footer-desc">Exploring the frontiers of civilization studies, from cosmic governance to
-                    inter-civilizational contact, providing theoretical guidance for humanity's interstellar future.</p>
             </div>
-            <div class="footer-col">
-                <h4>Discipline</h4>
-                <a href='/en/about'>Overview</a>
-                <a href='/'>Core Concepts</a>
-                <a href='/en/institutions'>Methodology</a>
-            </div>
-            <div class="footer-col">
-                <h4>Resources</h4>
-                <a href='/en/publication-information'>Publications</a>
-                <a href='/en/resources'>Reading List</a>
-                <a href='/en/resources'>Glossary</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <a href='/en/contact-us'>Contact Us</a>
-                <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
-                <a href='/en/newsletter'>Newsletter</a>
-            </div>
+            <p class="footer-desc">Exploring the frontiers of civilization studies, from cosmic governance to
+                inter-civilizational contact, providing theoretical guidance for humanity's interstellar future.</p>
         </div>
-        <div class="footer-bottom">
-            <span class="footer-copyright">© 2026 Interstellar Civilization Studies. All rights reserved.</span>
-            <div class="footer-links">
-                <a href='/en/privacy'>Privacy Policy</a>
-                <a href='/en/terms'>Terms of Service</a>
-            </div>
+        <div class="footer-col">
+            <h4>Discipline</h4>
+            <a href='/en/about'>Overview</a>
+            <a href='/'>Core Concepts</a>
+            <a href='/en/institutions'>Methodology</a>
         </div>
-    </footer>
-    <!-- ==========================================
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href='/en/publication-information'>Publications</a>
+            <a href='/en/resources'>Reading List</a>
+            <a href='/en/resources'>Glossary</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href='/en/contact-us'>Contact Us</a>
+            <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+            <a href='/en/newsletter'>Community</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-copyright">© 2026 Interstellar Civilization Studies. All rights reserved.</span>
+        <div class="footer-links">
+            <a href='/en/privacy'>Privacy Policy</a>
+            <a href='/en/terms'>Terms of Service</a>
+        </div>
+    </div>
+</footer>
+<!-- ==========================================
          JavaScript
          ========================================== -->
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Generate stars and meteors
-        function createStars() {
-            const starfield = document.getElementById('starfield');
-            if (!starfield) return;
+<script>
+    // Generate stars and meteors
+    function createStars() {
+        const starfield = document.getElementById('starfield');
+        if (!starfield) return;
 
-            // Create static stars
-            for (let i = 0; i < 150; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.cssText = `
+        // Create static stars
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.cssText = `
                     left: ${Math.random() * 100}%;
                     top: ${Math.random() * 100}%;
                     width: ${Math.random() * 2 + 0.5}px;
                     height: ${Math.random() * 2 + 0.5}px;
                     opacity: ${Math.random() * 0.5 + 0.2};
                 `;
-                starfield.appendChild(star);
-            }
+            starfield.appendChild(star);
+        }
 
-            // Create twinkling stars
-            const colors = ['#ffffff', '#a78bfa', '#06b6d4', '#f59e0b'];
-            for (let i = 0; i < 40; i++) {
-                const star = document.createElement('div');
-                star.className = 'star-twinkle';
-                const size = Math.random() * 3 + 1;
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                star.style.cssText = `
+        // Create twinkling stars
+        const colors = ['#ffffff', '#a78bfa', '#06b6d4', '#f59e0b'];
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star-twinkle';
+            const size = Math.random() * 3 + 1;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            star.style.cssText = `
                     left: ${Math.random() * 100}%;
                     top: ${Math.random() * 100}%;
                     width: ${size}px;
@@ -2394,165 +2495,131 @@
                     --dur: ${Math.random() * 3 + 2}s;
                     --delay: ${Math.random() * 5}s;
                 `;
-                starfield.appendChild(star);
-            }
+            starfield.appendChild(star);
+        }
 
-            // Create meteors
-            for (let i = 0; i < 2; i++) {
-                const meteor = document.createElement('div');
-                meteor.className = 'meteor';
-                meteor.style.cssText = `
+        // Create meteors
+        for (let i = 0; i < 2; i++) {
+            const meteor = document.createElement('div');
+            meteor.className = 'meteor';
+            meteor.style.cssText = `
                     left: ${Math.random() * 50 + 20}%;
                     top: ${Math.random() * 20 + 5}%;
                     --dur: ${Math.random() * 1.5 + 1.5}s;
                     --delay: ${i * 8 + Math.random() * 5}s;
                 `;
-                starfield.appendChild(meteor);
-            }
+            starfield.appendChild(meteor);
         }
+    }
 
-        // Navigation scroll effect
-        function handleNavScroll() {
-            const navbar = document.getElementById('navbar');
-            if (!navbar) return;
+    // Navigation scroll effect
+    function handleNavScroll() {
+        const navbar = document.getElementById('navbar');
+        if (!navbar) return;
 
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // News tab switching
+    function initNewsTabs() {
+        const tabs = document.querySelectorAll('.news-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    }
+
+    // Quote carousel
+    function initQuotesCarousel() {
+        const quotes = document.querySelectorAll('.quote-item');
+        if (quotes.length === 0) return;
+
+        let currentIndex = 0;
+
+        function showQuote(index) {
+            quotes.forEach((quote, i) => {
+                if (i === index) {
+                    quote.classList.add('active');
                 } else {
-                    navbar.classList.remove('scrolled');
+                    quote.classList.remove('active');
                 }
             });
         }
 
-        // News tab switching
-        function initNewsTabs() {
-            const tabs = document.querySelectorAll('.news-tab');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                });
+        // Switch quotes every 3 seconds
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % quotes.length;
+            showQuote(currentIndex);
+        }, 3000);
+    }
+
+    // Smooth scrolling
+    function smoothScroll() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        links.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
-        }
-
-        // Quote carousel
-        function initQuotesCarousel() {
-            const quotes = document.querySelectorAll('.quote-item');
-            if (quotes.length === 0) return;
-
-            let currentIndex = 0;
-
-            function showQuote(index) {
-                quotes.forEach((quote, i) => {
-                    if (i === index) {
-                        quote.classList.add('active');
-                    } else {
-                        quote.classList.remove('active');
-                    }
-                });
-            }
-
-            // Switch quotes every 3 seconds
-            setInterval(() => {
-                currentIndex = (currentIndex + 1) % quotes.length;
-                showQuote(currentIndex);
-            }, 3000);
-        }
-
-        // Smooth scrolling
-        function smoothScroll() {
-            const links = document.querySelectorAll('a[href^="#"]');
-            links.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-        }
-
-        // Initialize all features
-        document.addEventListener('DOMContentLoaded', () => {
-            createStars();
-            handleNavScroll();
-            initNewsTabs();
-            initQuotesCarousel();
-            smoothScroll();
-            initSearch();
         });
+    }
 
-        // Initialize search functionality
-        function initSearch() {
-            const searchBtn = document.querySelector('.nav-search');
-            if (!searchBtn) return;
+    // Initialize all features
+    document.addEventListener('DOMContentLoaded', () => {
+        createStars();
+        handleNavScroll();
+        initNewsTabs();
+        initQuotesCarousel();
+        smoothScroll();
+    });
 
-            searchBtn.addEventListener('click', function () {
-                const keyword = window.prompt('Enter search keywords 输入搜索关键词');
-                if (keyword === null) return;
-
-                const trimmed = keyword.trim();
-                // Detect language preference (default to English for homepage)
-                const target = '/en/in-depth-research.html';
-                const query = trimmed ? `?q=${encodeURIComponent(trimmed)}` : '';
-
-                window.location.href = `${target}${query}#main-content`;
-            });
-        }
-
-        // Page load animation
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '1';
-        });
-    </script>
-        <script src="/js/search-redirect.js"></script>
+    // Page load animation
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '1';
+    });
+</script>
+<script src="/js/search-redirect.js"></script>
 <script src="/js/mobile-nav.js"></script>
 
-<!-- ICS 人工智能助手 / AI Assistant -->
-<script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
-<script src="/js/ai-assistant.js"></script>
+<!-- Batch 8 - restore ?lang= handler.
+     Batch 7 removed the browser-language redirect (correct) but also dropped
+     the ?lang=en|zh handler. The gateway page's note still promises that
+     ?lang= works; this restores it on the root address. -->
 <script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]stay=1\b/.test(q)) return;
+    var forced = /[?&]lang=(en|zh)/i.exec(q);
+    if (!forced) return;
+    var code = forced[1].toLowerCase();
+    try { localStorage.setItem('ics-lang', code); } catch (e) {}
+    location.replace(code === 'en' ? '/' : '/zh/');
+  } catch (e) { /* stay on the page */ }
 })();
 </script>
 
-
+<!-- ICS AI Assistant -->
+<script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
+<script src="/js/ai-assistant.js"></script>
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b1276ae6065f6',t:'MTc5MDg1MzU2Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+
+</body>
 
 </html>

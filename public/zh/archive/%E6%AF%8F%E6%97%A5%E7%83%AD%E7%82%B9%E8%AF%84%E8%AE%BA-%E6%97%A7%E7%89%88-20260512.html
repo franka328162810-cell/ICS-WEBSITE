@@ -2,17 +2,20 @@
 <html lang="zh-CN">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>当恒星系的能量账本失衡：超级厄尔尼诺与文明成熟度的代际审判 | 星际文明学</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="2026年超级厄尔尼诺事件正在，近百年最强临界，星际文明学从负熵责任原则，禁忌红线与代际正义框架出发，追问一个文明在无法守护自身行星能量平衡时，是否具备迈向宇宙的资格。">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1628">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,10 +24,10 @@
     <meta name="author" content="星际文明学研究所">
     <meta name="publisher" content="星际文明">
     <meta name="revisit-after" content="7 days">
-    <link rel="canonical" href="https://ics-studies.org/zh/archive/每日热点评论-旧版-20260512.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/archive/每日热点评论-旧版-20260512.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/archive/daily-commentary-archive-20260512.html">
+    <link rel="canonical" href="https://ics-studies.org/zh/archive/%25E6%25AF%258F%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9%25E8%25AF%2584%25E8%25AE%25BA-%25E6%2597%25A7%25E7%2589%2588-20260512">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/archive/%25E6%25AF%258F%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9%25E8%25AF%2584%25E8%25AE%25BA-%25E6%2597%25A7%25E7%2589%2588-20260512">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/zh/archive/%25E6%25AF%258F%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9%25E8%25AF%2584%25E8%25AE%25BA-%25E6%2597%25A7%25E7%2589%2588-20260512">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -591,6 +594,39 @@
             gap: 1rem;
         }
 
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+
         .search-input {
             flex: 1;
             padding: 0.875rem 1.25rem;
@@ -895,7 +931,7 @@
     <a href="#main-content" class="skip-to-main">跳转到正文</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="../首页.html" class="nav-brand">
+            <a href="/zh/" class="nav-brand">
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -911,13 +947,13 @@
                 </div>
             </a>
             <ul class="nav-links">
-            <li><a href="../首页.html" class="nav-link">首页</a></li>
-            <li><a href="../关于星际文明学.html" class="nav-link">关于星际文明学</a></li>
-            <li><a href="../著作概述.html" class="nav-link">著作</a></li>
-            <li><a href="../资源.html" class="nav-link">资源</a></li>
-            <li><a href="../焦点（公开版）.html" class="nav-link">焦点（公开版）</a></li>
-            <li><a href="../深度研究.html" class="nav-link">研究</a></li>
-            <li><a href="../人工智能助手.html" class="nav-link">AI助手</a></li>
+            <li><a href="/zh/" class="nav-link">首页</a></li>
+            <li><a href="../关于星际文明学" class="nav-link">关于星际文明学</a></li>
+            <li><a href="../著作概述" class="nav-link">著作</a></li>
+            <li><a href="../资源" class="nav-link">资源</a></li>
+            <li><a href="../焦点（公开版）" class="nav-link">焦点（公开版）</a></li>
+            <li><a href="../深度研究" class="nav-link">研究</a></li>
+            <li><a href="../人工智能助手" class="nav-link">AI助手</a></li>
         </ul>
             <div class="nav-actions">
                 <button class="nav-search" aria-label="搜索" onclick="scrollToSearch()">
@@ -928,9 +964,9 @@
                 </button>
                 <div class="lang-switch">
                     <a class='lang-btn' href='/'>EN</a>
-                    <a href="每日热点评论-旧版-20260512.html" class="lang-btn active">中文</a>
+                    <a href="每日热点评论-旧版-20260512" class="lang-btn active">中文</a>
                 </div>
-                <a href="../联系我们.html" class="nav-contact">联系我们</a>
+                <a href="../联系我们" class="nav-contact">联系我们</a>
             </div>
         </div>
     </nav>
@@ -993,7 +1029,7 @@
                         <button class="action-btn" onclick="window.print()"><span>🖨️</span><span>打印</span></button>
                         <button class="action-btn" onclick="shareArticle()"
                             style="cursor: pointer;"><span>🔗</span><span>分享</span></button>
-                        <a href="../每日热点评论.html" class="action-btn"
+                        <a href="../每日热点评论" class="action-btn"
                             style="text-decoration: none; color: inherit;"><span>📚</span><span>往期回顾</span></a>
                         <button class="citation-toggle" onclick="toggleCitation()">📖 引用本文</button>
                     </div>
@@ -1018,7 +1054,7 @@
 
                         <div class="content-card">
                             <h3 class="section-heading">新宇宙观（NC）：关系即实在</h3>
-                            <p>星际文明学的理论体系建立在三个相互支撑的本体-认识论框架之上，合称"新三观"（NC/NL/NK）。</sup>
+                            <p>星际文明学的理论体系建立在三个相互支撑的本体-认识论框架之上，合称"新三观"（NC/NL/NK）。
                                 新宇宙观的核心命题（NC-1）断言：宇宙同构于一张关系图，实体不过是关系网络中的节点，其性质由关系位置决定，而非由某种孤立的自存实体性决定。这一命题有直接的气候伦理含义：大气层不是人类文明的排污池，它是地球生命系统共享的关系性基础设施，每一个节点的行为都内嵌于整个网络之中。                            </p>
                             <p>NC-2进一步指出：存在是过程，而非状态。时间是宇宙的内在维度而非外在坐标系，气候危机并非某个"当下时刻"的孤立事件，它是一个跨越工业革命，延伸至本世纪末乃至更远的连续过程，当我们把大气层的受热视为"今天的问题"，我们已经在认识论上犯了错：那是对过程的快照式误读，遮蔽了真正的因果结构。                            </p>
                             <p>NC-3则指出：主体内在于世界，认知改变世界。这意味着科学共同体关于气候的认知行为本身，就是改变应对格局的力量。ECMWF发布的预报不仅是描述，它是一个介入性的认知行为——它改变了政策制定者、金融市场和公众所面对的可能性空间（Possibility
@@ -1054,7 +1090,7 @@
                         <div class="content-card">
                             <p><strong>负熵责任原则（NRP</strong>的核心表述是：维护负熵来源，不将熵成本外部化给他者或未来世代。<sup></sup>
                                 NRP与气候变化的关联最为直接，工业文明的碳排放模式，其本质是将熵成本（大气稳定的破坏）外部化给：地理上的他者（首当其冲的低纬度发展中国家）、时间上的他者（未来世代）以及物种上的他者（其他生物圈成员）。这三个维度的外部化同时成立，且彼此叠加。                            </p>
-                            <p>NRP还内含一个分配责任公式：责任份额 R(S) 由消费贡献、能力贡献、收益份额和基准份额四个加权项构成。</sup>
+                            <p>NRP还内含一个分配责任公式：责任份额 R(S) 由消费贡献、能力贡献、收益份额和基准份额四个加权项构成。
                                 根据这一公式，历史上累积排放量最大，技术能力最强，从化石能源经济收益最多的国家，承担的责任份额不可能等同于人均排放极低的最不发达国家，气候正义的论据，在星际文明学框架中有其严格的推导基础，而不仅仅是政治立场。                            </p>
                         </div>
 
@@ -1068,7 +1104,7 @@
                     <section class="article-section">
                         <h2 class="zh-section-title">四、禁忌红线的警戒：FRL-2与FRL-4</h2>
                         <div class="content-card">
-                            <p>星际文明学设立了五条禁忌红线（FRL），这些边界没有例外，无论动机或情境如何。</sup> 当前气候轨迹最直接触及的，是两条：</p>
+                            <p>星际文明学设立了五条禁忌红线（FRL），这些边界没有例外，无论动机或情境如何。 当前气候轨迹最直接触及的，是两条：</p>
                             <p><strong>FRL-2：禁止不可逆的大规模环境破坏。</strong>
                                 其形式化定义为：任何导致不可逆大规模环境破坏的行动，均不被允许。全球平均气温相较工业化前上升1.5°C以上的气候轨迹，将导致若干生态系统的不可逆崩溃：珊瑚礁大规模死亡已在进行中，亚马逊雨林的临界翻转点正受到持续逼近。若超级厄尔尼诺如预测成立，这些不可逆破坏进程将进一步加速。从FRL-2的角度看，当前的气候轨迹已处于核心区域与边界区域之间，部分具体损害已深入禁止范围之内。                            </p>
                             <p><strong>FRL-4：禁止跨代熵成本的极端外部化。</strong>
@@ -1092,7 +1128,7 @@
                                 <tr>
                                     <td><strong>CSIA<br>（宇宙尺度影响评估）</strong></td>
                                     <td>L3–L4<br>高风险至极高风险</td>
-                                    <td>D₁规模（全球）×D₂深度（世纪级）×D₃严重。（存在性威胁边界）×D₄可逆。（低，取反后高分）×D₅不确定性（深不确定性）×D₆级联风险（全球级联）六维综合使气候变化的CSIA评级稳定处于L3-L4。参考：AGI开发的CSIA基准为0.858（L4）。                                    </td>
+                                    <td>D₁规模（全球）×D₂深度（世纪级）×D₃严重。（存在性威胁边界）×D₄可逆。（低，取反后高分）×D₅不确定性（深不确定性）×D₆级联风险（全球级联）六维综合使气候变化的CSIA评级稳定处于L3-L4。参考：AGI开发在CSIA中属L4。                                    </td>
                                 </tr>
                                 <tr>
                                     <td><strong>RFD<br>（递归自由度）</strong></td>
@@ -1107,7 +1143,7 @@
                                 <tr>
                                     <td><strong>CDI<br>（文明发展指数）</strong></td>
                                     <td>内部失衡</td>
-                                    <td>全球文明CDI的五维度（能量E、信息I、物质M、社会S、生态G）存在严重内部失衡：E和I维度快速增长，G（生态）维度持续恶化。当前地球文明CDI约0.44（参考值），生态维度拖累整体。                                    </td>
+                                    <td>全球文明CDI的五维度（能量E、信息I、物质M、社会S、生态G）存在严重内部失衡：E和I维度快速增长，G（生态）维度持续恶化。当前地球文明CDI约为0.35（区间估计0.219–0.413）（参考值），生态维度拖累整体。                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1129,7 +1165,7 @@
                     <section class="article-section">
                         <h2 class="zh-section-title">七、制度层面的回应路径</h2>
                         <div class="content-card">
-                            <p>批评容易，建设困难。星际文明学在L₃制度层设计了四种面向长程挑战的制度原型。</sup>其中两种与气候治理最直接相关。</p>
+                            <p>批评容易，建设困难。星际文明学在L₃制度层设计了四种面向长程挑战的制度原型。其中两种与气候治理最直接相关。</p>
                             <p><strong>跨代信托（Intergenerational
                                     Trust</strong>是代表未来世代利益的程序性机构，其核心原则是代际公平与长程责任，在实践中，这意味着：气候政策的评估框架不应仅使用30年或50年的折现率，而必须纳入100年以上的影响；未来世代在当前决策中需要机构化的声音，威尔士未来世代委员会（Future
                                 Generations Commissioner for Wales）是一个初步的现实原型，尽管其权力远未达到ICSƶ.html所设想的水平。</p>
@@ -1145,7 +1181,7 @@
                         <div class="content-card">
                             <p>2026年超级厄尔尼诺的威胁，是一次将抽象的伦理推断转化为物理可见信号的事件。ECMWF的红色警报图、NOAA的+2.2°C中位预测，都不是哲学命题，而是对我们这代人如何回应的测试题——答题时间窗口比任何人认为的都短。                            </p>
                             <p>从星际文明学的视角看，这场审判的主审席，由两类缺席，占据：一是尚未出生的未来世代，他们将承受我们现在所做，择的大部分后果；二是可能存在于宇宙其他地方的智慧文明，他们可能正在以某种我们尚未理解的方式观察，一个文明如何对待自己母星的热力学债务，是判断其宇宙公民资格的参数之一。                            </p>
-                            <p>这两个席位的空缺，不是我们可以利用的便利，而是我们必须以责任填补的义务。<strong>在没有裁判的宇宙法庭面前，唯一的审判依据是行为本身留下的物理记录。</strong></strong>
+                            <p>这两个席位的空缺，不是我们可以利用的便利，而是我们必须以责任填补的义务。<strong>在没有裁判的宇宙法庭面前，唯一的审判依据是行为本身留下的物理记录。</strong>
                             </p>
                         </div>
 
@@ -1178,17 +1214,17 @@
                     <section class="related-section">
                         <h2 class="zh-section-title">相关阅读</h2>
                         <div class="related-grid">
-                            <a href="../禁忌红线.html" class="related-card">
+                            <a href="../禁忌红线" class="related-card">
                                 <div class="related-card-category">伦理 · FRL</div>
                                 <div class="related-card-title">五条禁忌红线：绝对边界的哲学基础</div>
                                 <div class="related-card-desc">理解FRL-2与FRL-4在环境与代际伦理中的完整含义与适用范围</div>
                             </a>
-                            <a href="../太空治理.html" class="related-card">
+                            <a href="../太空治理" class="related-card">
                                 <div class="related-card-category">太空治理</div>
                                 <div class="related-card-title">迈向I型文明的制度准备</div>
                                 <div class="related-card-desc">从卡尔达肖夫尺度到ICS制度原型：规范成熟度与技术能力的同步要求</div>
                             </a>
-                            <a href="../人工智能治理.html" class="related-card">
+                            <a href="../人工智能治理" class="related-card">
                                 <div class="related-card-category">存在风险</div>
                                 <div class="related-card-title">存在风险的共同结构：AI与气候的类比</div>
                                 <div class="related-card-desc">两类跨代威胁在ICS框架中的统一分析视角</div>
@@ -1209,17 +1245,18 @@
             <div class="footer-col">
                 <h4>学科</h4>
                 <a href="https://ics-studies.org/zh/">概述</a>
-                <a href="../首页.html">核心概念</a>
+                <a href="/zh/">核心概念</a>
             </div>
             <div class="footer-col">
                 <h4>资源</h4>
-                <a href="../著作概述.html">出版物</a>
-                <a href="../资源.html">阅读清单</a>
+                <a href="../著作概述">出版物</a>
+                <a href="../资源">阅读清单</a>
             </div>
             <div class="footer-col">
                 <h4>联系</h4>
-                <a href="../联系我们.html">联系我们</a>
+                <a href="../联系我们">联系我们</a>
                 <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+                <a href="../订阅通讯">社区</a>
             </div>
         </div>
     </footer>
@@ -1295,6 +1332,7 @@
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b15f75a2bfeb4',t:'MTc5MDg1MzcwNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b15f75a2bfeb4',t:'MTc5MDg1MzcwNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="/js/search-redirect.js"></script>
+</body>
 
 </html>

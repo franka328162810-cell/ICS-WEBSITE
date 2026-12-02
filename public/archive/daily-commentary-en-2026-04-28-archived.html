@@ -2,15 +2,17 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>The Fracture Line in the Food System | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description" content="Extreme heat and the Strait of Hormuz crisis are converging on civilization's negentropy foundation. An ICS analysis of a dual threat to humanity's food security.">
     <meta name="author" content="ICS Research Institute">
-    <link rel="canonical" href="https://ics-studies.org/en/en-commentary-food-crisis.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/en-commentary-food-crisis.html">
+    <link rel="canonical" href="https://ics-studies.org/archive/daily-commentary-en-2026-04-28-archived">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -170,14 +172,48 @@
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
+    <meta name="robots" content="noindex, nofollow">
 </head>
 
 <body data-page="daily-commentary" data-lang="en">
     <a href="#main-content" class="skip-to-main">Skip to main content</a>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
+            <a class='nav-brand' href='/'>
                 <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
                     <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
                     <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
@@ -192,7 +228,7 @@
                 </div>
             </a>
             <ul class="nav-links">
-            <li><a class='nav-link' href='/en/'>Home</a></li>
+            <li><a class='nav-link' href='/'>Home</a></li>
             <li><a class='nav-link' href='/en/about'>About</a></li>
             <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
             <li><a class='nav-link' href='/en/resources'>Resources</a></li>
@@ -203,7 +239,7 @@
             <div class="nav-actions">
                 <div class="lang-switch">
                     <a class='lang-btn active' href='/archive/daily-commentary-en-2026-04-28-archived'>EN</a>
-                    <a href="../zh/首页.html" class="lang-btn">中文</a>
+                    <a href="/zh/" class="lang-btn">中文</a>
                 </div>
                 <a class='nav-contact' href='/en/contact-us'>Contact Us</a>
             </div>
@@ -231,7 +267,7 @@
             <div class="article-layout">
                 <article class="article-content">
                     <div class="article-actions">
-                        <button class="action-btn" onclick="window.print()"><span>🖨️/span><span>Print</span></button>
+                        <button class="action-btn" onclick="window.print()"><span>🖨️</span><span>Print</span></button>
                         <button class="action-btn" onclick="shareArticle()" style="cursor:pointer;"><span>🔗</span><span>Share</span></button>
                         <a class='action-btn' href='/en/daily-commentary' style='text-decoration:none;color:inherit;'><span>📚</span><span>Archive</span></a>
                     </div>
@@ -263,7 +299,7 @@
 
                     <div class="metric-card">
                         <div class="metric-label">📊 CDI Civilization Development Index · Ecological Integration (G) Dimension</div>
-                        <p>ICS's Civilization Development Index (CDI) measures civilizational development through a weighted geometric mean of five dimensions. Earth's current CDI stands at approximately 0.44 — a "pre-planetary civilization" level, below the threshold of a Kardashev Type I civilization (0.4— .6 range). This dual crisis directly impacts the Ecological Integration dimension (G, currently estimated around 0.30): extreme heat erodes biodiversity and ecosystem services, while fertilizer supply disruption accelerates agricultural over-extraction. If both pressures persist beyond one growing season, the G dimension will decline further, dragging the overall CDI downward.</p>
+                        <p>ICS's Civilization Development Index (CDI) measures civilizational development through a weighted geometric mean of five dimensions. Earth's current CDI stands at approximately 0.35 (interval 0.219–0.413) — a "pre-planetary civilization" level, below the threshold of a Kardashev Type I civilization (0.4— .6 range). This dual crisis directly impacts the Ecological Integration dimension (G, currently estimated around 0.30): extreme heat erodes biodiversity and ecosystem services, while fertilizer supply disruption accelerates agricultural over-extraction. If both pressures persist beyond one growing season, the G dimension will decline further, dragging the overall CDI downward.</p>
                     </div>
 
                     <h2>Red Line Check: What Does This Crisis Touch?</h2>
@@ -309,7 +345,7 @@
 
                     <p>The Reversibility Principle requires that under conditions of deep uncertainty, reversible actions be prioritized and error-correction capacity preserved. Here there is a crucial contrast.</p>
 
-                    <p>The Hormuz blockade is, in technical terms, reversible — FAO's Chief Economist stated explicitly that "unlike natural disasters or El Ni帽o, this is something governments can resolve and have to resolve." The blockade is human-made; a negotiated ceasefire and restoration of shipping can relatively quickly repair the supply chain. On this line, the action recommendation REV points toward is clear: restore passage through the strait at minimum cost and maximum speed, to prevent a prolonged geopolitical standoff from transforming a reversible supply shock into irreversible structural damage to the food system.</p>
+                    <p>The Hormuz blockade is, in technical terms, reversible — FAO's Chief Economist stated explicitly that "unlike natural disasters or El Niño, this is something governments can resolve and have to resolve." The blockade is human-made; a negotiated ceasefire and restoration of shipping can relatively quickly repair the supply chain. On this line, the action recommendation REV points toward is clear: restore passage through the strait at minimum cost and maximum speed, to prevent a prolonged geopolitical standoff from transforming a reversible supply shock into irreversible structural damage to the food system.</p>
 
                     <p>On the climate line, the situation is entirely different. Many climate tipping points, once crossed, have consequences that are nearly irreversible within humanity's actionable timeframe. Extreme heat's structural damage to certain ecosystems has already crossed this threshold. REV's meaning here is no longer "how to undo" but "how to avoid stepping further" — requiring immediate, substantial emissions reduction alongside investment in agricultural system adaptation to keep existing damage within a manageable range.</p>
 
@@ -322,26 +358,26 @@
 
                     <p>ICS's Cosmic-Scale Impact Assessment (CSIA) evaluates the systemic impact of major events across six dimensions. This crisis scores as follows:</p>
 
-                    <p><strong>D₂(Scope):</strong> High range. Extreme heat is global; fertilizer shortages are spreading to all agricultural import-dependent nations; expected super El Ni帽o extends the impact to the global climate system.</p>
+                    <p><strong>D₂(Scope):</strong> High range. Extreme heat is global; fertilizer shortages are spreading to all agricultural import-dependent nations; expected super El Niño extends the impact to the global climate system.</p>
 
                     <p><strong>D₂(Depth):</strong> Medium-high range. Food security shocks operate at multiple layers — from individual nutrition to national political stability, from corporate supply chains to civilization's energy metabolism foundation.</p>
 
-                    <p><strong>D₂(Severity):</strong> Medium-high range. If combined with a super El Ni帽o, some regions face existential-level food crises. FAO data indicates: if the situation persists, hunger and malnutrition will rise significantly in vulnerable nations.</p>
+                    <p><strong>D₂(Severity):</strong> Medium-high range. If combined with a super El Niño, some regions face existential-level food crises. FAO data indicates: if the situation persists, hunger and malnutrition will rise significantly in vulnerable nations.</p>
 
                     <p><strong>D₂(Reversibility, inverted in calculation):</strong> Climate change dimension approaches irreversible (low score = high risk); geopolitical dimension has higher reversibility (high score = lower risk). Composite sits in the medium range.</p>
 
-                    <p><strong>D₂(Uncertainty):</strong> High range. When the super El Ni帽o will arrive, when the Hormuz blockade will end, how forcefully governments will respond — all are deep uncertainty domains with no reliable predictions.</p>
+                    <p><strong>D₂(Uncertainty):</strong> High range. When the super El Niño will arrive, when the Hormuz blockade will end, how forcefully governments will respond — all are deep uncertainty domains with no reliable predictions.</p>
 
                     <p><strong>D₂(Cascading Risk):</strong> High range. Food price increases →political instability →migration waves →further international tensions →trade protectionism →further supply chain fragmentation — this cascade is not hypothetical; it is the documented path of the 2007-08 food crisis and the 2022 Ukraine conflict-induced food shock.</p>
 
-                    <p>Comprehensive assessment places this crisis at CSIA Level 3 (High Risk), with a non-zero probability of escalating to Level 4 (Extreme Risk) in a scenario where the super El Ni帽o materializes. Under ICS framework guidance, this requires "strict review" and should trigger preemptive policy action.</p>
+                    <p>Comprehensive assessment places this crisis at CSIA Level 3 (High Risk), with a non-zero probability of escalating to Level 4 (Extreme Risk) in a scenario where the super El Niño materializes. Under ICS framework guidance, this requires "strict review" and should trigger preemptive policy action.</p>
 
                     <h2>The Deep Time View: How Will History Judge This April?</h2>
 
                     <div class="deep-time-box">
                         <div class="dt-label">⏳Deep Time Outlook · T2 Level (50 Years) / T3 Level (100+ Years)</div>
-                        <p><strong>T2 Perspective (2070s):</strong> If the current crisis fails to generate effective institutional response, the spring of 2026 will likely be evaluated as a "pivotal inflection point in the food system transformation window" — not because the crisis itself was the most severe, but because at this point, the evidence was sufficiently clear while the will to act remained insufficient. People then may ask: when they knew the super El Ni帽o was approaching, when they knew the fertilizer supply chain had fractured, when they knew extreme heat had written itself into the foundational logic of agricultural production, why didn't they move faster and more decisively to reconstruct the agricultural system's negentropy architecture?</p>
-                        <p style="margin-top:1rem;"><strong>T3 Perspective (2126 and Beyond):</strong> At the scale of a century, this crisis is a litmus test for whether human civilization can complete the transition from "linear dissipative civilization to closed-loop negentropy civilization" in the 21st century. ICS describes this transition as the journey from CDI 0.44 toward above 0.6 — from pre-planetary civilization to genuinely planetary civilization. This is not merely a technical question but a question of governance philosophy: are we truly willing to assume collective responsibility for maintaining our shared negentropy foundations, or will we keep choosing extraction when the possibility space narrows?</p>
+                        <p><strong>T2 Perspective (2070s):</strong> If the current crisis fails to generate effective institutional response, the spring of 2026 will likely be evaluated as a "pivotal inflection point in the food system transformation window" — not because the crisis itself was the most severe, but because at this point, the evidence was sufficiently clear while the will to act remained insufficient. People then may ask: when they knew the super El Niño was approaching, when they knew the fertilizer supply chain had fractured, when they knew extreme heat had written itself into the foundational logic of agricultural production, why didn't they move faster and more decisively to reconstruct the agricultural system's negentropy architecture?</p>
+                        <p style="margin-top:1rem;"><strong>T3 Perspective (2126 and Beyond):</strong> At the scale of a century, this crisis is a litmus test for whether human civilization can complete the transition from "linear dissipative civilization to closed-loop negentropy civilization" in the 21st century. ICS describes this transition as the journey from CDI 0.35 toward above 0.6 — from pre-planetary civilization to genuinely planetary civilization. This is not merely a technical question but a question of governance philosophy: are we truly willing to assume collective responsibility for maintaining our shared negentropy foundations, or will we keep choosing extraction when the possibility space narrows?</p>
                     </div>
 
                     <h2>Institutional Recommendations: How to Act Under Deep Uncertainty</h2>
@@ -427,7 +463,7 @@
             <div class="footer-col">
                 <h4>Discipline</h4>
                 <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
+                <a href='/'>Core Concepts</a>
             </div>
             <div class="footer-col">
                 <h4>Resources</h4>
@@ -442,7 +478,7 @@
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         function shareArticle() {
             if (navigator.share) {
                 navigator.share({ title: document.title, url: window.location.href }).catch(err => console.log('Share failed', err));
@@ -505,6 +541,7 @@
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b1a22f97fbd9c',t:'MTc5MDg1Mzg3OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+<script src="/js/search-redirect.js"></script>
+</body>
 </html>

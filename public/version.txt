@@ -1,1 +1,482 @@
-﻿2026-04-10 00:00:00
+2026-11-30 20:05:00
+build: v11.14 — 英文六卷页面补版次标注，并修复版次徽章在全站无样式
+  - FIX en/work-volume-1..6：六个英文卷页此前没有任何版次字样。读者从英文侧进入只看得到
+      "Volume V"、"Volume Appendix"，无从判断这是六卷本第二版，会重演「第一版只有四卷，
+      哪来的第五卷」。现于每页大标题上方加一行 Second Edition · 2027 Revision · v2.0.0.0，
+      与中文卷页的「第二版 · 2027 修订版 · v2.0.0.0」一一对位。
+  - FIX .ed-badge 样式缺失：该类在中文 10 个卷页与 en/book-overview 里早已使用，但全站样式表
+      从未定义过它。中文侧那行一直按正文文字渲染，没有边框与字号区分；第一版页的青色区分
+      （.ed-badge--prev）也从未生效。现补进 css/ics-sizefix.css（三页共用同一处定义），
+      并把卷页徽章改为居中，与居中大标题对齐。
+  - URL 与 sitemap 均未变化。
+
+2026-11-28 05:47:00
+build: v11.13 — 补收 109 个中文页进 sitemap，并修掉 hreflang 的整批隐性死链
+  - FIX sitemap.xml：中文页原只收 24 条（几乎全是英文页），Google 与百度因此抓不到
+      中文内容。本次补 109 条：卷首与第十六章（第零章–第十五章）、导读与方法论、12 个
+      专题页、6 卷专著与第一版 4 卷、研究归档 12 篇、简报归档 7 期、四个对话页、
+      隐私与条款等。sitemap 由 263 条结构性条目增至 263 条（净新增 109、去重 1）。
+      新增条目不带 hreflang：只对自己这一语言成立，跨语言关系由页面内 head 表达，
+      这样中文条目不会因为写错对方语言的地址而互相拖累。
+  - NEW 资产/工具/sync_sitemap_zh.py：以后新增中文页重跑一次即可，幂等（跑第二遍新增 0）。
+      配对来源优先读英文页里已写好的 xhtml:link hreflang="zh-CN"，读不到的用脚本内显式
+      映射表（25 条，逐条按 <title> 对应）；配不上的一律不硬写。
+  - NEW 资产/工具/check_zh_indexable.py：一次查三件事——sitemap 是否漏收中文页、
+      hreflang 是否指向不存在的地址、canonical 是否等于自身。
+  - FIX hreflang 指向不存在地址（原先全站 8 处、中文侧 6 处）：
+      ① /zh/research-archive/深度研究-存在风险-2026Q2 与英文同名页，href 里写成 2026q2，
+         大小写与真实文件不一致（macOS 上不报错，Linux/Netlify 上是 404）；
+      ② zh/en 的 010 期（2026-11-13）与 016 期（2026-11-27）简报页，hreflang 与
+         canonical 都带 .html 尾巴，与站内其它期次的裸地址形态不一致，统一去掉。
+      ③ en/research-archive/in-depth-research-existential-risk-2026Q2 同 ①。
+  - FIX sitemap 里 2026Q2 那一篇的百分号编码同时存在大小写两种写法，合并为 1 条。
+  - KEEP 入口页的 canonical 仍指归档页（既定决策 2），不算问题，已在检查脚本里标注。
+  - 顺带发现、未改动：zh/focus/feed.xml.html 与 en/focus/feed.xml.html 是 RSS 被误存成
+      .html 的副本，既不被引用也不在 sitemap 里，属死文件。删除需作者确认。
+2026-11-28 05:20:00
+build: v11.12 — 016 期中文焦点页删除与 preheader 重复的「我的判断是」段
+  - FIX zh/brief/2026-11-27.html 与 zh/焦点（公开版）.html（同一份字节）：导语段末尾
+      「我的判断是：<strong>…</strong>。」整段删除，共 228 字符；同时清掉该段前的空格与
+      该段自带的结尾句号，否则段落会收成「…可结算的答案。 。」。
+      该段与页面 preheader（display:none）逐字相同，是同一段被写了两遍；正文里表现为
+      「我的判断是」出现两次，且第二次把观点换成了纯事实罗列。
+  - KEEP 段前那处「我的判断是：这不是一次造假被抓住…」（观点句）原样保留。
+  - KEEP preheader 隐藏文本与 description / og:description / twitter:description /
+      JSON-LD description 未动——那是摘要层，不是正文档。
+  - KEEP 英文页未动（grep "My judgment is" = 0，016 英文本来只有一处）。
+  - 校验：两页 MD5 一致 87372222f7cfc47c8e8d65d47bbca423；seo_head_check 六页 error=0
+      warn=0；390px 移动视口 scrollWidth=390=clientWidth；控制台无 JS 报错。
+  - FIX sitemap.xml 补本期四条：zh/en brief/2026-11-27（016 归档页）、zh/en
+      research-archive/2026-11-28-broadcast-not-verified-{zh,en}（041 归档页）。
+      这四个地址是永久位，入口页靠 canonical 指过来，不进 sitemap。补后 258 条，重复 0。
+2026-11-28 04:40:00
+build: v11.11 — 041 期深度研究 + 016 期焦点（中英四页）上线，附 head 结构修复
+  - NEW 深度研究 041「身份发得出去，认不下来 / Broadcast, Not Verified」（2026-11-28）
+      zh/research-archive/2026-11-28-broadcast-not-verified-zh.html
+      en/research-archive/2026-11-28-broadcast-not-verified-en.html
+  - NEW 焦点 016「证明的方式，改了被证明的东西 / Proof, and the thing proved」（2026-11-27）
+      zh/brief/2026-11-27.html · en/brief/2026-11-27.html
+  - REPL 四个入口页同步换成本期：zh/深度研究.html、en/in-depth-research.html、
+      zh/焦点（公开版）.html、en/focus-public-edition.html。入口页自测 4/4 OK。
+  - FIX 041 两份（共 7 项）：补 Google Scholar citation_* 9 项；hreflang 三条由入口页改指
+      归档页（原先三语互指入口页，等于告诉 Google 两种语言的入口页互为替代，而不是这两篇
+      文章）；og:url 与 JSON-LD mainEntityOfPage 改指自身；og:image/twitter:image 由
+      og-default.jpg 换专属图；published_time 由 "2026-11-28" 补成带时区的完整时刻；
+      JSON-LD 由「Article」单类型补成 Article+ScholarlyArticle，并补回 @id、isPartOf
+      (Periodical)、about(Thing)、workTranslation、dateModified 六项。
+  - FIX 041 正文「引用本文」缺期号：原为「…Broadcast, Not Verified. Interstellar
+      Civilization Studies. <入口页 URL>」，补成「…<i>In-Depth Research</i>, No. 041. …<归档
+      页 URL>」。中文同。缺期号会让学术引用无法定位到具体一期，URL 指入口页则会在下一期
+      上线后指向别的内容。
+  - FIX 041 源文件自带两处缺陷：① onload="this.media=\'all\'" 里的反斜杠是字面字符，
+      属性内 JS 成为非法 token（浏览器 Uncaught SyntaxError），后果是字体永远停在
+      media="print"，Google Fonts 不生效、全站回退本机字体；040 期无此写法。② 兜底的
+      JSON-LD 生成脚本写死 image=og-default.jpg 与 mainEntityOfPage=入口页（该脚本仅在静态
+      JSON-LD 解析失败时执行，正常不触发，但值本身是错的）。
+  - FIX 041 缺 og:image:alt / twitter:image:alt / article:section / article:tag×3，补齐。
+  - FIX 041 缺外链 CSS（common.css + style(-en).css），补齐；原文件只靠 40KB 内联样式。
+  - FIX 016 英文：title/og:title/og:image:alt 三处 &middot; 改为 ·（010 期已改过一次，
+      属回潮）；补 citation_* 9 项；补 Batch 9 移动端样式（原缺，390px 下 600px 表格会横向
+      溢出）。正文内 26 处 &middot; 属邮件模板间隔符，渲染正常，未动。
+  - FIX 016 中文：原文件是邮件正文片段，没有 doctype/html/head/body —— 整套 head 重建
+      （title/description/keywords/canonical/hreflang×3/OG/Twitter/citation×9/JSON-LD
+      @graph/移动端样式），并补 </body></html>。
+  - NEW 两张 OG 分享图：dr-2026-11-28-041-1200x630.png、brief-2026-11-27-1200x630.png。
+      原先 016 引用的图不存在（会 404），041 用的是通用 og-default.jpg。
+  - 校验：四页 seo_head_check error=0 warn=0；入口页自测 4/4 OK；闸门 PASS（460 文件 /
+      403 HTML）；Chromium 实测 390px 无横向溢出、无 404、无 JS 报错；英文页可见中文 0 处
+      （语言切换按钮「中文」除外）。
+2026-11-27 05:56:00
+build: v11.10 — 移除根路径语言自动跳转，/ 恒为英文首页
+  - FIX 作者报障「最近两周每次打开首页都是中文，而站点默认英文」。根因是 v11.8
+      （2026-11-17）加在 index.html <head> 的「根路径语言识别」脚本：它按
+      navigator.languages[0] 与 localStorage['ics-lang'] 把 / 自动 replace 到 /zh/，
+      中文浏览器因此永远打不开英文首页；?lang=zh 一旦写入偏好，更是永久锁定。
+      本次整段删除，原位留墓碑注释。v11.5 备份包不含该脚本，可确认引入点在 v11.5 之后。
+      注：同文件页尾 Batch 8 注释已写明「Batch 7 removed the browser-language
+      redirect (correct)」——此事此前删过一次，v11.8 属回潮。
+  - FIX 页尾 ?lang= 处理器：'en' 的目标由 '/en/'（会被 _redirects 301 到 '/'，多一跳）
+      改为径直 '/'。?lang=zh 行为不变。
+  - 未动：<html lang="en">、canonical、三条 hreflang、JSON-LD、导航 EN/ZH 链接
+      （均为普通 <a href>，不写存储）。/zh/ 侧无对称脚本，不存在往返跳转。
+  - 验证：Chromium 以 locale=zh-CN 实测 7 种情形——裸访问 /、已存 ics-lang=zh、
+      已存 ics-lang=en、?lang=zh、?lang=en、中文页点 EN、英文页点 ZH，全部符合预期；
+      head 体检 error=0。
+2026-11-21 06:15:00
+build: v11.9 — 040 期深度研究 + 010 期焦点上线（中英四页），并修正「当期入口页」替换机制
+  - 本期内容：深度研究 No.040「机构在扩，权限没动」/ The Agency Grew. Its Powers Didn't.
+      （2026-11-21）；今日文明简报 No. 010「中止与否的决定权」/ When Not to Abort, by the
+      Numbers（2026-11-13，公开版）。
+  - CHANGE 结构性修正：深度研究与焦点在本站是「永久归档页 + 当期入口页」双层结构。
+      此前每期只写归档页，站内导航指向的 /zh/深度研究、/en/in-depth-research、
+      /zh/焦点（公开版）、/en/focus-public-edition 仍停留在上一期，
+      读者从菜单进入看到的不是新内容，搜索引擎也仍按旧 canonical 抓取。
+      本期起四处入口页随每期整页替换，canonical、og:url、citation_* 仍统一指向
+      永久归档地址（/zh/research-archive/…、/zh/brief/…），入口页自身不作为规范地址。
+  - ADD 归档索引条目：en/research-archive.html 与 zh/研究归档.html 的「AI 发展与安全」
+      分组各加一条 040 期条目（含 data-kw，供筛选与检索），组内计数 14→15、16→17。
+      sitemap.xml 补入本期四页：深度研究中英各一、焦点中英各一（lastmod 分别为
+      2026-11-21 与 2026-11-13）。
+  - FIX 焦点页 010 期：中文稿原本无 <head> 段（纯 div 片段），按英文对应页体例补建完整
+      文档头，含 description、keywords、canonical、hreflang 三条、og 十二项、twitter 五项、
+      9 条 citation_* 学术标记、NewsArticle + BreadcrumbList + Organization 结构化数据。
+      英文稿修正 og:title 与 og:image:alt 中未解码的 &middot; 实体（改为真实字符「·」），
+      并把 463 字符的 description 压到 188 字符。
+  - FIX 焦点页正文中裸露的 Markdown 行内代码：7–8 处 `…`（如 `End of flight abort`、
+      `the remainder of flight`）改为 <em>，读者不再看到反引号。
+  - FIX 深度研究 040 期：补 9 条 citation_*；JSON-LD 改为 Article + ScholarlyArticle
+      双类型并加 workTranslation 表示中英互译；修正 og:image（原为通用 og-default.jpg）
+      与 article:published_time 格式；清理正文来源列表中未转换的 Markdown 星号；
+      中文页导航 17 处相对链接按归档目录层级补 ../，CSS 路径改为 ../../css/。
+  - CHANGE 会员价格口径统一为单一年费：英文会员页、英文通讯页、会员登记页、焦点页与
+      深度研究页的订阅区块，均由「founding rate $99/yr ($150 standard)」改为「$150/yr」；
+      英文条款页两条价格并为一条 Standard membership, annual — USD 150 per year，
+      并保留一句历史说明：按 founding rate 加入且连续有效的会员，其价格不受后续调整影响。
+      llms.txt 的「三档订阅」表述同步改为「标准年付 $150（海外）/ 人民币 ¥75 每季（国内）」。
+  - ADD 分享图：images/og/dr-2026-11-21-040-1200x630.png、
+      images/og/brief-2026-11-13-1200x630.png，各 1200×630，图上中文标题与页面 h1 逐字一致。
+  - FIX 分享图生成工具的字面选择：NotoSerifCJK 字体集合内含 JP/KR/SC/TC/HK 五个字面，
+      PIL 默认取 index 0（日文面），渲染简体中文时「门」「算」「法」等字会呈现日式字形。
+      已将默认索引改为 2（SC），并重新生成本期两张图。
+  - FIX 归档索引页缺失的 </head> 闭合标签，并补齐 keywords、og:url、twitter:image；
+      中文页 og:url 去掉多余的 .html，与 canonical 保持一致。
+  - NOTE 本轮未改动的既有问题（仅记录，未处理）：terms.html 等非内容页仍缺 keywords 与
+      og:url；en/focus/index.html 的 archive.json 停更于 2026-10-19，此后各期未录入。
+
+2026-11-17 22:28:00
+build: v11.8 — 根路径语言识别（本次仅改 index.html 一个文件）
+  - 访问 ics-studies.org/ 时，浏览器首选语言为中文则跳转 /zh/；英文及无中文
+      语区的访问者留在英文首页。判定在首次渲染之前完成，不会先闪一下英文。
+  - 复用站点既有的 localStorage['ics-lang'] 与 ?stay=1 逃生舱，未新造键名，
+      也未改动页尾既有的 ?lang= 处理器。
+  - 搜索引擎爬虫、社交平台链接预览、命令行工具一律不跳，与 hreflang
+      （en / zh-CN / x-default）的声明保持一致，不构成 cloaking。
+  - ?lang=en 与 ?lang=zh 按原设计工作；从中文页点「EN」之后，本次会话内
+      不再被自动跳回中文，重启浏览器后恢复按语言识别。
+  - 回滚：删除 index.html 头部标注 v11.8 的那一段脚本即可，无其他依赖。
+
+2026-11-16 23:35:00
+build: v11.7 — 卷页加「第一版/第二版」定语 / 补第二版第三四卷介绍页 / 旧首页副本收拢 / _redirects 全 ASCII 化
+  - REMOVE zh/首页.html。这是 v11.x 中间态留下的旧版中文首页：比现行 zh/index.html
+      少 489 字（缺「An Independent Theory of Freedom」等新版块），canonical 早已
+      指向 /zh/，但线上一直 200 可访问，站内还有 15 条链接指向它。结果是 Google
+      同时认识两个中文首页，正是 GSC「Alternate page with proper canonical tag」
+      那 35 条的一部分来源。文件已删，_redirects 加 301 收拢三种形态，旧外链不留 404。
+  - FIX 15 条站内链接从「首页」/「../首页」改为 /zh/，不再经过一次跳转。
+      涉及 zh/深度研究.html 与 4 篇研究归档文章。
+  - FIX llms.txt 里六卷本条目写「详见 launch 页」，而 /launch 已于 10-23 下线并
+      301 至会员页，等于把 AI 引到一个商品页。改指 /en/briefing（简报介绍页）。
+  - CHANGE version.txt 的 v11.6 记录做了信息脱敏：不再列出被下线稿件的书名、
+      正文字数、章节数与页眉原文，也不写线下备份路径。version.txt 是公开可访问的
+      （HTTP 200，22 KB），逐条罗列这些等于主动对外说明「这里有一大批稿件刚被撤下」，
+      反而会引来按图索骥。技术细节（规则条数、状态码、校验结果）全部保留。
+  - FIX 首页与著作页的卷入口指向（作者确认：第二版介绍必须保留且必须走对路）
+      · zh/index.html、zh/著作总览.html「六卷本」区、4 个第二版卷页的「相关链接」，
+        原先有 8 处指向第一版旧卷页（内容是《星际文明的规范性基础》），
+        读者点「第一卷」看到的是第一版，与页面上「第二版」的说明自相矛盾。
+        已全部改指第二版对应卷页；第一版专属区块与归档链接保持原样。
+      · sitemap 补入第二版第一、二卷两个中文卷页（原缺，共 224 条）。
+  - FIX 卷页命名与入口（作者指令：同名的卷必须加定语区分）
+      · 第一版四卷页标题统一加「第一版」定语（第一版第一卷：理论基础 等），
+        并在页首加版本徽标；第二版六卷页标题统一加「第二版」定语与 2027 修订版徽标。
+      · 新增第二版第三卷「指标与制度」、第四卷「技术实现」两个介绍页，
+        与第一、二卷同版式（核心挑战 / 在六卷本中的位置 / 内容结构 / 核心特色 /
+        本卷一览 / 读者对象 / 相关链接）。此前点「第三卷」落到的是第一版的卷介绍页。
+      · 中文首页、著作总览「六卷本」区、六个第二版卷页的相关链接，全部改指第二版对应卷页；
+        第一版四卷页的相关链接改为互指并加「第一版」前缀，另加「第一版存档页」入口。
+      · 四个第二版卷页的 og / twitter / JSON-LD 标题原本全是从「第一卷：理论基础」
+        复制来的（含四卷本描述），已按各自卷次重写。
+      · sitemap 补入第二版第三、四卷两个中文页（共 226 条）。
+  - NOTE 其它重复标题（非卷页，未处理）：
+      · zh/著作概述.html 与 zh/著作总览.html 同名「著作」，旧页 canonical 已指向总览页。
+      · 5 篇归档文章 title 均为「正在跳转」（页面首屏即跳转，属旧结构）。
+      · /admin/login.html 与 /admin/cms.html 公开可访问（_headers 已设 X-Robots-Tag
+        noindex，页面自述「当前部署未启用安全的服务端后台登录」，无真实凭据）。
+  - CHANGE _redirects 全 ASCII。所有规则行的路径改写为百分号编码（目标端同步），
+       文件除注释外不含任何非 ASCII 字符，规避「字符集问题导致整份规则被忽略」的风险。
+       规则总数 308 条：410×257、301×36、200×15。逐条 3 段式校验通过。
+  - SAFE 交付前校验
+      · 死链复扫 0（9,336 条站内 href，剔除模板占位后无 DEAD / 无命中 410 目标）
+      · sitemap 222 条，与 410 清单交集 0；410 目标文件在包内存在数 0
+      · HTML 369 页；包内 460 条目（420 文件 + 40 目录）
+
+2026-11-16 22:52:00
+build: v11.6 — 下线一批未公开稿件页面（作者指令：方案 A）
+  - REMOVE 一批尚未公开发布的稿件页面，共 58 个：分章正文 56 页 + 卷目录页 2 页，
+      中英文各半。作者确认为上传时误带，非有意发布。这些页面从未出现在任何导航
+      或站内链接中（全站指入链接 0 条），只能靠猜 URL 才到得了，读者侧无感知。
+  - REMOVE 一份内部运维报告（.md），含状态码清单与路由行号，公开可下载属信息暴露。
+  - ADD(_redirects) 58 个 URL × 两种形态（带 .html / 不带 .html）= 116 条 410（Gone）。
+      选 410 而非 404：410 明确告知「永久删除、不必重试」，剔除速度快于 404。
+      非 ASCII 路径按 Netlify 官方建议写百分号编码，保证路由文件全为 ASCII。
+  - CHANGE(sitemap.xml) 删除 58 条 <loc>，280 → 222。逐块删除时同步移除块内
+      hreflang alternate 引用，复查「保留块仍引用被删地址」= 0。XML 经解析器校验合法。
+  - KEEP 第一版四卷的正文、11 章、导论与第一卷目录页，一字未动
+      （站上明写「予以公开归档」，属有意公开）。
+  - KEEP 各卷概览页（只做内容介绍，不含正文），未触碰。
+  - SAFE 7c1e9a2b45d8f306
+      · 全站 14,243 条 href 逐条解析并在磁盘落地，真实死链 0
+      · HTML 总数 428 → 370；sitemap 222 条均有对应页面
+      · 116 个下线地址线上实测全部 410，cf-cache-status 均为 DYNAMIC（无边缘缓存残留）
+      · robots.txt / _headers 之外的非 HTML 资源全部未动
+
+2026-11-16 19:40:00
+build: v11.5 — 内链去扩展名 / robots.txt 两处修正
+  - CHANGE(内链) 全站把指向本站的 .html 内链统一改写为无扩展名形态，与 canonical、
+      sitemap 及 Cloudflare 侧的「干净 URL」保持一致，消除同一页面两个地址带来的
+      重复信号（GSC 572 条「未收录」的主因之一）。
+      · 口径：只改 href，不改 <link rel="canonical">、og:url、sitemap、hreflang、
+        也不改任何文件名（磁盘上仍是 .html，靠 _redirects 的 188 条规则落到同一页）
+      · 绝对路径 273 处 + 相对路径 129 处 + 本站绝对 URL（https://ics-studies.org/x.html）
+        100 处 = 502 处；其中单引号 href 单独一轮补 32 处
+      · 目标一律做过去扩展名可达性验证：219 个去重目标线上直接 200，
+        12 个 301 跳一次即 200（中文页百分号编码规范化，属正常单跳）
+  - FIX(内链) href="著作总览" 这类「相对当前目录」的写法原本在深层目录里指向不存在
+      的文件（如 /zh/daily/著作总览.html → 404）。按页面层级改为 /zh/著作总览 或
+      ../zh/著作总览，涉及 131 页。这是 v11.4 之前就存在的老问题，本轮一并根治。
+  - FIX(内链) zh|en/library.html 的 focus/index.html 改为 focus/
+      （index.html 直接访问会 301 到目录形态，改后少一跳）
+  - FIX(robots.txt) 删掉 Disallow: /*archive-old。RFC 9309 的 * 只允许出现在
+      结尾或路径中段做通配的前提是该行整体合法，而多数解析器（含 Google）只认
+      「前缀匹配」，这条规则实际一条也没匹配上；真正的目标
+      /en/daily-commentary-archive-old 已有精确规则覆盖。删掉是为了让报告干净，
+      不改变任何抓取结果。
+  - FIX(robots.txt) User-agent: Sogou → User-agent: Sogou web spider
+      （搜狗官方 UA 名称是 Sogou web spider；写成 Sogou 匹配不到任何真实请求，
+      等于这条 Allow 从未生效。改动后搜狗才能真正拿到 Allow: /）
+  - KEEP(robots.txt) Content-Signal: search=yes, ai-input=yes, ai-train=no 与
+      12 个禁止 UA 名单（Amazonbot / Applebot-Extended / FacebookBot / omgili /
+      Omgilibot / YouBot / AhrefsBot / SemrushBot / MJ12bot / DotBot /
+      Barkrowler / DataForSeoBot）一字未动。文件现 3184 字节。
+  - SAFE 51687ad956de5f52
+      · 428 页可见文本逐页比对（剥 script/style/注释，标签转空格归一化）：0 差异
+      · 非 HTML 资源：仅 robots.txt 变动，其余 MD5 全等
+      · 全站死链扫描：1.1 万条 href 全部解析后在磁盘落地，真实死链 0
+      · 模板字符串（${item.url} / ' + i.url + '）按非链接跳过，未计入误报
+      · robots.txt 禁止 UA 12 个，无一个 AI 厂商爬虫
+
+2026-11-16 16:40:00
+build: v11.4 — 拆哑弹 / security.txt / zh 订阅页 JS guard
+  - REMOVE(死代码) 238 页 x 1 段「反邮箱混淆兜底」脚本（中英文注释两个变体）。
+      该脚本是 CF Scrape Shield 不可关时加的运行时还原器，现已彻底无用：源头
+      342 处邮箱全为明文 mailto，CF 混淆开关已关。更关键的是它末尾这一句：
+        document.body.innerHTML = html.split('[email protected]').join(...)
+      整体取 body.innerHTML 再写回，一旦触发会销毁全站事件监听（导航/轮播/搜索/
+      AI 助手）与已填表单内容。属哑弹，移除。
+      verify: 删除后 data-cfemail / email-protection / email-obfuscation 字样
+              全站 0；每页 <script> 标签数恰好 -1（238 页，无多删）；
+              RUM 标签、ICS_AI_CONFIG、search-redirect、?lang= 处理器均完好。
+  - ADD(/.well-known/security.txt) RFC 9116，Contact=members@ics-studies.org，
+      Expires 2027-11-01（350 天），zh/en 双语说明。
+      _headers 增该路径 Content-Type: text/plain; charset=UTF-8
+      （否则浏览器按 text/html 渲染，部分扫描器会判无效）。
+      背景：24h 后台 /.well-known/security.txt 被请求 3 次，属善意查询。
+  - FIX(zh/订阅通讯.html) 第 1795 行 document.getElementById('newsletterForm')
+      .addEventListener(...) 抛 TypeError（表单已于 10-14 移除，取到 null）。
+      改为 var el = ...; if (el) el.addEventListener(...)。
+      verify: Chromium 实测 pageerror 0；卡片仍 op=1、高度 169.64px、无空白块。
+  - FIX(sitemap.xml) 唯一一条含中文字符的 <loc>（/zh/著作总览）改为百分号编码
+      /zh/%E8%91%97%E4%BD%9C%E6%80%BB%E8%A7%88（3 处含 hreflang 交替链接）。
+      影响 0：线上原始写法本就 301->200 可达；改为编码后更符合 sitemaps.org 规范，
+      GSC 提交时不会因非 ASCII 字符报「无法读取」。条数仍 280，XML 合法。
+  - SAFE 51687ad956de5f52
+      · 428 页可见文本逐页比对：归一化 0 差异；文本节点序列严格比对 0 差异
+      · 非 HTML 资源：新增 1（security.txt）、删除 0、内容变动 1（_headers 仅追加）
+      · JSON-LD 非法 0；DOM 结构异常仍是 archive/2026-05-14/main_zh.html 1 页
+        （58 处 <p> 未闭合，删改前既有、本次未触碰，该页 noindex）
+      · 本地渲染 8 页：JS 错误 0，mailto 1/1/4/5/5/2/1/1，en 页中文 0
+      · 全站 mailto:members@ics-studies.org 342 处
+
+2026-11-16 16:20:00
+build: v11.3 — 邮箱兜底：把最后 12 处 Cloudflare 混淆锚点改为明文 mailto
+  - 背景：用户在 CF 后台关闭 Email Address Obfuscation 并清缓存后，出站仍把
+      明文邮箱改写为 /cdn-cgi/l/email-protection（页面靠 JS 能解，爬虫与预渲染
+      拿到的是 "[email protected]"）。开关层面暂无解（后台也找不到 JS detections 项）。
+  - FIX: 源文件里残留的 5 页 12 处混淆锚点全部解码为明文 mailto：
+      index.html(1) / en/academic-dialogue(1) / en/newsletter(4) /
+      zh/学术对话(1) / zh/订阅通讯(5)，解码值均为 members@ics-studies.org
+      注：此 12 处是 v11.2 未清理的遗留（v11.2 只修了两个 briefing 页 7 处）
+  - verify: 标记区混淆锚点 0；全站 mailto 341 处、未解码 0；429→428 页可见文本
+      逐页比对 0 差异；无 BOM 误引入
+  - NOTE: 未能解决的仍是 Bot 检测注入（/cdn-cgi/challenge-platform/scripts/jsd/
+      main.js，每页 1 处，随 ?ray= 变化，CF 边缘实时下发）。CF 后台无 JS detections
+      开关可关，此注入不影响邮箱、不产生 404、不耗带宽，列为待办。
+
+2026-11-16 03:05:00
+build: v11.2 — 24h 后台数据驱动的四项修复（P0–P3）
+  - FIX(P0) en/briefing.html + zh/briefing.html: 页脚邮箱显示为字面量 "[email protected]"，
+      链接指向 /cdn-cgi/l/email-protection#…（必 404）。两页共 7 处改为
+      <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+  - CLEAN(P1) 清除 HTML 中残留的 Cloudflare 注入／信标／Netlify RUM 重复：
+      · Cloudflare challenge-platform 注入    319 块（249 页）→ 0
+      · Cloudflare Insights 信标(beacon.min.js) 198 页 → 0
+      · /cdn-cgi/scripts/…/email-decode.min.js 288 个标签（228 页）→ 0
+      · Netlify RUM 标签 326 个（250 页，76 个重复）→ 每页保留 1 个
+      说明：这些是从 Cloudflare 前置的线上页"另存"回来时一并写进源文件的，
+            每存一次叠一层（单页最多 3 个 RUM 标签、两个不同 deploy id）。
+            删除后 24h 404 日志里 /cdn-cgi/* 三类（6+6+5 次）随之消失。
+            邮箱仍由各页自带的解码脚本在运行时还原，不依赖 /cdn-cgi/；全站残留
+            混淆邮箱锚点仅 13 处且均在有解码器的页面，未做任何明文外扩。
+  - MERGE(P2) 英文首页双胞胎收拢：/ 为新版，/en/ 停留在 11-10 前旧版（缺
+      "An Independent Theory of Freedom" 板块与 Two Volumes 标注），却是语言切换目标。
+      · en/index.html 删除；_redirects 增 /en、/en/、/en/index.html → / 301!
+      · 站内 51 处链接改指 /（42 相对 + 6 绝对 + en/index.html 自身 3 处随页删除）
+      · sitemap: /en/ 条目并入 / 条目（保留 zh-CN 交替），280 条，去掉 1 条
+      · hreflang: 4 页 en/x-default 由 /en/ 改指 /
+  - ADD(P3) _redirects 增 14 条探针规则（12 条精确 + /.github/* 与 /wp-json/* 两条
+      目录级通配）：serverless.yml/.yaml、.github/workflows/{deploy,main}.yml、
+      netlify.toml、vercel.json、azure-pipelines.yml、bitbucket-pipelines.yml、
+      graphql、settings.py、.s3cfg、wp-json/gravitysmtp/v1/tests/mock-data → 410
+      注：/cdn-cgi/* 不加 410（正解是删注入，不是盖住）
+  - verify
+      · 可见文本：429→428 页逐页比对（剥离 script/style、归一 href 与邮箱后）0 处差异
+      · 结构：CSS/JS/图片等非 HTML 文件 MD5 全等；仅 sitemap.xml 与 _redirects 变动
+      · 路由：模拟 Netlify 匹配，/en、/en/、/en/index.html→301；14 条探针→410；
+              /en/about 等既有 200 规则未被遮蔽
+      · 渲染：8 页 Chromium 实测，0 处 /cdn-cgi/ 请求，邮箱均为 mailto 且无占位符
+      · sitemap.xml XML 合法，<url> 280 条
+
+2026-10-15 14:57:00
+build: free-trial-window 45d -> 15d (en) + special-page SEO/robots
+  - CHANGE: free-trial window "45 days" -> "15 days" site-wide (en/briefing, en/launch, en/newsletter, en/terms s5, en/privacy s2) — 11 occurrences; wording "counted from your signup date" retained
+  - ADD: special/special-poster-{en,zh}.html <meta name="robots" content="noindex, nofollow"> (visual poster pages excluded from index)
+  - ADD: special/special-landing-{en,zh} to sitemap.xml (274 -> 276 entries)
+  - ADD: full head metadata on special/special-landing-{en,zh}: canonical, hreflang (en/zh-CN/x-default reciprocal), description, keywords, author, og:* (11), twitter:* (5), WebPage JSON-LD, theme-color
+  - SAFE: 15 first-edition/专著 source pages unchanged (hash-verified 15/15)
+  - VERIFY: 0 residual "45 day" across site; HTML structure intact; special-landing 200 online
+  - NOTE: poster pages deliberately carry no canonical (noindex; not a duplicate-content target)
+
+2026-10-14 03:13:00
+build: membership-pricing-restore + Paddle-readiness
+  - RESTORE: en/briefing.html membership semantics + #benefits/#how-to-join/#pricing/#unsubscribe blocks
+  - RESTORE: en/launch.html #membership tiers (Public $0 / Founding $99yr / Monthly $15mo)
+  - RESTORE: JSON-LD Product offers ($99/$150/$15) on briefing, launch, member-signup
+  - ADD: en/terms.html section 6 "Paid Memberships, Payment, Refunds and Cancellation" (30-day refund, cancellation, auto-renewal, price changes); sections 7-14 renumbered
+  - ADD: en/privacy.html payment-data collection / purposes / processor-sharing disclosure
+  - REMOVE: all PayPal SDK, client-id, plan IDs and data-checkout wiring (site-wide paypal count = 0)
+  - NOTE: price buttons point to /en/member-signup placeholder pending Paddle checkout links
+  - SAFE: 15 first-edition/专著 source pages unchanged (hash-verified)
+  - VERIFY: tag balance via DOM parser, 161 JSON-LD blocks valid, sections intact
+  - REMOVE: dead Zhubai links (zhubai.love, offline since 2025-03-31) from zh pages; 35 "竹白" mentions and 4 dead CTAs replaced
+  - CHANGE: zh/subscribe|launch|briefing|member-signup -> "国内订阅通道即将开放" + members@ics-studies.org
+  - FIX: zh wording consistency — "会员现已开放/即刻可订" (23 occurrences) -> "即将开放", removing contradiction with the pending domestic channel
+
+  - CHANGE: free-trial wording "45 days during launch period" -> "45 days counted from your signup date" (en/briefing, en/launch, en/newsletter, en/terms s5, en/privacy s2) so a paid tier can open at any time without contradicting the promised 45 days
+
+
+2026-10-13 00:36:00
+build: A2-full-site-hardening + CNY-only-zh + lang-lock + favicon/probe-block
+  - FIX: PayPal JS syntax error (all 6 pages)
+  - FIX: 6 GBK-mojibake archive pages restored from clean twins
+  - FIX: nav opening-tag stripping on 55 pages
+  - FIX: 82 pages with ">>" double-bracket artifact
+  - FIX: AI-assistant script truncation (en + zh)
+  - FIX: css/common.css missing nav styles (navbar rendered unstyled)
+  - FIX: 140+ HTML structural issues across site (all now 0)
+  - FIX: broken internal links (36 -> 0 real)
+  - FIX: "El Nino" mojibake, span/sup/p missing-< fixes
+  - CLEAN: sitemap.xml 251 valid URLs, RSS feeds cleaned
+  - ADD: cn-channel (afdian ¥25/mo) on zh launch/briefing/newsletter
+  - ADD: member-signup zh/en with email + language + order-id fields
+  - CNY-ONLY(zh): removed ALL USD pricing ($99/$150/$15) + PayPal buttons/scripts
+      from zh/launch.html, zh/briefing.html, zh/订阅通讯.html — Chinese pages now
+      offer a single RMB channel (爱发电 ¥25/月, WeChat/Alipay). EN pages keep
+      PayPal/USD unchanged (overseas readers). Also fixed JSON-LD offers
+      (USD->CNY) and 2 malformed JSON-LD headlines.
+  - LANG-LOCK: en/member-signup.html language field was still a 3-option
+      <select> (English/中文/Both) — replaced with a single locked readonly
+      "English edition" field + hidden language_value=en, matching the zh
+      member-signup page. Each page now records exactly one delivery language.
+  - ADD(favicon): generated /favicon.ico (16/32/48) + apple-touch-icon.png
+      (180) + favicon-32.png from favicon.svg; added <link> tags site-wide
+      (274 pages) and extended manifest.json. Fixes /favicon.ico 404s.
+  - ADD(security): _redirects now returns 410 Gone for CMS-probe paths
+      (/xmlrpc.php, /wp-*, /index.php, /include/*, /ucms/*, /apps/*, /plug/*,
+      /order/*, /d/txt/*, /statics/*, /public/*) — kills scanner noise.
+  - verify: JS 0 errors / HTML 0 unclosed / JSON-LD 0 invalid / 0 mojibake
+      / 0 broken links / 0 PayPal leakage into zh pages
+  - CLEAN(2026-10-13): removed 4 unused large images (logo x3 + og-default.png), site 53M->46M
+
+2026-10-13 02:10:00
+build: A2-page-by-page + EN-100%-English + zh-card-removal + dead-link-fix
+  - PAGE-BY-PAGE(zh): per user's on-screen review, three Chinese pages cleaned:
+      * zh/launch.html  : "立即订阅" CTA #membership -> #cn-channel; removed the
+          two long cards (.tiers-grid) under section "07 会员订阅"; trimmed the
+          trailing sentence in that section's lead; ALL 5 remaining #membership
+          refs -> #cn-channel; removed the "免费公开版" entry block; icsScrollToForm()
+          now -> /zh/订阅通讯.html#subscribe.
+      * zh/briefing.html: hero "加入会员" CTA #pricing -> #cn-channel; removed the
+          three-card .plan-grid under "会员与缴费"; 3x #pricing -> #cn-channel;
+          JSON-LD offer url -> #cn-channel.
+      * zh/订阅通讯.html: "立即订阅" CTA -> #cn-channel; trimmed the "不在 Substack
+          收款…" clause; removed the pricing note + two-card .plan-grid; #member
+          -> #cn-channel; /zh/briefing#pricing -> /zh/briefing#cn-channel.
+  - EN-100%-ENGLISH: no Chinese text anywhere on English pages (decoration is
+      allowed only zh->en, never en->zh). Removed Chinese from:
+      * en/launch.html, en/briefing.html, en/newsletter.html, en/member-signup.html
+      * 146 further en/**/*.html : language-switch "中文" -> "ZH"; JSON-LD
+        alternateName Chinese entries; "Xue Zhixin (薛志新)" -> "Xue Zhixin";
+        chapter nav "上一章/下一章" -> Previous/Next; "Contents / 本章目录" -> Contents;
+        "Volume 一/二 Contents" -> Volume 1/2 Contents; HTML-entity-encoded Chinese
+        in the six-volume table (e.g. <em>&#25216;&#26415;...</em>) removed;
+        zh-hrefs percent-encoded; mojibake repaired (© ñ ° £ § × ⚠); CN/EN
+        comparison-table Chinese-first columns dropped; focus index tags
+        (archive.json + feed.xml) translated to English.
+  - FIX(links): 68 extensionless /en/xxx hrefs -> /en/xxx.html; added matching
+      200-rule block in _redirects for legacy/bookmarked extensionless URLs.
+  - verify: ALL 162 en pages render with 0 visible Chinese, 0 JS errors,
+      0 HTML unclosed, 0 invalid JSON-LD, 0 real dead links.
+
+# ---------------------------------------------------------------------------
+# 2026-10-14 : archive noindex 与 sitemap 收敛（Paddle 合规加固）
+# ---------------------------------------------------------------------------
+  - SEO(archive): 65 个归档页统一 <meta name="robots" content="noindex, nofollow">
+      · archive/                              22 页
+      · en/archive/                            5 页
+      · zh/archive/                           10 页
+      · en/daily-commentary-archive/          13 页
+      · zh/daily-commentary-archive/          13 页
+      · en/daily-commentary-archive-old.html   1 页
+      · zh/每日热点评论-archive-old.html         1 页
+      同步 <meta name="googlebot"> 为 noindex, nofollow（21 页原有该标签）。
+      research-archive（en/zh 各 5 页，学术内容）保持 index 不变。
+  - SEO(robots): robots.txt 新增归档段 Disallow
+      /archive/  /en/archive/  /zh/archive/  /en/daily-commentary-archive/
+      /zh/daily-commentary-archive/  /en/daily-commentary-archive-old
+      /*archive-old
+      全局 Content-Signal 策略不变（search=yes, ai-input=yes, ai-train=no）。
+  - SEO(sitemap): sitemap.xml 372 -> 274 条，移除 98 条归档 URL
+      （archive 58 + en/archive 5 + zh/archive 10 + en/daily-commentary-archive 13
+        + zh/daily-commentary-archive 10 + 2 个顶层 archive-old）
+      保留 en/research-archive、zh/research-archive、en/news-archive。
+  - FIX(html): 修复 4 个归档页遗留的未闭合 <meta name="description">／截断
+      <meta name="publisher">（未转义引号导致 DOM 解析吞掉后续 meta 标签）。
+  - verify: 65/65 归档页 DOM 解析确认 noindex；sitemap.xml XML 合法且 loc 唯一；
+      15 个原著正文页（en/first-edition*、zh/专著*）MD5 全部未变（红线保持）。
+
+# ---------------------------------------------------------------------------
+# 2026-10-14 : 付费通道切换至 Gumroad（上线对接）
+# ---------------------------------------------------------------------------
+  - PAY(link): 英文页付费按钮由内页 /en/member-signup 改为 Gumroad 结账页
+      https://icsstudies.gumroad.com/l/membership
+      · en/briefing.html  "Join as a founding member" / "Join at the standard rate"
+                          / "Start monthly"（3 处）
+      · en/launch.html    "Become a founding member" / "Start monthly"（2 处）
+      全部加 target="_blank" rel="noopener"（新标签打开）。
+      「Join the free list」3 处（briefing / launch / newsletter）仍指向
+      /en/member-signup —— 那是免费邮件登记，语义正确，保持不动。
+  - PAY(copy): en/member-signup.html 的付费指引由 "/en/briefing#pricing"
+      改为直接指向 Gumroad 结账页，并明确该页仅用于免费登记。
+  - 未改动（按用户指示）：
+      · 中文 4 页（zh/briefing、zh/launch 等）的 ¥25/月 + 微信支付通道
+        维持「国内订阅通道即将开放」，等小报童审核结果再统一处理。
+      · 英文页 $15/月（flexible monthly）档位卡片保留为占位，
+        待 Gumroad 补建该档后链接即可生效。
+      · 文章正文中涉及的「季度 / 年度」等词（讲财报、评审周期等内容本身）
+        一律不动。
+      · 「three issues per week / 每周三期」作为产品特性描述予以保留，
+        与 Gumroad Bio、产品描述口径一致。
+      · en/terms.html 付款条款使用通用措辞（"third-party payment provider
+        and reseller of record"），未写死平台名，无需改动。
+  - verify: 改动文件 DOM 结构完整；全站 en 页 JSON-LD 全部合法（0 非法）；
+      15 个原著正文页 MD5 全部未变（红线保持）。

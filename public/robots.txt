@@ -31,6 +31,15 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /admin/
 
+# ---- 归档内容：不索引（旧版每日评论、历史版本页）----
+# 对应页面已加 <meta name="robots" content="noindex, nofollow">
+Disallow: /archive/
+Disallow: /en/archive/
+Disallow: /zh/archive/
+Disallow: /en/daily-commentary-archive/
+Disallow: /zh/daily-commentary-archive/
+Disallow: /en/daily-commentary-archive-old
+
 # ---- 非目标 / 纯训练爬虫（保持禁止）----
 User-agent: Amazonbot
 Disallow: /
@@ -71,7 +80,7 @@ Disallow: /
 # ---- 搜索引擎与 AI 搜索爬虫 ----
 # 以下爬虫均继承上方 User-agent: * 的 Allow: / 规则（search=yes, ai-input=yes），
 # 故不再单独 Disallow，允许其抓取全站内容用于搜索引用：
-#   Googlebot / Bingbot / Baiduspider / Sogou / Yandex / SeznamBot
+#   Googlebot / Bingbot / Baiduspider / Sogou web spider / Yandex / SeznamBot
 #   GPTBot (OpenAI) / ChatGPT-User / ClaudeBot / Claude-Web (Anthropic)
 #   PerplexityBot / Google-Extended (Gemini) / CCBot (Common Crawl)
 #   Bytespider (字节) / cohere-ai / Diffbot
@@ -85,5 +94,5 @@ Sitemap: https://ics-studies.org/sitemap.xml
 User-agent: Baiduspider
 Allow: /
 
-User-agent: Sogou
+User-agent: Sogou web spider
 Allow: /

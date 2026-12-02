@@ -2,17 +2,20 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>表观基因组编辑的文明临界点| ICS星际文明学深度研究</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
 <meta name="description" content="以第三代CRISPR表观编辑突破为切入点，对人类物种自我设计权的规范性边界进行星际文明学分析。当人类开始书写自己的遗传记忆，谁有权签下这份跨代契约">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="canonical" href="https://ics-studies.org/zh/research-archive/epigenomic-editing-2026-zh.html">
-<link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/research-archive/epigenomic-editing-2026-zh.html">
-<link rel="alternate" hreflang="en" href="https://ics-studies.org/en/research-archive/epigenomic-editing-2026.html">
-<link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/research-archive/epigenomic-editing-2026.html">
+<link rel="canonical" href="https://ics-studies.org/zh/research-archive/epigenomic-editing-2026-zh">
+    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/research-archive/epigenomic-editing-2026-zh">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/zh/research-archive/epigenomic-editing-2026-zh">
+
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="星际文明学 | ICS">
@@ -355,7 +358,40 @@
         .search-result-title { font-weight: 600; margin-bottom: 0.25rem; }
         .search-result-meta { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
         .search-empty { padding: 1rem; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
-    </style>
+    
+        /* ================================================================
+           Batch 4d - search box and wide table overflow fix.
+           Two measured causes of horizontal overflow on phones:
+           1) .search-input-group is a flex row; a 258px container held a
+              228px input + 16px gap + 92px button = 336px, pushing the page
+              to 402-411px on a 390px screen. It now stacks on narrow screens.
+           2) Tables wrapped in .table-wrapper still grew past their
+              container because of cell padding; padding is reduced and the
+              wrapper is capped at 100% width.
+           ================================================================ */
+        @media (max-width: 760px) {
+            .search-input-group {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .search-input-group .search-input,
+            .search-input-group .search-btn {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .table-wrapper, .table-container, .table-responsive {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .research-table th, .research-table td,
+            .table-wrapper th, .table-wrapper td {
+                padding: 0.6rem 0.75rem;
+            }
+            .filter-group { flex-wrap: wrap; }
+        }
+</style>
 
     <script type="application/ld+json">
 {
@@ -381,7 +417,7 @@
 <!-- 导航栏-->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-    <a href="../首页.html" class="nav-brand">
+    <a href="/zh/" class="nav-brand">
       <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
         <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none"/>
         <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none"/>
@@ -396,19 +432,19 @@
       </div>
     </a>
     <ul class="nav-links">
-      <li><a href="../首页.html" class="nav-link">首页</a></li>
-      <li><a href="../关于星际文明学.html" class="nav-link">关于</a></li>
-      <li><a href="../著作概述.html" class="nav-link">出版物</a></li>
-      <li><a href="../资源.html" class="nav-link">资源</a></li>
-      <li><a href="../焦点（公开版）.html" class="nav-link active">焦点（公开版）</a></li>
-      <li><a href="../人工智能助手.html" class="nav-link">AI助手</a></li>
+      <li><a href="/zh/" class="nav-link">首页</a></li>
+      <li><a href="../关于星际文明学" class="nav-link">关于</a></li>
+      <li><a href="/zh/著作总览" class="nav-link">出版物</a></li>
+      <li><a href="../资源" class="nav-link">资源</a></li>
+      <li><a href="../焦点（公开版）" class="nav-link active">焦点（公开版）</a></li>
+      <li><a href="../人工智能助手" class="nav-link">AI助手</a></li>
     </ul>
     <div class="nav-actions">
       <div class="lang-switch">
         <a class='lang-btn active' href='/zh/research-archive/epigenomic-editing-2026-zh'>中文</a>
         <a class='lang-btn' href='/en/research-archive/epigenomic-editing-2026'>EN</a>
       </div>
-      <a href="../联系我们.html" class="nav-contact">联系我们</a>
+      <a href="../联系我们" class="nav-contact">联系我们</a>
     </div>
   </div>
 </nav>
@@ -616,7 +652,7 @@
           </div>
 
           <div class="content-card">
-            <p>深时分析最关键的落地点在于：T2层级的行动选择，决定了T3和T4层级的可能性边界。表观编辑技术今天在监管灰区的快速扩张，将在二十年内形成既成事实的基础设施与技术路径依赖——届时，任何试图建立更严格跨代安全标准的努力，都将面临"已有大量合法部署案例"这一政治现实的阻力。这正是ICS框架所定义的</strong>"递归自由度的静默压缩"</strong>：没有一个单一决策是决定性的，但每一个小决策都在悄悄收窄走廊的宽度</p>
+            <p>深时分析最关键的落地点在于：T2层级的行动选择，决定了T3和T4层级的可能性边界。表观编辑技术今天在监管灰区的快速扩张，将在二十年内形成既成事实的基础设施与技术路径依赖——届时，任何试图建立更严格跨代安全标准的努力，都将面临"已有大量合法部署案例"这一政治现实的阻力。这正是ICS框架所定义的"递归自由度的静默压缩"：没有一个单一决策是决定性的，但每一个小决策都在悄悄收窄走廊的宽度</p>
           </div>
         </section>
 
@@ -773,9 +809,9 @@
       </div>
       <p class="footer-desc">探索文明研究的前沿，从宇宙治理到跨文明接触，为人类的星际未来提供理论引导</p>
     </div>
-    <div class="footer-col"><h4>学科体系</h4><a href="../关于星际文明学.html">总览</a><a href="../首页.html">核心概念</a><a href="../制度设计.html">研究方法</a></div>
-    <div class="footer-col"><h4>资源</h4><a href="../著作概述.html">学术发表</a><a href="../资源.html">阅读书单</a><a href="../资源.html">术语</a></div>
-    <div class="footer-col"><h4>联系</h4><a href="../联系我们.html">联系我们</a><a href="mailto:members@ics-studies.org">members@ics-studies.org</a><span style="display:block;font-size:0.75rem;color:rgba(255,255,255,0.45);line-height:1.5;margin-top:2px">如点击无反应，请手动复制此地址发送</span><a href="../订阅通讯.html">订阅</a></div>
+    <div class="footer-col"><h4>学科体系</h4><a href="../关于星际文明学">总览</a><a href="/zh/">核心概念</a><a href="../制度设计">研究方法</a></div>
+    <div class="footer-col"><h4>资源</h4><a href="/zh/著作总览">学术发表</a><a href="../资源">阅读书单</a><a href="../资源">术语</a></div>
+    <div class="footer-col"><h4>联系</h4><a href="../联系我们">联系我们</a><a href="mailto:members@ics-studies.org">members@ics-studies.org</a><span style="display:block;font-size:0.75rem;color:rgba(255,255,255,0.45);line-height:1.5;margin-top:2px">如点击无反应，请手动复制此地址发送</span><a href="../订阅通讯">社区</a></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copyright">© 2026 星际文明学 Interstellar Civilization Studies. 保留所有权利</span>
@@ -783,7 +819,7 @@
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.pageYOffset > 0);
@@ -814,41 +850,6 @@ function shareArticle() {
 <!-- ICS 人工智能助手 -->
 <script>window.ICS_AI_CONFIG={endpoint:'https://ics-ai-assistant.franka328162810.workers.dev/chat',lang:'auto'};</script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-/* ICS: 反邮箱混淆兜底（Cloudflare Scrape Shield 不可关闭时的还原脚本） */
-(function(){
-  function decode(h){
-    try{
-      var r='',k=parseInt(h.substr(0,2),16);
-      for(var i=2;i<h.length;i+=2){ r+=String.fromCharCode(parseInt(h.substr(i,2),16)^k); }
-      return r;
-    }catch(e){ return ''; }
-  }
-  function fix(){
-    var els=document.querySelectorAll('[data-cfemail]');
-    for(var i=0;i<els.length;i++){
-      var el=els[i], email=decode(el.getAttribute('data-cfemail'));
-      if(!email) continue;
-      el.textContent=email;
-      el.removeAttribute('data-cfemail');
-      el.classList.remove('__cf_email__');
-      var a=el.closest('a');
-      if(a && (a.getAttribute('href')||'').indexOf('/cdn-cgi/l/email-protection')===0){
-        a.setAttribute('href','mailto:'+email);
-      }
-    }
-    var html=document.body?document.body.innerHTML:'';
-    if(html.indexOf('[email\u00a0protected]')!==-1){
-      document.body.innerHTML=html.split('[email\u00a0protected]').join('members@ics-studies.org');
-    }
-  }
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fix); }
-  else { fix(); }
-  window.addEventListener('load',function(){ setTimeout(fix,300); setTimeout(fix,1200); });
-})();
-</script>
-
-
 <!-- ===== ICS Academic Search Module JS ===== -->
 <script id="ics-search-script">
     (function () {
@@ -858,7 +859,7 @@ function shareArticle() {
             {title:"我们把垃圾扔进了太空，却没有人来清理", category:"太空治理", date:"2026-03-16", url:"/zh/daily-commentary-archive/space-debris-2026-03-16.html", keywords:["太空垃圾","轨道","清理"]},
             {title:"阿尔忒弥斯II号：但谁来决定我们以什么姿态离开？", category:"太空治理", date:"2026-03-26", url:"/zh/daily-commentary-archive/artemis-ii-2026-03-26.html", keywords:["阿尔忒弥斯","月球","火星","可逆性"]},
             {title:"当AI取代同事", category:"伦理", date:"2026-03-27", url:"/zh/daily-commentary-archive/when-ai-replaces-colleagues-2026-03-27.html", keywords:["AI","工作","伦理"]},
-            {title:"禁越红线：文明的绝对极限", category:"伦理", date:"2025-12-01", url:"/zh/forbidden-red-lines.html", keywords:["红线","伦理","极限"]},
+            {title:"禁越红线：文明的绝对极限", category:"伦理", date:"2025-12-01", url:"/zh/禁忌红线.html", keywords:["红线","伦理","极限"]},
             {title:"太空治理分析", category:"太空治理", date:"2026-04-29", url:"/zh/每日热点评论.html", keywords:["SpaceX","IPO","轨道"]},
             {title:"每日热点评论归档", category:"太空治理", date:"2026-05-12", url:"/zh/每日热点评论.html", keywords:["归档","评论","每日"]},
             {title:"深度研究：星际文明学", category:"伦理", date:"2026-04-01", url:"/zh/深度研究.html", keywords:["研究","文明","星际"]}
@@ -896,6 +897,6 @@ function shareArticle() {
 </script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="40d99467-6241-4ab8-88ba-ea11ea023808" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNDBkOTk0NjctNjI0MS00YWI4LTg4YmEtZWExMWVhMDIzODA4IiwiYWNjb3VudF9pZCI6IjY5YTI0ODNkYmNjZmFhOGIxMWUwZjkzMCIsImRlcGxveV9pZCI6IjZhYmRmYWRmOGI5NzM4NDY3MzQ1YTZiYSIsImlzc3VlciI6Im5mc2VydmVyIn0.xdj6oT1RiBrvD02NxfZ3qz-cFAPPUpXoSKbeWGab3uE"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a43b17353e19b8c6',t:'MTc5MDg1Mzc1OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"232b9d8552444a2e8f9dcfe63b091169","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 </body>
 </html>

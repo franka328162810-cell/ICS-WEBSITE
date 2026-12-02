@@ -2,17 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
-    <meta name="theme-color" content="#a78bfa">
+<meta name="theme-color" content="#a78bfa">
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Introduction: Three Puzzles and a Theoretical Preview | Normative Foundations (First Edition) | Interstellar Civilization Studies</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
     <meta name="description"
         content="Volume I of Normative Foundations of Interstellar Civilization is the theoretical cornerstone of the entire four-volume work, systematically constructing a normative theoretical framework oriented toward deep time scales and diverse intelligent agents.">
-    <link rel="canonical" href="https://ics-studies.org/en/first-edition-volume-i.html">
-    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/first-edition-volume-i.html">
-    <link rel="alternate" hreflang="zh-CN" href="https://ics-studies.org/zh/%E8%91%97%E4%BD%9C%E7%AC%AC%E4%B8%80%E5%8D%B7.html">
-    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/first-edition-volume-i.html">
+    <link rel="canonical" href="https://ics-studies.org/en/introduction-three-puzzles">
+    <link rel="alternate" hreflang="en" href="https://ics-studies.org/en/introduction-three-puzzles">
+    <link rel="alternate" hreflang="x-default" href="https://ics-studies.org/en/introduction-three-puzzles">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Interstellar Civilization Studies | ICS">
@@ -30,7 +33,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-
 
     <link rel="stylesheet" href="../css/ics-sizefix.css">
     <link rel="stylesheet" href="../css/ics-en.css">
@@ -303,17 +305,17 @@
             margin: 0 auto;
             -webkit-backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25), 0 2px 8px rgba(6, 182, 212, 0.12);
-            
+
             transition: box-shadow 0.3s, transform 0.3s;
             transform: translateY(0);
-            
+
         }
 
         .hero-intro-card:hover {
             box-shadow: 0 16px 48px rgba(124, 58, 237, 0.35), 0 4px 16px rgba(6, 182, 212, 0.18);
-            
+
             transform: translateY(-12px) scale(1.03);
-            
+
         }
 
         .hero-intro-card p {
@@ -700,8 +702,8 @@
                 grid-template-columns: repeat(2, 1fr);
             }
 }
-    
-        /* ==== 著作正文阅读页 ==== */
+
+        /* ==== Book body reading page ==== */
         .reading-main { max-width: 900px; margin: 0 auto; padding: 8rem 2rem 4rem; }
         .doc-chapter { font-family: var(--font-en-display); font-size: 1.9rem; font-weight: 700;
             letter-spacing: 0.06em; text-transform: uppercase; margin: 3rem 0 1.6rem;
@@ -759,8 +761,8 @@
     </style>
 
 <style id="nav-responsive-patch">
-/* ICS 导航响应式补丁 v5：9 项导航 + Launch + 语言切换在 1024px 以上完整显示 */
-/* 关键：.nav-link 取消左右内边距（原 16px×2 每项，9 项浪费 288px）；Launch 永不隐藏，仅逐档缩尺寸 */
+/* ICS nav responsive patch v5: all 9 nav items + Launch + language switch fit above 1024px */
+/* Key: .nav-link loses horizontal padding (was 16px x 2 per item, 288px wasted across 9 items); Launch is never hidden, only scaled down step by step */
 .navbar { padding: 0; }
 .navbar.scrolled { padding: 0; }
 .nav-container { padding: 1rem 2rem; }
@@ -773,7 +775,7 @@
 .nav-actions { flex-shrink: 0; }
 .nav-brand { flex-shrink: 0; }
 
-/* ── Launch 按钮（第77轮补齐：原为浏览器默认裸链接）── */
+/* ── Launch button (restored in round 77: previously an unstyled default browser link) ── */
 .nav-launch {
   font-family: var(--font-en-display, 'Orbitron', sans-serif);
   font-size: 0.75rem;
@@ -851,7 +853,7 @@
   .lang-btn { padding: 0.22rem 0.34rem; font-size: 0.6rem; }
 }
 
-        /* ==== 著作正文阅读页 ==== */
+        /* ==== Book body reading page ==== */
         .reading-main { max-width: 900px; margin: 0 auto; padding: 8rem 2rem 4rem; }
         .doc-chapter { font-family: var(--font-en-display); font-size: 1.9rem; font-weight: 700;
             letter-spacing: 0.06em; text-transform: uppercase; margin: 3rem 0 1.6rem;
@@ -911,65 +913,133 @@
         integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <style>
         .katex-display { margin: 0; }
+
+        /* ================================================================
+           Batch 4 - mobile overflow fix for math pages.
+           `.katex-display` only set a margin, so long formulas (nowrap inline
+           blocks) stretched .reading-main and, with it, the fixed navbar: on a
+           390px phone the whole page measured 500-1000px wide. Formulas now
+           scroll horizontally inside their own box instead of widening the page.
+           ================================================================ */
+        .katex-display {
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+        }
+        .katex-display > .katex { max-width: none; }
+        @media (max-width: 760px) {
+            .reading-main { max-width: 100%; overflow-x: hidden; }
+            .katex-display { font-size: 0.92em; }
+            .katex-display > .katex { font-size: 0.98em; }
+            .doc-toc, .doc-toc a { white-space: normal; }
+        }
+
         .math-block .katex { font-size: 1.12em; color: #e2e8f0; }
         .math-inline .katex { font-size: 1em; }
         .math-inline { color: #c7d2fe; }
+
         .math-error { color: #f87171; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-    </style>
-</head>
+
+        /* ================================================================
+           Batch 4c - table cell width fix.
+           KaTeX renders every formula as a nowrap inline-block. Inside a
+           <td> that block cannot shrink, so a single long formula forced the
+           whole table (and therefore the page) wider than the screen: 398px
+           and 414px measured against a 390px viewport. Measured comparison of
+           candidate rules showed only one thing actually fixes it - letting
+           table cells break inside a word. The table scroll box below is a
+           second line of defence for tables that are genuinely wide.
+           ================================================================ */
+        th, td { overflow-wrap: anywhere; word-break: break-word; }
+        /* KaTeX's hidden MathML copy carries the raw TeX source; take it out of
+           the width calculation so it cannot inflate a cell either. */
+        .katex-mathml { contain: strict; width: 1px; height: 1px; overflow: hidden; }
+        @media (max-width: 760px) {
+            table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+        }
+</style>
+    <meta name="robots" content="index, follow">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ics-studies.org/en/introduction-three-puzzles.html",
+      "name": "Three Puzzles and a Theoretical Preview",
+      "description": "Volume I of Normative Foundations of Interstellar Civilization is the theoretical cornerstone of the entire four-volume work, systematically constructing a normative theoretical framework oriented toward deep time scales and diverse intelligent agents.",
+      "url": "https://ics-studies.org/en/introduction-three-puzzles.html",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ics-studies.org/#website"
+      },
+      "about": {
+        "@id": "https://ics-studies.org/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ics-studies.org/#person-xuezhixin",
+      "name": "Xue Zhixin"
+    }
+  ]
+}
+    </script></head>
 <body>
 <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a class='nav-brand' href='/en/'>
-                <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
-                    <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
-                    <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
-                    <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
-                    <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
-                        <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
-                            repeatCount="indefinite" />
-                    </circle>
-                </svg>
-                <div class="nav-brand-text">
-                    <span class="nav-title">ICS</span>
-                    <span class="nav-subtitle">Interstellar Civilization Studies</span>
-                </div>
-            </a>
+ <div class="nav-container">
+ <a class='nav-brand' href='/'>
+ <svg class="nav-logo" viewBox="0 0 44 44" fill="none">
+ <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+ <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+ <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+ <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+ <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s"
+ repeatCount="indefinite" />
+ </circle>
+ </svg>
+ <div class="nav-brand-text">
+ <span class="nav-title">ICS</span>
+ <span class="nav-subtitle">Interstellar Civilization Studies</span>
+ </div>
+ </a>
 
-            <ul class="nav-links">
-                <li><a class='nav-link' href='/en/'>Home</a></li>
-                <li><a class='nav-link active' href='/en/about'>About</a></li>
-                <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
-                <li><a class='nav-link' href='/en/resources'>Resources</a></li>
-                <li><a class='nav-link' href='/en/focus-public-edition'>Focus (Public Edition)</a></li>
-                <li><a class='nav-link' href='/en/briefing'>Membership</a></li>
-                <li><a class='nav-link' href='/en/newsletter'>Community</a></li>
+ <ul class="nav-links">
+ <li><a class='nav-link' href='/'>Home</a></li>
+ <li><a class='nav-link active' href='/en/about'>About</a></li>
+ <li><a class='nav-link' href='/en/book-overview'>Publications</a></li>
+ <li><a class='nav-link' href='/en/resources'>Resources</a></li>
+ <li><a class='nav-link' href='/en/focus-public-edition'>Focus (Public Edition)</a></li>
+ <li><a class='nav-link' href='/en/briefing'>Membership</a></li>
+ <li><a class='nav-link' href='/en/newsletter'>Community</a></li>
 
-                <li><a class='nav-link' href='/en/in-depth-research'>Research</a></li>
-                <li><a class='nav-link' href='/en/ai-assistant'>AI Assistant</a></li>
-            </ul>
+ <li><a class='nav-link' href='/en/in-depth-research'>Research</a></li>
+ <li><a class='nav-link' href='/en/ai-assistant'>AI Assistant</a></li>
+ </ul>
 
-            <div class="nav-actions">
-                <button class="nav-search" aria-label="Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.35-4.35"></path>
-                    </svg>
-                </button>
-                <div class="lang-switch">
-                    <a class='lang-btn active' href='/en/first-edition-volume-i'>EN</a>
-                    <a href="../zh/%E7%AC%AC%E4%B8%80%E7%89%88%E7%AC%AC%E4%B8%80%E5%8D%B7.html" class="lang-btn">中文</a>
-                </div>
-                <a class='nav-launch' href='/en/launch'>Launch</a>
-                <a class='nav-contact' href='/en/contact-us'>Contact</a>
-            </div>
-        </div>
-    </nav>
+ <div class="nav-actions">
+ <button class="nav-search" aria-label="Search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <circle cx="11" cy="11" r="8"></circle>
+ <path d="m21 21-4.35-4.35"></path>
+ </svg>
+ </button>
+ <div class="lang-switch">
+ <a class='lang-btn active' href='/en/first-edition-volume-i'>EN</a>
+ <a href="../zh/%E7%AC%AC%E4%B8%80%E7%89%88%E7%AC%AC%E4%B8%80%E5%8D%B7" class="lang-btn">ZH</a>
+ </div>
+ <a class='nav-contact' href='/en/contact-us'>Contact</a>
+ </div>
+ </div>
+ </nav>
 <main class="reading-main">
 <span class="volume-badge">First Edition · Volume I · Theoretical Foundations</span>
 <h1 class="doc-chapter">Three Puzzles and a Theoretical Preview</h1>
 <p class="trans-note">English translation complete &mdash; all 1922 paragraphs across the main text, notes, references, and appendices have been rendered in English. Formulae, tables, and diagrams are language-neutral.</p>
-<div class="doc-toc"><h3>Contents / 本章目录</h3><a href="#sec-1" class="toc-l1">I. The Place of This Chapter in the Work</a><a href="#sec-2" class="toc-l1">II. The Bridging Position of the Introduction</a><a href="#sec-3" class="toc-l1">III. The Core Tasks of This Chapter</a><a href="#sec-4" class="toc-l1">IV. The Deliverables of This Chapter</a><a href="#sec-5" class="toc-l1">V. Reading Advice</a><a href="#sec-6" class="toc-l1">VI. Continuity with Chapter 0</a><a href="#sec-7" class="toc-l1">I. Responding to the "Too Early" Objection</a><a href="#sec-8" class="toc-l1">II. The Convergence of Threefold Pressure</a><a href="#sec-9" class="toc-l1">III. On the Relation between the "Three New Views" and the "Three Old Views"</a><a href="#sec-10" class="toc-l1">IV. The Disciplinary Positioning of "Interstellar Civilization Studies"</a><a href="#sec-11" class="toc-l1">I. Fourfold Distinctiveness</a><a href="#sec-12" class="toc-l1">II. The Boundaries of the Traditional Governance Paradigm</a><a href="#sec-13" class="toc-l1">III. The Necessity of Moving from "Patching" to "Reconstruction"</a><a href="#sec-14" class="toc-l1">I. The Limits of Extensions of Traditional Ethics</a><a href="#sec-15" class="toc-l1">II. The Contribution and Shortcomings of Longtermism</a><a href="#sec-16" class="toc-l1">III. The Lag of Global Governance Frameworks</a><a href="#sec-17" class="toc-l1">IV. The Insights and Gaps of Complexity Science</a><a href="#sec-18" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-19" class="toc-l1">II. The Predicament of Traditional Answers</a><a href="#sec-20" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-21" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-22" class="toc-l1">II. The Limits of Traditional Models of Rational Decision-Making</a><a href="#sec-23" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-24" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-25" class="toc-l1">II. The Limits of Traditional Models of Responsibility Attribution</a><a href="#sec-26" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-27" class="toc-l1">I. The Logical Connections among the Puzzles</a><a href="#sec-28" class="toc-l1">II. The Entangled Structure of the Three Puzzles</a><a href="#sec-29" class="toc-l1">III. The Three New Views as a Unified Response</a><a href="#sec-30" class="toc-l1">I. Preview of the New Cosmology (NC)</a><a href="#sec-31" class="toc-l1">II. Preview of the New View of Life (NL)</a><a href="#sec-32" class="toc-l1">III. Preview of the New View of Cognition (NK)</a><a href="#sec-33" class="toc-l1">IV. The Unity of the Three New Views</a><a href="#sec-34" class="toc-l1">I. The Bridge from the Three New Views to the Normative Principles</a><a href="#sec-35" class="toc-l1">II. The Three Normative Principles</a><a href="#sec-36" class="toc-l1">III. The Integrative Relation among the Three Principles</a><a href="#sec-37" class="toc-l1">IV. Forbidden Red Lines (FRL)</a><a href="#sec-38" class="toc-l1">I. Preview of the Indicator System</a><a href="#sec-39" class="toc-l1">II. Preview of the Institutional Design</a><a href="#sec-40" class="toc-l1">III. Preview of the Protocol Stack</a><a href="#sec-41" class="toc-l1">I. The Overall Picture of the Theoretical Architecture</a><a href="#sec-42" class="toc-l1">II. The Overall Structure of the Chain of Argument</a><a href="#sec-43" class="toc-l1">III. The Permeating Role of the Three New Views</a><a href="#sec-44" class="toc-l1">IV. The Innovations of This Work</a><a href="#sec-45" class="toc-l1">I. The Functional Positioning of Part One (the Three New Views)</a><a href="#sec-46" class="toc-l1">II. The Functional Positioning of Part Two (the Indicator System)</a><a href="#sec-47" class="toc-l1">III. The Functional Positioning of Part Three (the Normative Principles)</a><a href="#sec-48" class="toc-l1">IV. The Functional Positioning of Part Four (Institutional Design)</a><a href="#sec-49" class="toc-l1">V. The Functional Positioning of Part Five (Stress Testing)</a><a href="#sec-50" class="toc-l1">VI. The Functional Positioning of Part Six (Synthesis and Outlook)</a><a href="#sec-51" class="toc-l1">I. Reading Paths for Readers of Different Backgrounds</a><a href="#sec-52" class="toc-l1">II. Theme-Oriented Reading Paths</a><a href="#sec-53" class="toc-l1">III. Reading Aids</a></div>
+<div class="doc-toc"><h3>Contents</h3><a href="#sec-1" class="toc-l1">I. The Place of This Chapter in the Work</a><a href="#sec-2" class="toc-l1">II. The Bridging Position of the Introduction</a><a href="#sec-3" class="toc-l1">III. The Core Tasks of This Chapter</a><a href="#sec-4" class="toc-l1">IV. The Deliverables of This Chapter</a><a href="#sec-5" class="toc-l1">V. Reading Advice</a><a href="#sec-6" class="toc-l1">VI. Continuity with Chapter 0</a><a href="#sec-7" class="toc-l1">I. Responding to the "Too Early" Objection</a><a href="#sec-8" class="toc-l1">II. The Convergence of Threefold Pressure</a><a href="#sec-9" class="toc-l1">III. On the Relation between the "Three New Views" and the "Three Old Views"</a><a href="#sec-10" class="toc-l1">IV. The Disciplinary Positioning of "Interstellar Civilization Studies"</a><a href="#sec-11" class="toc-l1">I. Fourfold Distinctiveness</a><a href="#sec-12" class="toc-l1">II. The Boundaries of the Traditional Governance Paradigm</a><a href="#sec-13" class="toc-l1">III. The Necessity of Moving from "Patching" to "Reconstruction"</a><a href="#sec-14" class="toc-l1">I. The Limits of Extensions of Traditional Ethics</a><a href="#sec-15" class="toc-l1">II. The Contribution and Shortcomings of Longtermism</a><a href="#sec-16" class="toc-l1">III. The Lag of Global Governance Frameworks</a><a href="#sec-17" class="toc-l1">IV. The Insights and Gaps of Complexity Science</a><a href="#sec-18" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-19" class="toc-l1">II. The Predicament of Traditional Answers</a><a href="#sec-20" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-21" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-22" class="toc-l1">II. The Limits of Traditional Models of Rational Decision-Making</a><a href="#sec-23" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-24" class="toc-l1">I. The Formulation of the Puzzle</a><a href="#sec-25" class="toc-l1">II. The Limits of Traditional Models of Responsibility Attribution</a><a href="#sec-26" class="toc-l1">III. The Direction of This Work's Response</a><a href="#sec-27" class="toc-l1">I. The Logical Connections among the Puzzles</a><a href="#sec-28" class="toc-l1">II. The Entangled Structure of the Three Puzzles</a><a href="#sec-29" class="toc-l1">III. The Three New Views as a Unified Response</a><a href="#sec-30" class="toc-l1">I. Preview of the New Cosmology (NC)</a><a href="#sec-31" class="toc-l1">II. Preview of the New View of Life (NL)</a><a href="#sec-32" class="toc-l1">III. Preview of the New View of Cognition (NK)</a><a href="#sec-33" class="toc-l1">IV. The Unity of the Three New Views</a><a href="#sec-34" class="toc-l1">I. The Bridge from the Three New Views to the Normative Principles</a><a href="#sec-35" class="toc-l1">II. The Three Normative Principles</a><a href="#sec-36" class="toc-l1">III. The Integrative Relation among the Three Principles</a><a href="#sec-37" class="toc-l1">IV. Forbidden Red Lines (FRL)</a><a href="#sec-38" class="toc-l1">I. Preview of the Indicator System</a><a href="#sec-39" class="toc-l1">II. Preview of the Institutional Design</a><a href="#sec-40" class="toc-l1">III. Preview of the Protocol Stack</a><a href="#sec-41" class="toc-l1">I. The Overall Picture of the Theoretical Architecture</a><a href="#sec-42" class="toc-l1">II. The Overall Structure of the Chain of Argument</a><a href="#sec-43" class="toc-l1">III. The Permeating Role of the Three New Views</a><a href="#sec-44" class="toc-l1">IV. The Innovations of This Work</a><a href="#sec-45" class="toc-l1">I. The Functional Positioning of Part One (the Three New Views)</a><a href="#sec-46" class="toc-l1">II. The Functional Positioning of Part Two (the Indicator System)</a><a href="#sec-47" class="toc-l1">III. The Functional Positioning of Part Three (the Normative Principles)</a><a href="#sec-48" class="toc-l1">IV. The Functional Positioning of Part Four (Institutional Design)</a><a href="#sec-49" class="toc-l1">V. The Functional Positioning of Part Five (Stress Testing)</a><a href="#sec-50" class="toc-l1">VI. The Functional Positioning of Part Six (Synthesis and Outlook)</a><a href="#sec-51" class="toc-l1">I. Reading Paths for Readers of Different Backgrounds</a><a href="#sec-52" class="toc-l1">II. Theme-Oriented Reading Paths</a><a href="#sec-53" class="toc-l1">III. Reading Aids</a></div>
 <p>Introduction: Three Puzzles and a Theoretical Preview</p>
 <p>Introduction: Three Puzzles and a Theoretical Preview</p>
 <hr class="doc-hr">
@@ -979,22 +1049,22 @@
 <p>The Introduction is the "unfolding of the problem" and the "theoretical preview" chapter of the whole work. It follows Chapter 0 (methodological commitments) and precedes Part One (the Three New Views). It serves as the bridge from the "meta-level" to the "substantive level": Chapter 0 establishes how this work is to be read, while the Introduction unfolds what problems this work is to solve and the basic outline of the answers.</p>
 <h3 id="sec-2" class="doc-sec">II. The Bridging Position of the Introduction</h3>
 <p>———————————————————————————————————————</p>
-<pre class="ascii-diagram">│  │         │      Chapter 0: Meta-Protocol    │                  │   │
-│  │         │   (how to read this work)        │                  │   │
-│  │         └──────────────┬──────────────┘                  │   │
-│  │                        │                                  │   │
-│  │                        ▼                                  │   │
-│  │         ┌─────────────────────────────┐                  │   │
-│  │         │      Introduction: Problems and Preview │  ← current position │   │
-│  │         │   (what to solve, how to solve it) │             │   │
-│  │         └──────────────┬──────────────┘                  │   │
-│  │                        │                                  │   │
-│  │                        ▼                                  │   │
-│  │         ┌─────────────────────────────┐                  │   │
-│  │         │    Part One: The Three New Views │              │   │
-│  │         │   (onto-epistemic foundation) │                 │   │
-│  │         └─────────────────────────────┘                  │   │
-│  └─────────────────────────────────────────────────────────┘   │</pre>
+<pre class="ascii-diagram">│ │ │ Chapter 0: Meta-Protocol │ │ │
+│ │ │ (how to read this work) │ │ │
+│ │ └──────────────┬──────────────┘ │ │
+│ │ │ │ │
+│ │ ▼ │ │
+│ │ ┌─────────────────────────────┐ │ │
+│ │ │ Introduction: Problems and Preview │ ← current position │ │
+│ │ │ (what to solve, how to solve it) │ │ │
+│ │ └──────────────┬──────────────┘ │ │
+│ │ │ │ │
+│ │ ▼ │ │
+│ │ ┌─────────────────────────────┐ │ │
+│ │ │ Part One: The Three New Views │ │ │
+│ │ │ (onto-epistemic foundation) │ │ │
+│ │ └─────────────────────────────┘ │ │
+│ └─────────────────────────────────────────────────────────┘ │</pre>
 <h3 id="sec-3" class="doc-sec">III. The Core Tasks of This Chapter</h3>
 <p>This chapter undertakes four core tasks:</p>
 <p>Task 1: Diagnosis of the challenge. To articulate the distinctive challenges facing the governance of interstellar civilization and to argue why existing frameworks are inadequate to meet them.</p>
@@ -1386,24 +1456,24 @@
 <h3 id="sec-28" class="doc-sec">II. The Entangled Structure of the Three Puzzles</h3>
 <p>The three puzzles form a mutually entangled structure:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│                The entangled structure of the three puzzles      │
+│ The entangled structure of the three puzzles │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│                Puzzle One: The grounding of normativity          │
-│                Where does the "ought" come from?                 │
-│                           ↑↓                                    │
-│              ┌────────────┴────────────┐                       │
-│              │   defines goal / enables │                      │
-│              ↓                         ↓                        │
-│    Puzzle Two: Rationality under deep uncertainty ←────→ Puzzle Three: Long-range responsibility │
-│    How to act rationally?        enables/constrains     How is responsibility attributed? │
-│                                                                 │
-│    【Entanglement effect】                                       │
-│    - Without solving the normative problem, the goal of rationality cannot be defined │
-│    - Without solving the problem of rationality, responsibility cannot be borne │
-│    - Without solving the problem of responsibility, the content of normativity cannot be determined │
-│    - The three problems must be solved together; partial solutions are unstable │
-│                                                                 │
+│ │
+│ Puzzle One: The grounding of normativity │
+│ Where does the "ought" come from? │
+│ ↑↓ │
+│ ┌────────────┴────────────┐ │
+│ │ defines goal / enables │ │
+│ ↓ ↓ │
+│ Puzzle Two: Rationality under deep uncertainty ←────→ Puzzle Three: Long-range responsibility │
+│ How to act rationally? enables/constrains How is responsibility attributed? │
+│ │
+│ [Entanglement effect] │
+│ - Without solving the normative problem, the goal of rationality cannot be defined │
+│ - Without solving the problem of rationality, responsibility cannot be borne │
+│ - Without solving the problem of responsibility, the content of normativity cannot be determined │
+│ - The three problems must be solved together; partial solutions are unstable │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Proposition D.19 (The Entanglement of the Three Puzzles)</p>
 <p>The three puzzles (the cosmic grounding of normativity, rationality under deep uncertainty, the attribution of long-range responsibility) are mutually entangled. Any attempt to solve one of them in isolation will be incomplete, because the solution of each puzzle depends on the solution of the others. What is needed is a unified framework capable of responding to all three at once.</p>
@@ -1416,34 +1486,34 @@
 <div class="table-wrap"><table><thead><tr><th>Puzzle</th><th>Core question</th><th>Response of the Three New Views</th><th>Mechanism of response</th></tr></thead><tbody><tr><td>Puzzle One</td><td>Where does normativity come from?</td><td>Normativity arises from the persistence conditions of negentropic organization</td><td>NC (participatory cosmos) + NL (negentropic persistence) + BP-1 (rationality of persistence)</td></tr><tr><td>Puzzle Two</td><td>How to be rational under deep uncertainty?</td><td>The standard of rationality is preservation of the space of possibilities</td><td>NK (participatory cognition) + the RFD indicator</td></tr><tr><td>Puzzle Three</td><td>How is long-range responsibility attributed?</td><td>Responsibility is a dynamic vector proportional to capacity and influence</td><td>NL (graded agency) + the CRV indicator</td></tr></tbody></table></div>
 <p>The logical structure of the unified response:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│            The structure of the unified response of the Three New Views │
+│ The structure of the unified response of the Three New Views │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  Layer L₀: Physical constraints                                  │
-│  ├─ The second law of thermodynamics (entropy increase)          │
-│  ├─ Constraints of information theory                            │
-│  └─ Complexity science                                            │
-│           │                                                     │
-│           ▼ explains                                             │
-│  Layer L₁: The Three New Views                                   │
-│  ├─ NC: the relational, processual, participatory cosmos         │
-│  ├─ NL: cross-substrate life, negentropic persistence, graded agency │
-│  └─ NK: participatory cognition, social knowledge, epistemic humility │
-│           │                                                     │
-│           ▼ bridge principles                                     │
-│  Layer L₂: Normative principles                                  │
-│  ├─ PRF: the Recursive Freedom Principle ← responds to Puzzle Two │
-│  ├─ PNR: the Negentropy Responsibility Principle ← responds to Puzzle Three │
-│  └─ PR: the Reversibility Principle ← responds to Puzzles One, Two and Three │
-│           │                                                     │
-│           ▼ institutionalization                                  │
-│  Layer L₃: Institutional design                                  │
-│  └─ Multi-agent adjudication chamber, cosmic-level IRB, intergenerational trust, etc. │
-│           │                                                     │
-│           ▼ operationalization                                    │
-│  Layer L₄: Operating procedures                                  │
-│  └─ Indicator systems (UCS, RFD, CRV, etc.), protocols, procedures │
-│                                                                 │
+│ │
+│ Layer L₀: Physical constraints │
+│ ├─ The second law of thermodynamics (entropy increase) │
+│ ├─ Constraints of information theory │
+│ └─ Complexity science │
+│ │ │
+│ ▼ explains │
+│ Layer L₁: The Three New Views │
+│ ├─ NC: the relational, processual, participatory cosmos │
+│ ├─ NL: cross-substrate life, negentropic persistence, graded agency │
+│ └─ NK: participatory cognition, social knowledge, epistemic humility │
+│ │ │
+│ ▼ bridge principles │
+│ Layer L₂: Normative principles │
+│ ├─ PRF: the Recursive Freedom Principle ← responds to Puzzle Two │
+│ ├─ PNR: the Negentropy Responsibility Principle ← responds to Puzzle Three │
+│ └─ PR: the Reversibility Principle ← responds to Puzzles One, Two and Three │
+│ │ │
+│ ▼ institutionalization │
+│ Layer L₃: Institutional design │
+│ └─ Multi-agent adjudication chamber, cosmic-level IRB, intergenerational trust, etc. │
+│ │ │
+│ ▼ operationalization │
+│ Layer L₄: Operating procedures │
+│ └─ Indicator systems (UCS, RFD, CRV, etc.), protocols, procedures │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Proposition D.20 (The Unity of the Three New Views)</p>
 <p>The Three New Views (NC, NL, NK) are not three independent theories but three dimensions of a single unified framework. Together they provide the ontological, biological and epistemological foundations needed to respond to the three puzzles. This unity enables this work to avoid the one-sidedness of traditional approaches.</p>
@@ -1498,32 +1568,32 @@
 <h3 id="sec-33" class="doc-sec">IV. The Unity of the Three New Views</h3>
 <p>The Three New Views are not three independent theories but three dimensions of a single unified framework:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│              The unified structure of the Three New Views        │
+│ The unified structure of the Three New Views │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│                    ┌─────────────────┐                          │
-│                    │  The unity of the Three New Views │        │
-│                    └────────┬────────┘                          │
-│                             │                                   │
-│              ┌──────────────┼──────────────┐                    │
-│              │              │              │                    │
-│              ▼              ▼              ▼                    │
-│     ┌─────────────┐ ┌─────────────┐ ┌─────────────┐            │
-│     │ New Cosmology NC │ │ New View of Life NL │ │ New View of Cognition NK │            │
-│     │ (ontology)  │ │ (view of life) │ │ (epistemology) │          │
-│     └──────┬──────┘ └──────┬──────┘ └──────┬──────┘            │
-│            │              │              │                      │
-│            └──────────────┼──────────────┘                      │
-│                           │                                     │
-│                           ▼                                     │
-│              ┌─────────────────────────┐                        │
-│              │  Common core themes       │                        │
-│              │  - relationality over entity-hood │                  │
-│              │  - processuality over state-hood  │                  │
-│              │  - participation over observation │                  │
-│              │  - gradation over binarity        │                  │
-│              └─────────────────────────┘                        │
-│                                                                 │
+│ │
+│ ┌─────────────────┐ │
+│ │ The unity of the Three New Views │ │
+│ └────────┬────────┘ │
+│ │ │
+│ ┌──────────────┼──────────────┐ │
+│ │ │ │ │
+│ ▼ ▼ ▼ │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │
+│ │ New Cosmology NC │ │ New View of Life NL │ │ New View of Cognition NK │ │
+│ │ (ontology) │ │ (view of life) │ │ (epistemology) │ │
+│ └──────┬──────┘ └──────┬──────┘ └──────┬──────┘ │
+│ │ │ │ │
+│ └──────────────┼──────────────┘ │
+│ │ │
+│ ▼ │
+│ ┌─────────────────────────┐ │
+│ │ Common core themes │ │
+│ │ - relationality over entity-hood │ │
+│ │ - processuality over state-hood │ │
+│ │ - participation over observation │ │
+│ │ - gradation over binarity │ │
+│ └─────────────────────────┘ │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Proposition D.21 (The Intrinsic Unity of the Three New Views)</p>
 <p>The Three New Views (NC, NL, NK) share four core themes: relationality over entity-hood, processuality over state-hood, participation over observation, and gradation over binarity. These four themes find different expressions at the three levels of ontology (NC), the view of life (NL) and epistemology (NK), but they are different dimensions of one and the same unified framework.</p>
@@ -1563,37 +1633,37 @@
 <h3 id="sec-36" class="doc-sec">III. The Integrative Relation among the Three Principles</h3>
 <p>The three normative principles are not independent of one another but mutually supportive and mutually constraining:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│              The integrative relation of the three principles    │
+│ The integrative relation of the three principles │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│                    ┌─────────────────┐                          │
-│                    │ Recursive Freedom Principle │             │
-│                    │     (PRF)       │                          │
-│                    │ Preserve the space of possibilities │        │
-│                    └────────┬────────┘                          │
-│                             │                                   │
-│              ┌──────────────┼──────────────┐                    │
-│              │              │              │                    │
-│              ▼              │              ▼                    │
-│     ┌─────────────┐         │     ┌─────────────┐              │
-│     │ Negentropy Responsibility Principle │←────────┼────→│ Reversibility Principle │              │
-│     │    (PNR)    │         │     │    (PR)     │              │
-│     │ Maintain negentropic organization │         │     │ Prefer reversible action │              │
-│     └─────────────┘         │     └─────────────┘              │
-│                             │                                   │
-│                             ▼                                   │
-│              ┌─────────────────────────┐                        │
-│              │   Integrative effect      │                        │
-│              │  PRF provides the goal (preserve the space) │      │
-│              │  PNR provides the constraint (maintain negentropy) │
-│              │  PR provides the strategy (prefer reversibility) │
-│              └─────────────────────────┘                        │
-│                                                                 │
-│  【Priority rules】                                              │
-│  When the three principles conflict, the following priority applies: │
-│  1. Forbidden red lines (absolute constraints) &gt; 2. PRF &gt; 3. PNR │
-│  PR serves as the tie-breaker under otherwise equal conditions   │
-│                                                                 │
+│ │
+│ ┌─────────────────┐ │
+│ │ Recursive Freedom Principle │ │
+│ │ (PRF) │ │
+│ │ Preserve the space of possibilities │ │
+│ └────────┬────────┘ │
+│ │ │
+│ ┌──────────────┼──────────────┐ │
+│ │ │ │ │
+│ ▼ │ ▼ │
+│ ┌─────────────┐ │ ┌─────────────┐ │
+│ │ Negentropy Responsibility Principle │←────────┼────→│ Reversibility Principle │ │
+│ │ (PNR) │ │ │ (PR) │ │
+│ │ Maintain negentropic organization │ │ │ Prefer reversible action │ │
+│ └─────────────┘ │ └─────────────┘ │
+│ │ │
+│ ▼ │
+│ ┌─────────────────────────┐ │
+│ │ Integrative effect │ │
+│ │ PRF provides the goal (preserve the space) │ │
+│ │ PNR provides the constraint (maintain negentropy) │
+│ │ PR provides the strategy (prefer reversibility) │
+│ └─────────────────────────┘ │
+│ │
+│ [Priority rules] │
+│ When the three principles conflict, the following priority applies: │
+│ 1. Forbidden red lines (absolute constraints) &gt; 2. PRF &gt; 3. PNR │
+│ PR serves as the tie-breaker under otherwise equal conditions │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Proposition D.22 (The Complementarity of the Three Principles)</p>
 <p>The Principle of Recursive Freedom (PRF), the Principle of Negentropy Responsibility (PNR) and the Principle of Reversibility (PR) are complementary. PRF provides the core criterion for evaluating action (preserve the space of possibilities), PNR provides the basis of responsibility attribution (maintain negentropic organization), and PR provides the decision strategy under deep uncertainty (prefer reversible action). Together they constitute the normative core of cosmic responsibility ethics.</p>
@@ -1615,36 +1685,36 @@
 <div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Full English name</th><th>Abbrev.</th><th>Function</th><th>Corresponding principle</th></tr></thead><tbody><tr><td>Universal Consciousness Scale</td><td>Universal Consciousness Scale</td><td>UCS</td><td>Assesses the degree of agency</td><td>NL-3</td></tr><tr><td>Recursive Freedom Degree</td><td>Recursive Freedom Degree</td><td>RFD</td><td>Assesses the effect of an action on the space of possibilities</td><td>PRF</td></tr><tr><td>Commitment Reversibility Verifiability</td><td>Commitment Reversibility Verifiability</td><td>CRV</td><td>A framework for the verifiability of commitments</td><td>PNR</td></tr><tr><td>Civilization Development Index</td><td>Civilization Development Index</td><td>CDI</td><td>Assesses the level of development of a civilization</td><td>Composite</td></tr><tr><td>Memetic Biosafety Level</td><td>Memetic Biosafety Level</td><td>MBCL</td><td>Assesses the risk level of information/memes</td><td>PR</td></tr><tr><td>Cosmic-Scale Impact Assessment</td><td>Cosmic-Scale Impact Assessment</td><td>CSIA</td><td>Integrated assessment of major actions</td><td>Composite</td></tr></tbody></table></div>
 <p>The layered structure of the indicator system:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│            The layered structure of the indicator system         │
+│ The layered structure of the indicator system │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  Tier One: Agency indicators                                     │
-│  └─ UCS (Universal Consciousness Scale)                          │
-│      ├─ Degree of information integration (Φ)                    │
-│      ├─ Degree of temporal integration                           │
-│      ├─ Complexity of the self-model                             │
-│      ├─ Capacity for environmental modelling                     │
-│      └─ Metacognitive capacity                                   │
-│                                                                 │
-│  Tier Two: Action-assessment indicators                          │
-│  ├─ RFD (Recursive Freedom Degree)                               │
-│  │   └─ Rate of change of the space of possibilities            │
-│  ├─ CRV (Commitment Reversibility Verifiability)                 │
-│  │   ├─ Observability                                            │
-│  │   ├─ Reversibility                                            │
-│  │   └─ Verifiability                                            │
-│  └─ CSIA (Cosmic-Scale Impact Assessment)                        │
-│      └─ Degree of impact on other species                        │
-│                                                                 │
-│  Tier Three: System-assessment indicators                        │
-│  ├─ CDI (Civilization Development Index)                         │
-│  │   ├─ Efficiency of energy use                                 │
-│  │   ├─ Information-processing capacity                          │
-│  │   ├─ Capacity to maintain complexity                          │
-│  │   └─ Sustainability                                           │
-│  └─ MBCL (Memetic Biosafety Level)                               │
-│      └─ Risk level of information/memes                          │
-│                                                                 │
+│ │
+│ Tier One: Agency indicators │
+│ └─ UCS (Universal Consciousness Scale) │
+│ ├─ Degree of information integration (Φ) │
+│ ├─ Degree of temporal integration │
+│ ├─ Complexity of the self-model │
+│ ├─ Capacity for environmental modelling │
+│ └─ Metacognitive capacity │
+│ │
+│ Tier Two: Action-assessment indicators │
+│ ├─ RFD (Recursive Freedom Degree) │
+│ │ └─ Rate of change of the space of possibilities │
+│ ├─ CRV (Commitment Reversibility Verifiability) │
+│ │ ├─ Observability │
+│ │ ├─ Reversibility │
+│ │ └─ Verifiability │
+│ └─ CSIA (Cosmic-Scale Impact Assessment) │
+│ └─ Degree of impact on other species │
+│ │
+│ Tier Three: System-assessment indicators │
+│ ├─ CDI (Civilization Development Index) │
+│ │ ├─ Efficiency of energy use │
+│ │ ├─ Information-processing capacity │
+│ │ ├─ Capacity to maintain complexity │
+│ │ └─ Sustainability │
+│ └─ MBCL (Memetic Biosafety Level) │
+│ └─ Risk level of information/memes │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Boundaries of use of the indicator system (reiterating the declaration of Chapter 0):</p>
 <div class="table-wrap"><table><thead><tr><th>Permitted uses</th><th>Forbidden uses</th></tr></thead><tbody><tr><td>Academic research and discussion</td><td>Mandatory assessment and ranking</td></tr><tr><td>Thought experiments and simulation</td><td>Direct basis of legal adjudication</td></tr><tr><td>Reference in policy discussion</td><td>Sole basis of resource allocation</td></tr><tr><td>Self-assessment and reflection</td><td>Discriminatory use</td></tr></tbody></table></div>
@@ -1659,49 +1729,49 @@
 <p>Definition D.19 (Protocol Stack)</p>
 <p>A protocol stack is a layered way of organizing theory, borrowed from the TCP/IP protocol stack of computer networks. Each layer builds on the layer below, provides services to the layer above, and hides the implementation details of its own layer.</p>
 <p>The protocol-stack structure of this work:</p>
-<pre class="ascii-diagram">┌─────────────────────────────────────────────────────────┐   │
-│  │  Layer L₄: Operation Protocol Layer                     │   │
-│  │  Content: indicator calculation, assessment procedures, operating guides │   │
-│  │  Function: translate institutional design into executable operations │   │
-│  │  Examples: the UCS calculation manual, the CSIA assessment procedure │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              ↑                                  │
-│                    operationalization                           │
-│                              │                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Layer L₃: Institutional Design Layer                   │   │
-│  │  Content: governance bodies, decision procedures, dispute-resolution mechanisms │   │
-│  │  Function: translate normative principles into institutional arrangements │   │
-│  │  Examples: multi-agent adjudication chamber, cosmic-level IRB, intergenerational trust │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              ↑                                  │
-│                    institutionalization                          │
-│                              │                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Layer L₂: Normative Principles Layer                   │   │
-│  │  Content: Recursive Freedom Principle, Negentropy Responsibility Principle, Reversibility Principle │   │
-│  │  Function: provide normative criteria for evaluating action │   │
-│  │  Examples: PRF, PNR, PR, FRL                             │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              ↑                                  │
-│                    bridge principles                            │
-│                              │                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Layer L₁: Onto-Epistemological Layer                   │   │
-│  │  Content: the New Cosmology, the New View of Life, the New View of Cognition │   │
-│  │  Function: provide the basic framework for understanding the world │   │
-│  │  Examples: NC-1 to NC-3, NL-1 to NL-3, NK-1 to NK-4      │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              ↑                                  │
-│                    explanation                                  │
-│                              │                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Layer L₀: Physical Constraints Layer                   │   │
-│  │  Content: laws of thermodynamics, constraints of information theory, complexity science │   │
-│  │  Function: provide inviolable physical boundary conditions │   │
-│  │  Examples: the law of entropy increase, the light-speed limit, computational complexity │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
+<pre class="ascii-diagram">┌─────────────────────────────────────────────────────────┐ │
+│ │ Layer L₄: Operation Protocol Layer │ │
+│ │ Content: indicator calculation, assessment procedures, operating guides │ │
+│ │ Function: translate institutional design into executable operations │ │
+│ │ Examples: the UCS calculation manual, the CSIA assessment procedure │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ ↑ │
+│ operationalization │
+│ │ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Layer L₃: Institutional Design Layer │ │
+│ │ Content: governance bodies, decision procedures, dispute-resolution mechanisms │ │
+│ │ Function: translate normative principles into institutional arrangements │ │
+│ │ Examples: multi-agent adjudication chamber, cosmic-level IRB, intergenerational trust │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ ↑ │
+│ institutionalization │
+│ │ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Layer L₂: Normative Principles Layer │ │
+│ │ Content: Recursive Freedom Principle, Negentropy Responsibility Principle, Reversibility Principle │ │
+│ │ Function: provide normative criteria for evaluating action │ │
+│ │ Examples: PRF, PNR, PR, FRL │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ ↑ │
+│ bridge principles │
+│ │ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Layer L₁: Onto-Epistemological Layer │ │
+│ │ Content: the New Cosmology, the New View of Life, the New View of Cognition │ │
+│ │ Function: provide the basic framework for understanding the world │ │
+│ │ Examples: NC-1 to NC-3, NL-1 to NL-3, NK-1 to NK-4 │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ ↑ │
+│ explanation │
+│ │ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Layer L₀: Physical Constraints Layer │ │
+│ │ Content: laws of thermodynamics, constraints of information theory, complexity science │ │
+│ │ Function: provide inviolable physical boundary conditions │ │
+│ │ Examples: the law of entropy increase, the light-speed limit, computational complexity │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Design principles of the protocol stack:</p>
 <div class="table-wrap"><table><thead><tr><th>Principle</th><th>Content</th><th>Function</th></tr></thead><tbody><tr><td>Layer independence</td><td>Each layer has independent functions and interfaces</td><td>Facilitates layer-by-layer revision</td></tr><tr><td>Downward dependence</td><td>Upper layers depend on lower layers, not vice versa</td><td>Ensures the stability of the foundation</td></tr><tr><td>Clear interfaces</td><td>Interfaces between layers are clearly defined</td><td>Facilitates understanding and modification</td></tr><tr><td>Replaceability</td><td>The content of a layer can be replaced without affecting other layers</td><td>Increases flexibility</td></tr></tbody></table></div>
@@ -1716,61 +1786,61 @@
 <h3 id="sec-41" class="doc-sec">I. The Overall Picture of the Theoretical Architecture</h3>
 <p>The theoretical architecture of this work can be summarized in the following picture:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│            The overall theoretical architecture of this work     │
+│ The overall theoretical architecture of this work │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  【Problem layer】                                               │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  The three core puzzles                                  │   │
-│  │  ├─ Puzzle One: The cosmic grounding of normativity      │   │
-│  │  ├─ Puzzle Two: Rationality under deep uncertainty       │   │
-│  │  └─ Puzzle Three: The attribution of long-range responsibility │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              │                                  │
-│                              ▼                                  │
-│  【Foundation layer】                                            │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  The Three New Views (Layer L₁)                          │   │
-│  │  ├─ New Cosmology (NC): relationality, processuality, participation │   │
-│  │  ├─ New View of Life (NL): cross-substrate, negentropic persistence, gradation │   │
-│  │  └─ New View of Cognition (NK): participatory, social, negotiable │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              │                                  │
-│                    bridge principles                            │
-│                              │                                  │
-│                              ▼                                  │
-│  【Normative layer】                                             │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Normative principles (Layer L₂)                         │   │
-│  │  ├─ Recursive Freedom Principle (PRF): preserve the space of possibilities │   │
-│  │  ├─ Negentropy Responsibility Principle (PNR): maintain negentropic organization │   │
-│  │  ├─ Reversibility Principle (PR): prefer reversible action │   │
-│  │  └─ Forbidden Red Lines (FRL): absolute boundaries       │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              │                                  │
-│                    institutionalization                          │
-│                              │                                  │
-│                              ▼                                  │
-│  【Institutional layer】                                         │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Institutional design (Layer L₃)                         │   │
-│  │  ├─ Multi-agent adjudication chamber                     │   │
-│  │  ├─ Cosmic-level IRB                                     │   │
-│  │  ├─ Intergenerational trust                              │   │
-│  │  └─ Other institutional prototypes                       │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                              │                                  │
-│                    operationalization                           │
-│                              │                                  │
-│                              ▼                                  │
-│  【Operational layer】                                           │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Operating procedures (Layer L₄)                         │   │
-│  │  ├─ Indicator systems (UCS, RFD, CRV, CDI, MBCL, CSIA)   │   │
-│  │  ├─ Assessment procedures                                │   │
-│  │  └─ Operating guides                                     │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
+│ │
+│ [Problem layer] │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ The three core puzzles │ │
+│ │ ├─ Puzzle One: The cosmic grounding of normativity │ │
+│ │ ├─ Puzzle Two: Rationality under deep uncertainty │ │
+│ │ └─ Puzzle Three: The attribution of long-range responsibility │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │ │
+│ ▼ │
+│ [Foundation layer] │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ The Three New Views (Layer L₁) │ │
+│ │ ├─ New Cosmology (NC): relationality, processuality, participation │ │
+│ │ ├─ New View of Life (NL): cross-substrate, negentropic persistence, gradation │ │
+│ │ └─ New View of Cognition (NK): participatory, social, negotiable │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │ │
+│ bridge principles │
+│ │ │
+│ ▼ │
+│ [Normative layer] │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Normative principles (Layer L₂) │ │
+│ │ ├─ Recursive Freedom Principle (PRF): preserve the space of possibilities │ │
+│ │ ├─ Negentropy Responsibility Principle (PNR): maintain negentropic organization │ │
+│ │ ├─ Reversibility Principle (PR): prefer reversible action │ │
+│ │ └─ Forbidden Red Lines (FRL): absolute boundaries │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │ │
+│ institutionalization │
+│ │ │
+│ ▼ │
+│ [Institutional layer] │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Institutional design (Layer L₃) │ │
+│ │ ├─ Multi-agent adjudication chamber │ │
+│ │ ├─ Cosmic-level IRB │ │
+│ │ ├─ Intergenerational trust │ │
+│ │ └─ Other institutional prototypes │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │ │
+│ operationalization │
+│ │ │
+│ ▼ │
+│ [Operational layer] │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Operating procedures (Layer L₄) │ │
+│ │ ├─ Indicator systems (UCS, RFD, CRV, CDI, MBCL, CSIA) │ │
+│ │ ├─ Assessment procedures │ │
+│ │ └─ Operating guides │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <h3 id="sec-42" class="doc-sec">II. The Overall Structure of the Chain of Argument</h3>
 <p>The argument of this work follows this overall structure:</p>
@@ -1816,60 +1886,60 @@
 <div class="table-wrap"><table><thead><tr><th>Volume</th><th>Title</th><th>Range of chapters</th><th>Core function</th></tr></thead><tbody><tr><td>Volume I</td><td>Foundations and Principles</td><td>Chapters 0-15</td><td>Establish the theoretical foundation and the normative principles</td></tr><tr><td>Volume II</td><td>Institutions and Operations</td><td>Chapters 16-25</td><td>Develop institutional design and the operational framework</td></tr><tr><td>Volume III</td><td>Testing and Application</td><td>Chapters 26-30</td><td>Conduct stress testing and case application</td></tr><tr><td>Volume IV</td><td>Synthesis and Outlook</td><td>Chapters 31-35</td><td>Integrated assessment and future outlook</td></tr></tbody></table></div>
 <p>The detailed structure of each volume:</p>
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│              The detailed structure of the four volumes          │
+│ The detailed structure of the four volumes │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  【Volume I: Foundations and Principles】                        │
-│  ├─ Chapter 0: Methodological Commitments and Boundary Declarations │
-│  ├─ Introduction: Three Puzzles and a Theoretical Preview       │
-│  ├─ Part One: The Three New Views (Chapters 1-5)                 │
-│  │   ├─ Chapter 1: The New Cosmology                             │
-│  │   ├─ Chapter 2: The New View of Life                          │
-│  │   ├─ Chapter 3: The New View of Cognition                     │
-│  │   ├─ Chapter 4: The Unity of the Three Views                  │
-│  │   └─ Chapter 5: The Bridge from Description to Norm           │
-│  ├─ Part Two: The Indicator System (Chapters 6-10)               │
-│  │   ├─ Chapter 6: General Introduction to the Indicator System  │
-│  │   ├─ Chapter 7: UCS (Universal Consciousness Scale)           │
-│  │   ├─ Chapter 8: RFD and CRV                                   │
-│  │   ├─ Chapter 9: CDI, MBCL and CSIA                            │
-│  │   └─ Chapter 10: Integration of the Indicator System          │
-│  └─ Part Three: The Normative Principles (Chapters 11-15)        │
-│      ├─ Chapter 11: The Recursive Freedom Principle              │
-│      ├─ Chapter 12: The Negentropy Responsibility Principle      │
-│      ├─ Chapter 13: The Reversibility Principle                  │
-│      ├─ Chapter 14: Integration of the Three Principles          │
-│      └─ Chapter 15: Dialogue with Existing Ethical Theories      │
-│                                                                 │
-│  【Volume II: Institutions and Operations】                      │
-│  └─ Part Four: Institutional Design (Chapters 16-25)             │
-│      ├─ Chapter 16: General Introduction to Institutional Design │
-│      ├─ Chapter 17: The Protocol-Stack Architecture              │
-│      ├─ Chapter 18: The Multi-Agent Adjudication Chamber         │
-│      ├─ Chapter 19: The Cosmic-Level IRB                         │
-│      ├─ Chapter 20: Intergenerational Trust and Intergenerational Governance │
-│      ├─ Chapter 21: Management of Negentropic Resources          │
-│      ├─ Chapter 22: Information Governance and MBCL              │
-│      ├─ Chapter 23: First-Contact Protocols                      │
-│      ├─ Chapter 24: Dispute-Resolution Mechanisms                │
-│      └─ Chapter 25: Institutional Evolution and Revision         │
-│                                                                 │
-│  【Volume III: Testing and Application】                         │
-│  └─ Part Five: Stress Testing (Chapters 26-30)                   │
-│      ├─ Chapter 26: Methodology of Stress Testing                │
-│      ├─ Chapter 27: The AGI Scenario Test                        │
-│      ├─ Chapter 28: The First-Contact Scenario Test              │
-│      ├─ Chapter 29: The Ecological-Crisis Scenario Test          │
-│      └─ Chapter 30: The Intergenerational-Conflict Scenario Test │
-│                                                                 │
-│  【Volume IV: Synthesis and Outlook】                            │
-│  └─ Part Six: Synthesis and Outlook (Chapters 31-35)             │
-│      ├─ Chapter 31: Integrated Assessment of Stress Testing      │
-│      ├─ Chapter 32: Revision and Refinement of the Theory        │
-│      ├─ Chapter 33: The Research Agenda                          │
-│      ├─ Chapter 34: Practical Recommendations                    │
-│      └─ Chapter 35: Conclusion: A Normative Vision for Interstellar Civilization │
-│                                                                 │
+│ │
+│ [Volume I: Foundations and Principles] │
+│ ├─ Chapter 0: Methodological Commitments and Boundary Declarations │
+│ ├─ Introduction: Three Puzzles and a Theoretical Preview │
+│ ├─ Part One: The Three New Views (Chapters 1-5) │
+│ │ ├─ Chapter 1: The New Cosmology │
+│ │ ├─ Chapter 2: The New View of Life │
+│ │ ├─ Chapter 3: The New View of Cognition │
+│ │ ├─ Chapter 4: The Unity of the Three Views │
+│ │ └─ Chapter 5: The Bridge from Description to Norm │
+│ ├─ Part Two: The Indicator System (Chapters 6-10) │
+│ │ ├─ Chapter 6: General Introduction to the Indicator System │
+│ │ ├─ Chapter 7: UCS (Universal Consciousness Scale) │
+│ │ ├─ Chapter 8: RFD and CRV │
+│ │ ├─ Chapter 9: CDI, MBCL and CSIA │
+│ │ └─ Chapter 10: Integration of the Indicator System │
+│ └─ Part Three: The Normative Principles (Chapters 11-15) │
+│ ├─ Chapter 11: The Recursive Freedom Principle │
+│ ├─ Chapter 12: The Negentropy Responsibility Principle │
+│ ├─ Chapter 13: The Reversibility Principle │
+│ ├─ Chapter 14: Integration of the Three Principles │
+│ └─ Chapter 15: Dialogue with Existing Ethical Theories │
+│ │
+│ [Volume II: Institutions and Operations] │
+│ └─ Part Four: Institutional Design (Chapters 16-25) │
+│ ├─ Chapter 16: General Introduction to Institutional Design │
+│ ├─ Chapter 17: The Protocol-Stack Architecture │
+│ ├─ Chapter 18: The Multi-Agent Adjudication Chamber │
+│ ├─ Chapter 19: The Cosmic-Level IRB │
+│ ├─ Chapter 20: Intergenerational Trust and Intergenerational Governance │
+│ ├─ Chapter 21: Management of Negentropic Resources │
+│ ├─ Chapter 22: Information Governance and MBCL │
+│ ├─ Chapter 23: First-Contact Protocols │
+│ ├─ Chapter 24: Dispute-Resolution Mechanisms │
+│ └─ Chapter 25: Institutional Evolution and Revision │
+│ │
+│ [Volume III: Testing and Application] │
+│ └─ Part Five: Stress Testing (Chapters 26-30) │
+│ ├─ Chapter 26: Methodology of Stress Testing │
+│ ├─ Chapter 27: The AGI Scenario Test │
+│ ├─ Chapter 28: The First-Contact Scenario Test │
+│ ├─ Chapter 29: The Ecological-Crisis Scenario Test │
+│ └─ Chapter 30: The Intergenerational-Conflict Scenario Test │
+│ │
+│ [Volume IV: Synthesis and Outlook] │
+│ └─ Part Six: Synthesis and Outlook (Chapters 31-35) │
+│ ├─ Chapter 31: Integrated Assessment of Stress Testing │
+│ ├─ Chapter 32: Revision and Refinement of the Theory │
+│ ├─ Chapter 33: The Research Agenda │
+│ ├─ Chapter 34: Practical Recommendations │
+│ └─ Chapter 35: Conclusion: A Normative Vision for Interstellar Civilization │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <hr class="doc-hr">
 <p>§D.4.2 The Functional Positioning of Each Part</p>
@@ -2012,215 +2082,215 @@
 <p>Chapter Summary</p>
 <hr class="doc-hr">
 <p>————————————————————————————————------</p>
-<pre class="ascii-diagram">│  I. Review of the Core Theses                                              │
-│                                                                 │
-│  This chapter has unfolded the core problems of this work and the outline of the answers. The main theses are: │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Thesis One: The challenges of interstellar civilization governance are unique │   │
-│  │                                                           │   │
-│  │  Interstellar civilization governance faces four unique challenges: │   │
-│  │  1. Deep time: the consequences of action extend over thousands of years and beyond │   │
-│  │  2. Cosmic spatial scale: the scope of activity transcends a single planetary system │   │
-│  │  3. Agent plurality: it involves many types of intelligent agent │   │
-│  │  4. Deep uncertainty: the outcome space, probabilities, and utilities are all indeterminate │   │
-│  │                                                           │   │
-│  │  These four unique features bring traditional governance frameworks (the Westphalian │   │
-│  │  system, social-contract theory, utilitarianism, deontology) up against structural │   │
-│  │  boundaries and call for a fundamental normative reconstruction. │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Thesis Two: The three core puzzles are mutually entangled │   │
-│  │                                                           │   │
-│  │  Puzzle One: The cosmic ground of normativity │   │
-│  │  - Core question: In a universe governed by physical law, where does "ought" come from? │   │
-│  │  - The traditional answers (theology, natural law, social-contract theory, utilitarianism, │   │
-│  │    deontology) all face structural predicaments │   │
-│  │                                                           │   │
-│  │  Puzzle Two: Rationality under deep uncertainty │   │
-│  │  - Core question: When consequences are unpredictable, how is rational action possible? │   │
-│  │  - The traditional decision models (expected utility, maximin, regret minimization) all fail │   │
-│  │                                                           │   │
-│  │  Puzzle Three: The attribution of long-range responsibility │   │
-│  │  - Core question: When causal chains extend into the distant future, how is responsibility assigned? │   │
-│  │  - The traditional responsibility models (direct causation, role, capacity, benefit) are all insufficient │   │
-│  │                                                           │   │
-│  │  The three puzzles are mutually entangled and must be solved at the same time; partial solutions are unstable. │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Thesis Three: The Three New Views provide a unified response framework │   │
-│  │                                                           │   │
-│  │  The New Cosmology (NC): relationality, process, participation │   │
-│  │  - Provides an ontological basis for the problem of normativity │   │
-│  │  - A participatory universe means that agents bear responsibility for the world they participate in constructing │   │
-│  │                                                           │   │
-│  │  The New View of Life (NL): cross-substrate, negentropic persistence, gradation │   │
-│  │  - Provides a basis in the view of life for the problem of responsibility attribution │   │
-│  │  - A graded view of agency corresponds to graded responsibility │   │
-│  │                                                           │   │
-│  │  The New View of Cognition (NK): participatory, social, negotiable │   │
-│  │  - Provides an epistemological basis for the problem of rationality under deep uncertainty │   │
-│  │  - Participatory cognition provides a basis for rational action when information is insufficient │   │
-│  │                                                           │   │
-│  │  The Three Views share four core themes: the priority of relationality, the priority of │   │
-│  │  process, the priority of participation, and the priority of gradation. │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Thesis Four: The protocol-stack methodology provides a layered organization of the theory │   │
-│  │                                                           │   │
-│  │  Layer L₀: the layer of physical constraints (thermodynamics, information theory, complex systems) │   │
-│  │  Layer L₁: the onto-epistemological layer (the Three New Views) │   │
-│  │  Layer L₂: the layer of normative principles (PRF, PNR, PR, FRL) │   │
-│  │  Layer L₃: the layer of institutional design (tribunals, IRB, trusts, etc.) │   │
-│  │  Layer L₄: the layer of operating procedures (indicators, procedures, guidelines) │   │
-│  │                                                           │   │
-│  │  The protocol-stack methodology makes it possible for different layers to be discussed and │   │
-│  │  revised independently; the dependencies between layers are clear; readers can choose which │   │
-│  │  layer to focus on; and future extensions have a definite place. │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  II. Summary of Core Definitions                                                │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ Definition no. │ Definition name         │ Core content                   │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ Def. D.1 │ Interstellar civilization         │ Multi-planetary, deep time, multi-agent, contact │   │
-│  │ Def. D.2 │ Interstellar Civilization Studies │ Studies the cosmic-scale governance of intelligent civilization │   │
-│  │ Def. D.3 │ Deep time             │ A time scale beyond human intuition │   │
-│  │ Def. D.4 │ Cosmic spatial scale     │ A space beyond a single planetary system │   │
-│  │ Def. D.5 │ Agent plurality       │ The coexistence of many types of intelligent agent │   │
-│  │ Def. D.6 │ Deep uncertainty       │ Outcomes, probabilities, and utilities are all indeterminate │   │
-│  │ Def. D.7 │ Longtermism         │ Attaches great weight to far-future impacts │   │
-│  │ Def. D.8 │ Possibility space       │ The set of realizable states and trajectories │   │
-│  │ Def. D.9 │ Recursive freedom degree (RFD)  │ The impact of an action on the possibility space │   │
-│  │ Def. D.10│ Commitment-responsibility vector    │ The three-dimensional structure of responsibility │   │
-│  │ Def. D.11│ The New Cosmology (NC)     │ Relationality, process, participation │   │
-│  │ Def. D.12│ The New View of Life (NL)     │ Cross-substrate, negentropy, gradation │   │
-│  │ Def. D.13│ The New View of Cognition (NK)     │ Participatory, social, negotiable │   │
-│  │ Def. D.14│ Bridge principle         │ The mediation linking the descriptive and the normative │   │
-│  │ Def. D.15│ The Recursive Freedom Principle     │ Protects the possibility space │   │
-│  │ Def. D.16│ The Negentropy Responsibility Principle     │ Maintains negentropic organization │   │
-│  │ Def. D.17│ The Reversibility Principle       │ Gives priority to reversible actions │   │
-│  │ Def. D.18│ Forbidden red lines (FRL)    │ Boundaries that absolutely must not be crossed │   │
-│  │ Def. D.19│ Protocol stack           │ A layered mode of theoretical organization │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  III. Summary of Core Propositions                                                │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ Proposition no. │ Proposition name             │ Core claim               │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ Prop. D.1 │ The governance implications of technological trajectories   │ The normative framework must precede technological capability │   │
-│  │ Prop. D.2 │ Irreversibility and forethought   │ High irreversibility requires a prior framework   │   │
-│  │ Prop. D.3 │ The time required for conceptual preparation   │ Major conceptual shifts require long gestation │   │
-│  │ Prop. D.4 │ The convergent effect of triple pressures   │ Traditional frameworks approach their limits of applicability   │   │
-│  │ Prop. D.5 │ The necessity of Interstellar Civilization Studies   │ A new interdisciplinary inquiry is needed     │   │
-│  │ Prop. D.6 │ The combined effect of the four unique features   │ Governance challenges differ in kind     │   │
-│  │ Prop. D.7 │ The structural boundaries of traditional paradigms   │ Core assumptions do not match the situation   │   │
-│  │ Prop. D.8 │ The necessity of reconstruction         │ Patching is insufficient; reconstruction is needed     │   │
-│  │ Prop. D.9 │ The limits of extending traditional ethics   │ Does not touch the structural assumptions of the framework │   │
-│  │ Prop. D.10│ The positioning of longtermism       │ A dialogue partner rather than a competitor     │   │
-│  │ Prop. D.11│ The lag of global governance frameworks     │ A structural lag, not a matter of speed │   │
-│  │ Prop. D.12│ The need for a bridge from description to normativity │ Complex-systems science needs a bridge   │   │
-│  │ Prop. D.13│ The common predicament of traditional answers   │ Presuppositions fail in the interstellar situation   │   │
-│  │ Prop. D.14│ The cosmic ground of normativity     │ Arises from the conditions for the persistence of negentropic organization │   │
-│  │ Prop. D.15│ The limits of traditional decision models     │ Presuppositions fail under deep uncertainty │   │
-│  │ Prop. D.16│ The standard of rationality under deep uncertainty │ Preserve the possibility space         │   │
-│  │ Prop. D.17│ The limits of traditional responsibility models     │ Presuppositions fail in long-range situations │   │
-│  │ Prop. D.18│ The dynamic attribution of long-range responsibility   │ Responsibility is a dynamic vector         │   │
-│  │ Prop. D.19│ The entanglement of the three puzzles       │ They must be solved at the same time           │   │
-│  │ Prop. D.20│ The unity of the Three New Views       │ Three dimensions of a unified framework     │   │
-│  │ Prop. D.21│ The internal unity of the Three New Views   │ They share four core themes       │   │
-│  │ Prop. D.22│ The complementarity of the three principles       │ PRF, PNR, and PR are complementary       │   │
-│  │ Prop. D.23│ The absoluteness of the forbidden red lines     │ Accepts no utilitarian trade-off     │   │
-│  │ Prop. D.24│ The methodological value of the protocol stack   │ Provides a clear organizational structure       │   │
-│  │ Prop. D.25│ The pervasiveness of the Three New Views       │ Runs through every part of the book       │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  IV. Relations to Other Chapters                                            │
-│                                                                 │
-│  Backward relations (this chapter depends on):                                          │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ Related chapter │ Related content                                       │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ Chapter 0   │ The methodological commitments provide the framework for the unfolding of this chapter's problems │   │
-│  │ Chapter 0   │ The provisional convention positioning applies to this chapter's theoretical preview │   │
-│  │ Chapter 0   │ The principle of interdisciplinary integration guides this chapter's analysis of the challenges │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  Forward relations (later chapters depend on this chapter):                                  │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ Related chapter │ Related content                                       │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ Chapter 1   │ Argues in detail for the New Cosmology (NC) previewed in this chapter │   │
-│  │ Chapter 2   │ Argues in detail for the New View of Life (NL) previewed in this chapter │   │
-│  │ Chapter 3   │ Argues in detail for the New View of Cognition (NK) previewed in this chapter │   │
-│  │ Chapter 5   │ Argues in detail for the bridge principles previewed in this chapter │   │
-│  │ Chapter 7   │ Develops in detail the UCS indicator previewed in this chapter │   │
-│  │ Chapter 8   │ Develops in detail the RFD and CRV indicators previewed in this chapter │   │
-│  │ Chapter 11 │ Argues in detail for the Recursive Freedom Principle previewed in this chapter │   │
-│  │ Chapter 12 │ Argues in detail for the Negentropy Responsibility Principle previewed in this chapter │   │
-│  │ Chapter 13 │ Argues in detail for the Reversibility Principle previewed in this chapter │   │
-│  │ Chapter 17 │ Develops in detail the protocol-stack architecture previewed in this chapter │   │
-│  │ Chapter 18 │ Designs in detail the multi-intelligence tribunal previewed in this chapter │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  V. How the Three New Views Run Through This Chapter                                            │
-│                                                                 │
-│  As a theoretical preview, this chapter already foreshadows the core ideas of the Three New Views:                  │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ Three New Views proposition │ Its manifestation in this chapter                                 │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ NC-1 relationality │ The relational challenges of interstellar civilization governance                     │   │
-│  │ NC-2 process │ Processual thinking on the deep-time scale                       │   │
-│  │ NC-3 participation │ The responsibility of agents for participating in constructing the future                     │   │
-│  │ NL-1 cross-substrate │ The basis in the view of life for agent plurality                       │   │
-│  │ NL-2 negentropy   │ A preview of the Negentropy Responsibility Principle                         │   │
-│  │ NL-3 gradation │ A preview of the graded view of agency                         │   │
-│  │ NK-1 participatory │ Participatory cognition and deep uncertainty                       │   │
-│  │ NK-2 social │ The social character of knowledge and the collaborative character of governance                   │   │
-│  │ NK-4 negotiable │ The revisability of the standard of rationality                         │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  VI. Preview of the Next Chapter                                                  │
-│                                                                 │
-│  Chapter 1 will argue in detail for the three core propositions of the New Cosmology (NC). Chapter 1 will:        │
-│                                                                 │
-│  1. Trace the philosophical-historical lineage of relational ontology                                 │
-│     - The process-philosophy tradition from Leibniz to Whitehead                           │
-│     - The contributions of contemporary structural realism                                       │
-│     - The ontological implications of quantum mechanics                                       │
-│                                                                 │
-│  2. Argue for NC-1 (the relationality proposition)                                       │
-│     - The argument that relations precede entities                                         │
-│     - A comparison with substance ontology                                         │
-│     - The implications for interstellar civilization governance                                       │
-│                                                                 │
-│  3. Argue for NC-2 (the process proposition)                                       │
-│     - The argument that process precedes state                                         │
-│     - A comparison with static ontology                                         │
-│     - The implications for deep-time thinking                                           │
-│                                                                 │
-│  4. Argue for NC-3 (the participation proposition)                                       │
-│     - The argument that participation precedes observation                                         │
-│     - The observer effect in quantum mechanics                                       │
-│     - The implications for the problem of normativity                                         │
-│                                                                 │
-│  Key questions to be previewed:                                                  │
-│  - What is relational ontology? How does it differ from traditional substance ontology?              │
-│  - How does a processual cosmology change our understanding of time and change?                  │
-│  - What are the implications of a participatory cosmology for the problem of normativity?                          │
+<pre class="ascii-diagram">│ I. Review of the Core Theses │
+│ │
+│ This chapter has unfolded the core problems of this work and the outline of the answers. The main theses are: │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Thesis One: The challenges of interstellar civilization governance are unique │ │
+│ │ │ │
+│ │ Interstellar civilization governance faces four unique challenges: │ │
+│ │ 1. Deep time: the consequences of action extend over thousands of years and beyond │ │
+│ │ 2. Cosmic spatial scale: the scope of activity transcends a single planetary system │ │
+│ │ 3. Agent plurality: it involves many types of intelligent agent │ │
+│ │ 4. Deep uncertainty: the outcome space, probabilities, and utilities are all indeterminate │ │
+│ │ │ │
+│ │ These four unique features bring traditional governance frameworks (the Westphalian │ │
+│ │ system, social-contract theory, utilitarianism, deontology) up against structural │ │
+│ │ boundaries and call for a fundamental normative reconstruction. │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Thesis Two: The three core puzzles are mutually entangled │ │
+│ │ │ │
+│ │ Puzzle One: The cosmic ground of normativity │ │
+│ │ - Core question: In a universe governed by physical law, where does "ought" come from? │ │
+│ │ - The traditional answers (theology, natural law, social-contract theory, utilitarianism, │ │
+│ │ deontology) all face structural predicaments │ │
+│ │ │ │
+│ │ Puzzle Two: Rationality under deep uncertainty │ │
+│ │ - Core question: When consequences are unpredictable, how is rational action possible? │ │
+│ │ - The traditional decision models (expected utility, maximin, regret minimization) all fail │ │
+│ │ │ │
+│ │ Puzzle Three: The attribution of long-range responsibility │ │
+│ │ - Core question: When causal chains extend into the distant future, how is responsibility assigned? │ │
+│ │ - The traditional responsibility models (direct causation, role, capacity, benefit) are all insufficient │ │
+│ │ │ │
+│ │ The three puzzles are mutually entangled and must be solved at the same time; partial solutions are unstable. │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Thesis Three: The Three New Views provide a unified response framework │ │
+│ │ │ │
+│ │ The New Cosmology (NC): relationality, process, participation │ │
+│ │ - Provides an ontological basis for the problem of normativity │ │
+│ │ - A participatory universe means that agents bear responsibility for the world they participate in constructing │ │
+│ │ │ │
+│ │ The New View of Life (NL): cross-substrate, negentropic persistence, gradation │ │
+│ │ - Provides a basis in the view of life for the problem of responsibility attribution │ │
+│ │ - A graded view of agency corresponds to graded responsibility │ │
+│ │ │ │
+│ │ The New View of Cognition (NK): participatory, social, negotiable │ │
+│ │ - Provides an epistemological basis for the problem of rationality under deep uncertainty │ │
+│ │ - Participatory cognition provides a basis for rational action when information is insufficient │ │
+│ │ │ │
+│ │ The Three Views share four core themes: the priority of relationality, the priority of │ │
+│ │ process, the priority of participation, and the priority of gradation. │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Thesis Four: The protocol-stack methodology provides a layered organization of the theory │ │
+│ │ │ │
+│ │ Layer L₀: the layer of physical constraints (thermodynamics, information theory, complex systems) │ │
+│ │ Layer L₁: the onto-epistemological layer (the Three New Views) │ │
+│ │ Layer L₂: the layer of normative principles (PRF, PNR, PR, FRL) │ │
+│ │ Layer L₃: the layer of institutional design (tribunals, IRB, trusts, etc.) │ │
+│ │ Layer L₄: the layer of operating procedures (indicators, procedures, guidelines) │ │
+│ │ │ │
+│ │ The protocol-stack methodology makes it possible for different layers to be discussed and │ │
+│ │ revised independently; the dependencies between layers are clear; readers can choose which │ │
+│ │ layer to focus on; and future extensions have a definite place. │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ II. Summary of Core Definitions │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Definition no. │ Definition name │ Core content │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ Def. D.1 │ Interstellar civilization │ Multi-planetary, deep time, multi-agent, contact │ │
+│ │ Def. D.2 │ Interstellar Civilization Studies │ Studies the cosmic-scale governance of intelligent civilization │ │
+│ │ Def. D.3 │ Deep time │ A time scale beyond human intuition │ │
+│ │ Def. D.4 │ Cosmic spatial scale │ A space beyond a single planetary system │ │
+│ │ Def. D.5 │ Agent plurality │ The coexistence of many types of intelligent agent │ │
+│ │ Def. D.6 │ Deep uncertainty │ Outcomes, probabilities, and utilities are all indeterminate │ │
+│ │ Def. D.7 │ Longtermism │ Attaches great weight to far-future impacts │ │
+│ │ Def. D.8 │ Possibility space │ The set of realizable states and trajectories │ │
+│ │ Def. D.9 │ Recursive freedom degree (RFD) │ The impact of an action on the possibility space │ │
+│ │ Def. D.10│ Commitment-responsibility vector │ The three-dimensional structure of responsibility │ │
+│ │ Def. D.11│ The New Cosmology (NC) │ Relationality, process, participation │ │
+│ │ Def. D.12│ The New View of Life (NL) │ Cross-substrate, negentropy, gradation │ │
+│ │ Def. D.13│ The New View of Cognition (NK) │ Participatory, social, negotiable │ │
+│ │ Def. D.14│ Bridge principle │ The mediation linking the descriptive and the normative │ │
+│ │ Def. D.15│ The Recursive Freedom Principle │ Protects the possibility space │ │
+│ │ Def. D.16│ The Negentropy Responsibility Principle │ Maintains negentropic organization │ │
+│ │ Def. D.17│ The Reversibility Principle │ Gives priority to reversible actions │ │
+│ │ Def. D.18│ Forbidden red lines (FRL) │ Boundaries that absolutely must not be crossed │ │
+│ │ Def. D.19│ Protocol stack │ A layered mode of theoretical organization │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ III. Summary of Core Propositions │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Proposition no. │ Proposition name │ Core claim │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ Prop. D.1 │ The governance implications of technological trajectories │ The normative framework must precede technological capability │ │
+│ │ Prop. D.2 │ Irreversibility and forethought │ High irreversibility requires a prior framework │ │
+│ │ Prop. D.3 │ The time required for conceptual preparation │ Major conceptual shifts require long gestation │ │
+│ │ Prop. D.4 │ The convergent effect of triple pressures │ Traditional frameworks approach their limits of applicability │ │
+│ │ Prop. D.5 │ The necessity of Interstellar Civilization Studies │ A new interdisciplinary inquiry is needed │ │
+│ │ Prop. D.6 │ The combined effect of the four unique features │ Governance challenges differ in kind │ │
+│ │ Prop. D.7 │ The structural boundaries of traditional paradigms │ Core assumptions do not match the situation │ │
+│ │ Prop. D.8 │ The necessity of reconstruction │ Patching is insufficient; reconstruction is needed │ │
+│ │ Prop. D.9 │ The limits of extending traditional ethics │ Does not touch the structural assumptions of the framework │ │
+│ │ Prop. D.10│ The positioning of longtermism │ A dialogue partner rather than a competitor │ │
+│ │ Prop. D.11│ The lag of global governance frameworks │ A structural lag, not a matter of speed │ │
+│ │ Prop. D.12│ The need for a bridge from description to normativity │ Complex-systems science needs a bridge │ │
+│ │ Prop. D.13│ The common predicament of traditional answers │ Presuppositions fail in the interstellar situation │ │
+│ │ Prop. D.14│ The cosmic ground of normativity │ Arises from the conditions for the persistence of negentropic organization │ │
+│ │ Prop. D.15│ The limits of traditional decision models │ Presuppositions fail under deep uncertainty │ │
+│ │ Prop. D.16│ The standard of rationality under deep uncertainty │ Preserve the possibility space │ │
+│ │ Prop. D.17│ The limits of traditional responsibility models │ Presuppositions fail in long-range situations │ │
+│ │ Prop. D.18│ The dynamic attribution of long-range responsibility │ Responsibility is a dynamic vector │ │
+│ │ Prop. D.19│ The entanglement of the three puzzles │ They must be solved at the same time │ │
+│ │ Prop. D.20│ The unity of the Three New Views │ Three dimensions of a unified framework │ │
+│ │ Prop. D.21│ The internal unity of the Three New Views │ They share four core themes │ │
+│ │ Prop. D.22│ The complementarity of the three principles │ PRF, PNR, and PR are complementary │ │
+│ │ Prop. D.23│ The absoluteness of the forbidden red lines │ Accepts no utilitarian trade-off │ │
+│ │ Prop. D.24│ The methodological value of the protocol stack │ Provides a clear organizational structure │ │
+│ │ Prop. D.25│ The pervasiveness of the Three New Views │ Runs through every part of the book │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ IV. Relations to Other Chapters │
+│ │
+│ Backward relations (this chapter depends on): │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Related chapter │ Related content │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ Chapter 0 │ The methodological commitments provide the framework for the unfolding of this chapter's problems │ │
+│ │ Chapter 0 │ The provisional convention positioning applies to this chapter's theoretical preview │ │
+│ │ Chapter 0 │ The principle of interdisciplinary integration guides this chapter's analysis of the challenges │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ Forward relations (later chapters depend on this chapter): │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Related chapter │ Related content │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ Chapter 1 │ Argues in detail for the New Cosmology (NC) previewed in this chapter │ │
+│ │ Chapter 2 │ Argues in detail for the New View of Life (NL) previewed in this chapter │ │
+│ │ Chapter 3 │ Argues in detail for the New View of Cognition (NK) previewed in this chapter │ │
+│ │ Chapter 5 │ Argues in detail for the bridge principles previewed in this chapter │ │
+│ │ Chapter 7 │ Develops in detail the UCS indicator previewed in this chapter │ │
+│ │ Chapter 8 │ Develops in detail the RFD and CRV indicators previewed in this chapter │ │
+│ │ Chapter 11 │ Argues in detail for the Recursive Freedom Principle previewed in this chapter │ │
+│ │ Chapter 12 │ Argues in detail for the Negentropy Responsibility Principle previewed in this chapter │ │
+│ │ Chapter 13 │ Argues in detail for the Reversibility Principle previewed in this chapter │ │
+│ │ Chapter 17 │ Develops in detail the protocol-stack architecture previewed in this chapter │ │
+│ │ Chapter 18 │ Designs in detail the multi-intelligence tribunal previewed in this chapter │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ V. How the Three New Views Run Through This Chapter │
+│ │
+│ As a theoretical preview, this chapter already foreshadows the core ideas of the Three New Views: │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Three New Views proposition │ Its manifestation in this chapter │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ NC-1 relationality │ The relational challenges of interstellar civilization governance │ │
+│ │ NC-2 process │ Processual thinking on the deep-time scale │ │
+│ │ NC-3 participation │ The responsibility of agents for participating in constructing the future │ │
+│ │ NL-1 cross-substrate │ The basis in the view of life for agent plurality │ │
+│ │ NL-2 negentropy │ A preview of the Negentropy Responsibility Principle │ │
+│ │ NL-3 gradation │ A preview of the graded view of agency │ │
+│ │ NK-1 participatory │ Participatory cognition and deep uncertainty │ │
+│ │ NK-2 social │ The social character of knowledge and the collaborative character of governance │ │
+│ │ NK-4 negotiable │ The revisability of the standard of rationality │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ VI. Preview of the Next Chapter │
+│ │
+│ Chapter 1 will argue in detail for the three core propositions of the New Cosmology (NC). Chapter 1 will: │
+│ │
+│ 1. Trace the philosophical-historical lineage of relational ontology │
+│ - The process-philosophy tradition from Leibniz to Whitehead │
+│ - The contributions of contemporary structural realism │
+│ - The ontological implications of quantum mechanics │
+│ │
+│ 2. Argue for NC-1 (the relationality proposition) │
+│ - The argument that relations precede entities │
+│ - A comparison with substance ontology │
+│ - The implications for interstellar civilization governance │
+│ │
+│ 3. Argue for NC-2 (the process proposition) │
+│ - The argument that process precedes state │
+│ - A comparison with static ontology │
+│ - The implications for deep-time thinking │
+│ │
+│ 4. Argue for NC-3 (the participation proposition) │
+│ - The argument that participation precedes observation │
+│ - The observer effect in quantum mechanics │
+│ - The implications for the problem of normativity │
+│ │
+│ Key questions to be previewed: │
+│ - What is relational ontology? How does it differ from traditional substance ontology? │
+│ - How does a processual cosmology change our understanding of time and change? │
+│ - What are the implications of a participatory cosmology for the problem of normativity? │
 │
 ───────────────────────────┘</pre>
 <hr class="doc-hr">
 <h2 class="doc-chapter">Notes</h2>
-<p>Introduction  Notes</p>
+<p>Introduction Notes</p>
 <hr class="doc-hr">
 <p>[1] The concept of interstellar civilization: This work's definition of "interstellar civilization" synthesizes several sources. For a cosmic-scale classification of civilizations, see: Kardashev, N. S. (1964). "Transmission of Information by Extraterrestrial Civilizations." Soviet Astronomy, 8, 217-221. For the time scale of civilizations, see: Bostrom, N. (2013). "Existential Risk Prevention as Global Priority." Global Policy, 4(1), 15-31.</p>
 <p>[2] Collingridge Dilemma: This dilemma was proposed by David Collingridge in 1980. See: Collingridge, D. (1980). The Social Control of Technology. Frances Pinter. The dilemma holds that the control of technology faces a double bind: in the early stage of technological development, impacts can be changed but are difficult to foresee; once the technology has matured, impacts can be foreseen but are difficult to change.</p>
@@ -2249,7 +2319,7 @@
 <p>[25] Precautionary Principle: The precautionary principle is widely applied in environmental policy. See: Sunstein, C. R. (2005). Laws of Fear: Beyond the Precautionary Principle. Cambridge University Press. The Reversibility Principle (PR) of this work is related to but distinct from the precautionary principle; see the discussion in Chapter 13.</p>
 <hr class="doc-hr">
 <h2 class="doc-chapter">References</h2>
-<p>Introduction  References</p>
+<p>Introduction References</p>
 <hr class="doc-hr">
 <p>Interstellar Civilization and Extraterrestrial Intelligence</p>
 <p>Sagan, C. (1973). The Cosmic Connection: An Extraterrestrial Perspective. Anchor Press.</p>
@@ -2373,92 +2443,92 @@
 <p>Ashby, W. R. (1956). An Introduction to Cybernetics. Chapman &amp; Hall.</p>
 <hr class="doc-hr">
 <h2 class="doc-chapter">Appendix & Supplementary Materials</h2>
-<p>Introduction  Appendix: Quick Reference of Core Concepts</p>
+<p>Introduction Appendix: Quick Reference of Core Concepts</p>
 <hr class="doc-hr">
-<p>Table D.A  Quick Reference of Core Concepts of the Introduction</p>
+<p>Table D.A Quick Reference of Core Concepts of the Introduction</p>
 <div class="table-wrap"><table><thead><tr><th>Concept</th><th>Definition No.</th><th>Brief Definition</th><th>First Appears</th></tr></thead><tbody><tr><td>Interstellar Civilization</td><td>Definition D.1</td><td>A civilizational form that is multiplanetary, deep-time, multi-agent, and capable of contact</td><td>§D.1.1</td></tr><tr><td>Interstellar Civilization Studies</td><td>Definition D.2</td><td>An interdisciplinary inquiry into the cosmic-scale governance of intelligent civilizations</td><td>§D.1.1</td></tr><tr><td>Deep Time</td><td>Definition D.3</td><td>A time scale beyond the grasp of human intuition</td><td>§D.1.2</td></tr><tr><td>Cosmic Spatial Scale</td><td>Definition D.4</td><td>A spatial scope beyond a single planetary system</td><td>§D.1.2</td></tr><tr><td>Agent Diversity</td><td>Definition D.5</td><td>The state in which multiple types of intelligent agents coexist</td><td>§D.1.2</td></tr><tr><td>Deep Uncertainty</td><td>Definition D.6</td><td>A cognitive state in which outcomes, probabilities, and utilities are all indeterminate</td><td>§D.1.2</td></tr><tr><td>Longtermism</td><td>Definition D.7</td><td>An ethical stance that attaches great importance to effects on the long-term future</td><td>§D.1.3</td></tr><tr><td>Possibility Space</td><td>Definition D.8</td><td>The set of realizable states and trajectories</td><td>§D.2.2</td></tr><tr><td>Recursive Freedom Degree</td><td>Definition D.9</td><td>An indicator of the influence of an action on the possibility space</td><td>§D.2.2</td></tr><tr><td>Commitment-Responsibility Vector</td><td>Definition D.10</td><td>A three-dimensional structural representation of responsibility</td><td>§D.2.3</td></tr><tr><td>New Cosmology</td><td>Definition D.11</td><td>An ontology of relationality, processuality, and participatory character</td><td>§D.3.1</td></tr><tr><td>New View of Life</td><td>Definition D.12</td><td>A view of life that is cross-substrate, negentropic-persisting, and gradational</td><td>§D.3.1</td></tr><tr><td>New View of Cognition</td><td>Definition D.13</td><td>A participatory, social, and negotiable epistemology</td><td>§D.3.1</td></tr><tr><td>Bridge Principle</td><td>Definition D.14</td><td>A mediating principle connecting the descriptive and the normative</td><td>§D.3.2</td></tr><tr><td>Recursive Freedom Principle</td><td>Definition D.15</td><td>A normative principle protecting the possibility space</td><td>§D.3.2</td></tr><tr><td>Negentropy Responsibility Principle</td><td>Definition D.16</td><td>A normative principle maintaining negentropic organization</td><td>§D.3.2</td></tr><tr><td>Reversibility Principle</td><td>Definition D.17</td><td>A normative principle prioritizing reversible action</td><td>§D.3.2</td></tr><tr><td>Forbidden Red Lines</td><td>Definition D.18</td><td>Action boundaries that must absolutely not be crossed</td><td>§D.3.2</td></tr><tr><td>Protocol Stack</td><td>Definition D.19</td><td>A layered way of organizing theory</td><td>§D.3.3</td></tr></tbody></table></div>
 <hr class="doc-hr">
-<p>Introduction  Appendix: Key Terms in Chinese and English</p>
+<p>Introduction Appendix: Key Terms in Chinese and English</p>
 <hr class="doc-hr">
-<p>Table D.B  Key Terms of the Introduction in Chinese and English</p>
+<p>Table D.B Key Terms of the Introduction in Chinese and English</p>
 <div class="table-wrap"><table><thead><tr><th>Chinese Term</th><th>English Term</th><th>Abbreviation</th></tr></thead><tbody><tr><td>Interstellar Civilization</td><td>Interstellar Civilization</td><td>IC</td></tr><tr><td>Interstellar Civilization Studies</td><td>Interstellar Civilization Studies</td><td>ICS</td></tr><tr><td>Deep Time</td><td>Deep Time</td><td>DT</td></tr><tr><td>Deep Uncertainty</td><td>Deep Uncertainty</td><td>DU</td></tr><tr><td>Agent Diversity</td><td>Agent Diversity</td><td>AD</td></tr><tr><td>Longtermism</td><td>Longtermism</td><td>-</td></tr><tr><td>Existential Risk</td><td>Existential Risk</td><td>X-risk</td></tr><tr><td>Possibility Space</td><td>Possibility Space</td><td>PS</td></tr><tr><td>Recursive Freedom Degree</td><td>Recursive Freedom Degree</td><td>RFD</td></tr><tr><td>Commitment Reversibility Verifiability</td><td>Commitment Reversibility Verifiability</td><td>CRV</td></tr><tr><td>New Cosmological View</td><td>New Cosmological View</td><td>NC</td></tr><tr><td>New View of Life</td><td>New View of Life</td><td>NL</td></tr><tr><td>New View of Cognition</td><td>New View of Cognition</td><td>NK</td></tr><tr><td>Bridge Principle</td><td>Bridge Principle</td><td>BP</td></tr><tr><td>Principle of Recursive Freedom</td><td>Principle of Recursive Freedom</td><td>PRF</td></tr><tr><td>Principle of Negentropy Responsibility</td><td>Principle of Negentropy Responsibility</td><td>PNR</td></tr><tr><td>Principle of Reversibility</td><td>Principle of Reversibility</td><td>PR</td></tr><tr><td>Forbidden Red Lines</td><td>Forbidden Red Lines</td><td>FRL</td></tr><tr><td>Protocol Stack</td><td>Protocol Stack</td><td>PS</td></tr><tr><td>Universal Consciousness Scale</td><td>Universal Consciousness Scale</td><td>UCS</td></tr><tr><td>Civilization Development Index</td><td>Civilization Development Index</td><td>CDI</td></tr><tr><td>Memetic Biosafety Level</td><td>Memetic Biosafety Level</td><td>MBCL</td></tr><tr><td>Cosmic-Scale Impact Assessment</td><td>Cosmic-Scale Impact Assessment</td><td>CSIA</td></tr><tr><td>Multi-Intelligence Tribunal</td><td>Multi-Intelligence Tribunal</td><td>MIT</td></tr><tr><td>Cosmic-level IRB</td><td>Cosmic-level IRB</td><td>C-IRB</td></tr><tr><td>Intergenerational Trust</td><td>Intergenerational Trust</td><td>IGT</td></tr><tr><td>Expected Utility Maximization</td><td>Expected Utility Maximization</td><td>EUM</td></tr><tr><td>Robust Decision Making</td><td>Robust Decision Making</td><td>RDM</td></tr><tr><td>Westphalian System</td><td>Westphalian System</td><td>-</td></tr><tr><td>Social Contract</td><td>Social Contract</td><td>-</td></tr><tr><td>Non-Identity Problem</td><td>Non-Identity Problem</td><td>NIP</td></tr></tbody></table></div>
 <hr class="doc-hr">
-<p>Introduction  Appendix: Diagram of the Correspondence between the Three Puzzles and the Three New Views</p>
+<p>Introduction Appendix: Diagram of the Correspondence between the Three Puzzles and the Three New Views</p>
 <hr class="doc-hr">
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│                Diagram of the Correspondence between the         │
-│                Three Puzzles and the Three New Views             │
+│ Diagram of the Correspondence between the │
+│ Three Puzzles and the Three New Views │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │                   Three Core Puzzles                     │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │                                                         │   │
-│  │  Puzzle One          Puzzle Two          Puzzle Three    │   │
-│  │  The cosmic          Rationality         Attribution     │   │
-│  │  foundations         under deep          of long-range   │   │
-│  │  of normativity     uncertainty         responsibility   │   │
-│  │     │                   │                   │           │   │
-│  └─────┼───────────────────┼───────────────────┼───────────┘   │
-│        │                   │                   │               │
-│        ▼                   ▼                   ▼               │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │                Framework of the Three New Views          │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │                                                         │   │
-│  │  New Cosmology       New View of         New View of     │   │
-│  │  (NC)                Cognition (NK)       Life (NL)       │   │
-│  │  ├─NC-1 relationality ├─NK-1 participatory ├─NL-1 cross- │   │
-│  │  │                    │                   │  substrate   │   │
-│  │  ├─NC-2 processuality ├─NK-2 social       ├─NL-2         │   │
-│  │  │                    │                   │  negentropy  │   │
-│  │  └─NC-3 participatory ├─NK-3 normative    └─NL-3         │   │
-│  │     │                 └─NK-4 negotiable      gradation   │   │
-│  │     │                   │                   │           │   │
-│  └─────┼───────────────────┼───────────────────┼───────────┘   │
-│        │                   │                   │               │
-│        ▼                   ▼                   ▼               │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │                  Bridge Principle                        │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │  BP-1 survival       BP-2 epistemic       BP-3 inter-    │   │
-│  │  rationality        humility             subjectivity    │   │
-│  └─────┬───────────────────┬───────────────────┬───────────┘   │
-│        │                   │                   │               │
-│        ▼                   ▼                   ▼               │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │                   Normative Principles                   │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │                                                         │   │
-│  │  Recursive Freedom   Reversibility        Negentropy     │   │
-│  │  Principle           Principle            Responsibility │   │
-│  │     (PRF)              (PR)                (PNR)         │   │
-│  │     │                   │                   │           │   │
-│  │     └───────────────────┼───────────────────┘           │   │
-│  │                         │                               │   │
-│  │                         ▼                               │   │
-│  │                Forbidden Red Lines (FRL)                 │   │
-│  │                                                         │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  [Explanation of Correspondences]                                │
-│                                                                 │
-│  Puzzle One ←→ NC (the participatory cosmos provides an         │
-│                ontological basis for normativity)               │
-│  Puzzle Two ←→ NK (participatory cognition provides a basis      │
-│                for rationality under deep uncertainty)          │
-│  Puzzle Three ←→ NL (the gradational view of agents provides     │
-│                a basis for the attribution of responsibility)   │
-│                                                                 │
-│  The three puzzles are mutually entangled, and the three        │
-│  views are mutually unified, forming a complete response         │
-│  framework.                                                      │
-│                                                                 │
+│ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Three Core Puzzles │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ │ │
+│ │ Puzzle One Puzzle Two Puzzle Three │ │
+│ │ The cosmic Rationality Attribution │ │
+│ │ foundations under deep of long-range │ │
+│ │ of normativity uncertainty responsibility │ │
+│ │ │ │ │ │ │
+│ └─────┼───────────────────┼───────────────────┼───────────┘ │
+│ │ │ │ │
+│ ▼ ▼ ▼ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Framework of the Three New Views │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ │ │
+│ │ New Cosmology New View of New View of │ │
+│ │ (NC) Cognition (NK) Life (NL) │ │
+│ │ ├─NC-1 relationality ├─NK-1 participatory ├─NL-1 cross- │ │
+│ │ │ │ │ substrate │ │
+│ │ ├─NC-2 processuality ├─NK-2 social ├─NL-2 │ │
+│ │ │ │ │ negentropy │ │
+│ │ └─NC-3 participatory ├─NK-3 normative └─NL-3 │ │
+│ │ │ └─NK-4 negotiable gradation │ │
+│ │ │ │ │ │ │
+│ └─────┼───────────────────┼───────────────────┼───────────┘ │
+│ │ │ │ │
+│ ▼ ▼ ▼ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Bridge Principle │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ BP-1 survival BP-2 epistemic BP-3 inter- │ │
+│ │ rationality humility subjectivity │ │
+│ └─────┬───────────────────┬───────────────────┬───────────┘ │
+│ │ │ │ │
+│ ▼ ▼ ▼ │
+│ ┌─────────────────────────────────────────────────────────┐ │
+│ │ Normative Principles │ │
+│ ├─────────────────────────────────────────────────────────┤ │
+│ │ │ │
+│ │ Recursive Freedom Reversibility Negentropy │ │
+│ │ Principle Principle Responsibility │ │
+│ │ (PRF) (PR) (PNR) │ │
+│ │ │ │ │ │ │
+│ │ └───────────────────┼───────────────────┘ │ │
+│ │ │ │ │
+│ │ ▼ │ │
+│ │ Forbidden Red Lines (FRL) │ │
+│ │ │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ │
+│ [Explanation of Correspondences] │
+│ │
+│ Puzzle One ←→ NC (the participatory cosmos provides an │
+│ ontological basis for normativity) │
+│ Puzzle Two ←→ NK (participatory cognition provides a basis │
+│ for rationality under deep uncertainty) │
+│ Puzzle Three ←→ NL (the gradational view of agents provides │
+│ a basis for the attribution of responsibility) │
+│ │
+│ The three puzzles are mutually entangled, and the three │
+│ views are mutually unified, forming a complete response │
+│ framework. │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <hr class="doc-hr">
-<p>Introduction  Appendix: Quick Reference of the Protocol Stack Levels</p>
+<p>Introduction Appendix: Quick Reference of the Protocol Stack Levels</p>
 <hr class="doc-hr">
-<p>Table D.C  Quick Reference of the Protocol Stack Levels</p>
+<p>Table D.C Quick Reference of the Protocol Stack Levels</p>
 <div class="table-wrap"><table><thead><tr><th>Level</th><th>Name</th><th>Content</th><th>Stability</th><th>Conditions for Revision</th></tr></thead><tbody><tr><td>L₀</td><td>Physical Constraint Level</td><td>Thermodynamic laws, information-theoretic constraints, complex systems science</td><td>Highest</td><td>A revolution in physics</td></tr><tr><td>L₁</td><td>Onto-Epistemological Level</td><td>New Cosmology, New View of Life, New View of Cognition</td><td>High</td><td>A major philosophical breakthrough</td></tr><tr><td>L₂</td><td>Normative Principle Level</td><td>PRF, PNR, PR, FRL</td><td>Medium-high</td><td>A flaw in argument or a new situation</td></tr><tr><td>L₃</td><td>Institutional Design Level</td><td>Tribunals, IRBs, trusts, etc.</td><td>Medium</td><td>Practical feedback</td></tr><tr><td>L₄</td><td>Operational Procedure Level</td><td>Indicators, procedures, guidelines</td><td>Relatively low</td><td>Continuous optimization</td></tr></tbody></table></div>
 <p>Relations among levels:</p>
 <div class="math-block" data-tex="L_0 \xrightarrow{\text{explanation}} L_1 \xrightarrow{\text{bridge principle}} L_2 \xrightarrow{\text{institutionalization}} L_3 \xrightarrow{\text{operationalization}} L_4"></div>
@@ -2468,154 +2538,154 @@
 <li>Clear interfaces: interfaces between levels are clearly defined</li>
 <li>Replaceability: the content of the same level can be replaced without affecting other levels</li>
 </ul><hr class="doc-hr">
-<p>Introduction  Appendix: Quick Guide to Reading Paths</p>
+<p>Introduction Appendix: Quick Guide to Reading Paths</p>
 <hr class="doc-hr">
-<p>Table D.D  Quick Guide to Reading Paths</p>
+<p>Table D.D Quick Guide to Reading Paths</p>
 <div class="table-wrap"><table><thead><tr><th>Reader Type</th><th>Recommended Starting Point</th><th>Core Chapters</th><th>Chapters That May Be Skipped</th><th>Estimated Time</th></tr></thead><tbody><tr><td>Philosophical background</td><td>Chapter Zero→Introduction</td><td>Chapters 1-5, Chapters 11-15</td><td>Technical details in Chapter 9</td><td>40-50 hours</td></tr><tr><td>Policy background</td><td>Introduction §D.1</td><td>Chapters 6-10, Chapters 16-20</td><td>Philosophical comparison in Chapter 4</td><td>30-40 hours</td></tr><tr><td>Scientific background</td><td>Introduction→Chapter 1</td><td>Chapters 1-3, Chapters 6-10, Chapters 26-30</td><td>Ethical dialogue in Chapter 15</td><td>35-45 hours</td></tr><tr><td>Quick overview</td><td>Chapter Zero §0.1-§0.3</td><td>Introductions and summaries of each chapter</td><td>Technical details</td><td>8-10 hours</td></tr><tr><td>AI ethics focus</td><td>Chapter 2</td><td>Chapter 7, Chapter 11, Chapter 18, Chapter 27</td><td>Environment-related chapters</td><td>20-25 hours</td></tr><tr><td>Intergenerational justice focus</td><td>Chapter 3</td><td>Chapter 8, Chapter 12, Chapter 20, Chapter 30</td><td>AI-related chapters</td><td>20-25 hours</td></tr></tbody></table></div>
 <hr class="doc-hr">
-<p>Introduction  Appendix: Logic Nodes and Cross-References</p>
+<p>Introduction Appendix: Logic Nodes and Cross-References</p>
 <hr class="doc-hr">
 <pre class="ascii-diagram">┌─────────────────────────────────────────────────────────────────┐
-│  Logic Node D-L: Core Conclusions and Cross-References of the    │
-│  Introduction                                                    │
+│ Logic Node D-L: Core Conclusions and Cross-References of the │
+│ Introduction │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  [Core Conclusions]                                             │
-│  C1: Interstellar civilization governance faces unique          │
-│      challenges, and existing frameworks are inadequate (§D.1)  │
-│  C2: Puzzle One—the cosmic foundations of normativity:          │
-│      where does normativity come from? (§D.2.1)                 │
-│  C3: Puzzle Two—rationality under deep uncertainty: how to      │
-│      decide when consequences cannot be predicted?              │
-│      (§D.2.2)                                                   │
-│  C4: Puzzle Three—the attribution of long-range                 │
-│      responsibility: how to take responsibility for             │
-│      long-range consequences? (§D.2.3)                          │
-│  C5: The three puzzles are internally related, forming a        │
-│      unified problem domain (§D.2.4)                            │
-│  C6: Theoretical preview: the Three New Views→bridge            │
-│      principle→normative principles→operational framework       │
-│      (§D.3)                                                     │
-│  C7: This work adopts a four-volume structure, following the    │
-│      logic of L₀→L₁→L₂→L₃→L₄ (§D.4)                            │
-│                                                                 │
-│  [Forward References (this chapter depends on)]                 │
-│  ← Chapter Zero §0.1: the positioning of the nature of this     │
-│    work                                                         │
-│  ← Chapter Zero §0.2: methodological commitments               │
-│  ← Chapter Zero §0.3: the system of boundary statements        │
-│                                                                 │
-│  [Backward References (later chapters depend on this one)]      │
-│  → Chapter 1 §1.1: the limitations of the traditional          │
-│    cosmology (responding to Puzzle One)                         │
-│  → Chapter 2 §2.1: the limitations of the traditional view of  │
-│    life (responding to Puzzle One)                              │
-│  → Chapter 3 §3.1: the limitations of the traditional view of  │
-│    cognition (responding to Puzzles One and Two)                │
-│  → Chapter 4 §4.1: the logical connections among the three     │
-│    views (integrated response)                                  │
-│  → Chapter 5 §5.1: the "is-ought" problem (responding to      │
-│    Puzzle One)                                                  │
-│  → Chapter 11 §11.1: the Recursive Freedom Principle           │
-│    (responding to Puzzles Two and Three)                        │
-│  → Chapter 12 §12.1: the Negentropy Responsibility Principle   │
-│    (responding to Puzzle Three)                                 │
-│  → Chapter 13 §13.1: the Reversibility Principle (responding   │
-│    to Puzzle Two)                                               │
-│  → Chapter 14 §14.1: the integration of the three principles   │
-│    (comprehensive response)                                     │
-│  → Volume II: the detailed elaboration of the operational      │
-│    framework                                                    │
-│  → Volume III: stress testing (examining the theory's response │
-│    to the puzzles)                                              │
-│                                                                 │
-│  [Anchoring at the L₀ Level]                                    │
-│  - Deep uncertainty: Knight (1921), Taleb (2007), Marchau et   │
-│    al. (2019)                                                   │
-│  - Long-range causation: complex systems science, chaos theory │
-│  - Existential risk: Bostrom (2002, 2013), Ord (2020)          │
-│  - Interstellar civilization: Kardashev (1964), Sagan (1973)   │
-│                                                                 │
-│  [Testability Statement]                                        │
-│  The core conclusions of this chapter can be tested as follows: │
-│  1. Diagnosis of the three puzzles: test whether the core      │
-│     challenges have been accurately captured                    │
-│  2. Judgment that existing frameworks are inadequate: test     │
-│     whether the critique of existing theories is fair           │
-│  3. Accuracy of the theoretical preview: test whether later    │
-│     chapters fulfill the promises of the preview                │
-│  4. Relatedness of the three puzzles: test whether the three   │
-│     puzzles are indeed internally related                       │
-│                                                                 │
-│  [Summary of Argumentative Nodes]                               │
-│  Argumentative Node I.0-A: the diagnosis of the three puzzles   │
-│  - Premises: P1 (the uniqueness of interstellar civilization),  │
-│    P2 (the limitations of existing frameworks)                  │
-│  - Conclusion: a new normative framework is needed              │
-│  - Testability: if existing frameworks are found to be          │
-│    sufficient, the diagnosis must be revised                    │
-│                                                                 │
-│  [Relation to the Whole Book]                                   │
-│  - This chapter is the "posing of the problems" of the whole   │
-│    book; later chapters are the "responses to the problems"    │
-│  - The three puzzles of this chapter run through the whole      │
-│    book and are the standard for assessing the success of the   │
-│    theory                                                       │
-│  - The theoretical preview of this chapter is the "roadmap"    │
-│    of the whole book                                            │
-│                                                                 │
+│ │
+│ [Core Conclusions] │
+│ C1: Interstellar civilization governance faces unique │
+│ challenges, and existing frameworks are inadequate (§D.1) │
+│ C2: Puzzle One—the cosmic foundations of normativity: │
+│ where does normativity come from? (§D.2.1) │
+│ C3: Puzzle Two—rationality under deep uncertainty: how to │
+│ decide when consequences cannot be predicted? │
+│ (§D.2.2) │
+│ C4: Puzzle Three—the attribution of long-range │
+│ responsibility: how to take responsibility for │
+│ long-range consequences? (§D.2.3) │
+│ C5: The three puzzles are internally related, forming a │
+│ unified problem domain (§D.2.4) │
+│ C6: Theoretical preview: the Three New Views→bridge │
+│ principle→normative principles→operational framework │
+│ (§D.3) │
+│ C7: This work adopts a four-volume structure, following the │
+│ logic of L₀→L₁→L₂→L₃→L₄ (§D.4) │
+│ │
+│ [Forward References (this chapter depends on)] │
+│ ← Chapter Zero §0.1: the positioning of the nature of this │
+│ work │
+│ ← Chapter Zero §0.2: methodological commitments │
+│ ← Chapter Zero §0.3: the system of boundary statements │
+│ │
+│ [Backward References (later chapters depend on this one)] │
+│ → Chapter 1 §1.1: the limitations of the traditional │
+│ cosmology (responding to Puzzle One) │
+│ → Chapter 2 §2.1: the limitations of the traditional view of │
+│ life (responding to Puzzle One) │
+│ → Chapter 3 §3.1: the limitations of the traditional view of │
+│ cognition (responding to Puzzles One and Two) │
+│ → Chapter 4 §4.1: the logical connections among the three │
+│ views (integrated response) │
+│ → Chapter 5 §5.1: the "is-ought" problem (responding to │
+│ Puzzle One) │
+│ → Chapter 11 §11.1: the Recursive Freedom Principle │
+│ (responding to Puzzles Two and Three) │
+│ → Chapter 12 §12.1: the Negentropy Responsibility Principle │
+│ (responding to Puzzle Three) │
+│ → Chapter 13 §13.1: the Reversibility Principle (responding │
+│ to Puzzle Two) │
+│ → Chapter 14 §14.1: the integration of the three principles │
+│ (comprehensive response) │
+│ → Volume II: the detailed elaboration of the operational │
+│ framework │
+│ → Volume III: stress testing (examining the theory's response │
+│ to the puzzles) │
+│ │
+│ [Anchoring at the L₀ Level] │
+│ - Deep uncertainty: Knight (1921), Taleb (2007), Marchau et │
+│ al. (2019) │
+│ - Long-range causation: complex systems science, chaos theory │
+│ - Existential risk: Bostrom (2002, 2013), Ord (2020) │
+│ - Interstellar civilization: Kardashev (1964), Sagan (1973) │
+│ │
+│ [Testability Statement] │
+│ The core conclusions of this chapter can be tested as follows: │
+│ 1. Diagnosis of the three puzzles: test whether the core │
+│ challenges have been accurately captured │
+│ 2. Judgment that existing frameworks are inadequate: test │
+│ whether the critique of existing theories is fair │
+│ 3. Accuracy of the theoretical preview: test whether later │
+│ chapters fulfill the promises of the preview │
+│ 4. Relatedness of the three puzzles: test whether the three │
+│ puzzles are indeed internally related │
+│ │
+│ [Summary of Argumentative Nodes] │
+│ Argumentative Node I.0-A: the diagnosis of the three puzzles │
+│ - Premises: P1 (the uniqueness of interstellar civilization), │
+│ P2 (the limitations of existing frameworks) │
+│ - Conclusion: a new normative framework is needed │
+│ - Testability: if existing frameworks are found to be │
+│ sufficient, the diagnosis must be revised │
+│ │
+│ [Relation to the Whole Book] │
+│ - This chapter is the "posing of the problems" of the whole │
+│ book; later chapters are the "responses to the problems" │
+│ - The three puzzles of this chapter run through the whole │
+│ book and are the standard for assessing the success of the │
+│ theory │
+│ - The theoretical preview of this chapter is the "roadmap" │
+│ of the whole book │
+│ │
 └─────────────────────────────────────────────────────────────────┘</pre>
 <p>Part Two: The Three New Views</p>
-<div class="chapter-reader-nav"><a href="chapter-0-methodological-commitments.html">&larr; 上一章</a><a href="volume-1-contents.html">第一卷目录</a><a href="chapter-1-new-cosmology.html">下一章 &rarr;</a></div>
+<div class="chapter-reader-nav"><a href="chapter-0-methodological-commitments">&larr; Previous</a><a href="volume-1-contents">Volume 1 Contents</a><a href="chapter-1-new-cosmology">Next &rarr;</a></div>
 </main>
 <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <svg viewBox="0 0 44 44" fill="none">
-                        <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
-                        <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
-                        <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
-                        <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
-                            <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22"
-                                dur="8s" repeatCount="indefinite" />
-                        </circle>
-                    </svg>
-                    <div class="footer-logo-text">
-                        <span class="footer-logo-title">ICS</span>
-                        <span class="footer-logo-sub">Interstellar Civilization Studies</span>
-                    </div>
-                </div>
-                <p class="footer-desc">Exploring the frontiers of civilization studies, from cosmic governance to
-                    inter-civilizational contact, providing theoretical guidance for humanity's interstellar future.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Discipline</h4>
-                <a href='/en/about'>Overview</a>
-                <a href='/en/'>Core Concepts</a>
-                <a href='/en/institutions'>Methodology</a>
-            </div>
-            <div class="footer-col">
-                <h4>Resources</h4>
-                <a href='/en/publication-information'>Publications</a>
-                <a href='/en/resources'>Reading List</a>
-                <a href='/en/resources'>Glossary</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <a href='/en/contact-us'>Contact Us</a>
-                <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
-                <a href='/en/newsletter'>The Brief</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span class="footer-copyright">© 2026 Interstellar Civilization Studies. All rights reserved.</span>
-            <div class="footer-links">
-                <a href='/en/privacy'>Privacy Policy</a>
-                <a href='/en/terms'>Terms of Service</a>
-            </div>
-        </div>
-    </footer>
+ <div class="footer-content">
+ <div class="footer-brand">
+ <div class="footer-logo">
+ <svg viewBox="0 0 44 44" fill="none">
+ <circle cx="22" cy="22" r="20" stroke="rgba(167,139,250,0.25)" stroke-width="1" fill="none" />
+ <circle cx="22" cy="22" r="13" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" />
+ <circle cx="22" cy="22" r="5" fill="rgba(167,139,250,0.9)" />
+ <circle cx="22" cy="4" r="2.5" fill="rgba(6,182,212,1)">
+ <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22"
+ dur="8s" repeatCount="indefinite" />
+ </circle>
+ </svg>
+ <div class="footer-logo-text">
+ <span class="footer-logo-title">ICS</span>
+ <span class="footer-logo-sub">Interstellar Civilization Studies</span>
+ </div>
+ </div>
+ <p class="footer-desc">Exploring the frontiers of civilization studies, from cosmic governance to
+ inter-civilizational contact, providing theoretical guidance for humanity's interstellar future.</p>
+ </div>
+ <div class="footer-col">
+ <h4>Discipline</h4>
+ <a href='/en/about'>Overview</a>
+ <a href='/'>Core Concepts</a>
+ <a href='/en/institutions'>Methodology</a>
+ </div>
+ <div class="footer-col">
+ <h4>Resources</h4>
+ <a href='/en/publication-information'>Publications</a>
+ <a href='/en/resources'>Reading List</a>
+ <a href='/en/resources'>Glossary</a>
+ </div>
+ <div class="footer-col">
+ <h4>Contact</h4>
+ <a href='/en/contact-us'>Contact Us</a>
+ <a href="mailto:members@ics-studies.org">members@ics-studies.org</a>
+ <a href='/en/newsletter'>Community</a>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <span class="footer-copyright">© 2026 Interstellar Civilization Studies. All rights reserved.</span>
+ <div class="footer-links">
+ <a href='/en/privacy'>Privacy Policy</a>
+ <a href='/en/terms'>Terms of Service</a>
+ </div>
+ </div>
+ </footer>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
         integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -2628,9 +2698,9 @@
                 var display = el.classList.contains('math-block');
                 try {
                     katex.render(tex, el, { displayMode: display, throwOnError: false, strict: false });
-                    // 若 KaTeX 既未产出正常排版（.katex）也未产出其自带错误节点
-                    // （.katex-error），说明该 TeX 渲染为空——回退为原样显示，
-                    // 避免出现空框（作者手稿缺陷原样保留，不做改写）。
+                    // If KaTeX produced neither normal typesetting (.katex) nor its own error node
+                    // (.katex-error), the TeX rendered empty - fall back to showing the source as-is,
+                    // avoiding an empty box (author manuscript defects are kept as-is, not rewritten).
                     if (!el.querySelector('.katex') && !el.querySelector('.katex-error') && !el.textContent.trim()) {
                         el.innerHTML = '<span class="math-error">' + tex + '</span>';
                     }
@@ -2641,5 +2711,6 @@
         });
     </script>
 
+<script src="/js/search-redirect.js"></script>
 </body>
 </html>

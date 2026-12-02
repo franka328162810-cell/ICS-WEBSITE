@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重置语言偏好 · ICS</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body{margin:0;padding:48px 22px;background:#faf8f4;color:#333f4d;
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+  .wrap{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:32px 28px}
+  h1{font-size:1.3rem;margin:0 0 6px}
+  .sub{color:#5a626e;font-size:.93rem;margin:0 0 24px}
+  .state{padding:14px 16px;border-radius:8px;font-size:.92rem;margin:0 0 20px}
+  .state.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .state.warn{background:#fef3c7;border:1px solid #fde68a;color:#92400e}
+  .state.none{background:#f3f4f6;border:1px solid #e5e7eb;color:#4b5563}
+  button{display:block;width:100%;padding:14px;font-size:1rem;font-weight:700;border:0;border-radius:8px;
+         background:#8a6e00;color:#fff;cursor:pointer;margin:0 0 12px}
+  button:hover{opacity:.9}
+  .btn2{background:#fff;color:#333f4d;border:1px solid #c3c9d1}
+  code{background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:.85em}
+  .note{font-size:.85rem;color:#6b7280;margin-top:20px;border-top:1px solid #e5e7eb;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>重置语言偏好</h1>
+  <p class="sub">清除这台设备上记住的语言选择。之后打开 ics-studies.org 会直接显示英文首页。</p>
+
+  <div class="state none" id="state">正在检查…</div>
+
+  <button onclick="doReset()">一键清除语言记忆</button>
+  <button class="btn2" onclick="location.href='/'">返回首页</button>
+
+  <p class="note">
+    这里清除的是浏览器本地存储里的 <code>ics-lang</code>、<code>ics-gateway-done</code> 两个键。
+    不涉及 Cookie、账号或任何个人数据。
+  </p>
+</div>
+
+<script>
+function readState() {
+  var lang = null, gate = null;
+  try { lang = localStorage.getItem('ics-lang'); } catch (e) {}
+  try { gate = sessionStorage.getItem('ics-gateway-done'); } catch (e) {}
+  var el = document.getElementById('state');
+  if (lang || gate) {
+    el.className = 'state warn';
+    el.innerHTML = '检测到已记住的语言偏好：' +
+      (lang ? '<b>' + lang + '</b>' : '无') +
+      '（会话标记：' + (gate || '无') + '）。点下面的按钮清除。';
+  } else {
+    el.className = 'state ok';
+    el.textContent = '未检测到语言记忆，当前设备已经是默认状态。';
+  }
+}
+
+function doReset() {
+  try { localStorage.removeItem('ics-lang'); } catch (e) {}
+  try { sessionStorage.removeItem('ics-gateway-done'); } catch (e) {}
+  try { localStorage.removeItem('ics-gateway-done'); } catch (e) {}
+  var el = document.getElementById('state');
+  el.className = 'state ok';
+  el.innerHTML = '已清除。正在返回首页…';
+  setTimeout(function () { location.replace('/'); }, 1200);
+}
+
+readState();
+</script>
+</body>
+</html>
